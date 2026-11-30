@@ -663,6 +663,7 @@ footer a{color:var(--accent-ink)}
     setSessionMeta();
     applyFilter();
     save();
+    $('resume').hidden = true;
     if (playing) {
       var pr = audio.play();
       if (pr && pr.catch) pr.catch(function(){});
@@ -857,8 +858,8 @@ footer a{color:var(--accent-ink)}
     chips.forEach(function(c){
       var el = document.getElementById(c.dataset.target);
       if (!el) return;
-      var start = (c.dataset.target === 's2-1' || c.dataset.target === 's2-7') ? el : el;
-      if (start.getBoundingClientRect().top - ph <= 0) active = c;
+      if (el.closest('[hidden]')) return;
+      if (el.getBoundingClientRect().top - ph <= 0) active = c;
     });
     chips.forEach(function(c){ c.classList.toggle('on', c === active); });
   }
