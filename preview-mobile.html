@@ -12,7 +12,15 @@
 </style>
 </head>
 <body>
-  <div class="box"><span>390 × 844</span><iframe id="w390" src="./index.html?v=4" title="390px preview"></iframe></div>
-  <div class="box"><span>360 × 780</span><iframe id="w360" src="./index.html?v=4" title="360px preview"></iframe></div>
+  <div class="box"><span>390 × 844</span><iframe id="w390" src="./index.html?v=6" title="390px preview"></iframe></div>
+  <div class="box"><span>360 × 780</span><iframe id="w360" src="./index.html?v=6" title="360px preview"></iframe></div>
+  <script>
+    // 첫 방문 상태로 보이도록 저장값을 비운 뒤 프레임을 다시 불러온다
+    try { localStorage.removeItem('cppg-study-v1'); } catch (e) {}
+    document.querySelectorAll('iframe').forEach(function (f) {
+      var src = f.getAttribute('src');
+      f.setAttribute('src', src + '&fresh=' + Date.now());
+    });
+  </script>
 </body>
 </html>
