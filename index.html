@@ -225,12 +225,129 @@ footer a{color:var(--accent-ink)}
   main{padding:22px 22px 110px}
   .pwrap{padding:10px 18px}
 }
+
+/* ---------- view tabs ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:5px}
+.tab{
+  flex:1;padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent
+}
+.tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.stamp{font-size:10.5px;color:var(--muted);text-align:center;margin:0 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.stamp b{color:var(--accent-ink);font-weight:800}
+main.view{padding-top:8px}
+
+/* ---------- numbers ---------- */
+.sec-head h1{font-size:1.45em;margin:6px 0 4px;letter-spacing:-.01em}
+.sec-head .sub{color:var(--muted);font-size:.82em;margin-bottom:12px}
+.nplayer{
+  display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)
+}
+.nplay{width:48px;height:48px;border-radius:14px}
+.nmid{flex:1 1 auto;min-width:0}
+.ntitle{font-size:13px;font-weight:800;margin-bottom:1px}
+.nbadge{font-size:10.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:1px 7px;margin-left:4px}
+.nseek{width:100%;height:22px}
+.ntime{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}
+.ntime b{color:var(--fg)}
+.nrate{height:38px;flex:0 0 auto}
+.nhint{margin:9px 2px 0}
+.numtools{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 6px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px
+}
+.numtools-label{font-size:13px;font-weight:800}
+.numprog{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.numprog b{color:var(--accent-ink)}
+.toggle.big{width:52px;height:30px}
+.toggle.big i{width:24px;height:24px}
+.toggle.big[aria-pressed="true"] i{transform:translateX(22px)}
+.numcat{margin:26px 0 0}
+.cat-h{font-size:1.05em;margin:0 0 4px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink)}
+.catdesc{margin:6px 2px 9px}
+.numitem{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:13px;margin:7px 0
+}
+.numitem.done{border-color:var(--accent);background:var(--accent-soft)}
+.numchk{flex:0 0 auto;margin-top:2px;cursor:pointer;position:relative}
+.numchk input{position:absolute;opacity:0;width:22px;height:22px;margin:0}
+.cbox{display:block;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);background:var(--card);position:relative}
+.numchk input:checked + .cbox{background:var(--accent);border-color:var(--accent)}
+.numchk input:checked + .cbox::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.numchk input:focus-visible + .cbox{outline:2px solid var(--accent);outline-offset:2px}
+.numtext{flex:1 1 auto;min-width:0}
+.numk{font-size:12.5px;color:var(--muted);font-weight:800;line-height:1.5}
+.numv{
+  display:inline-block;margin:1px 0 0;padding:0;border:0;background:none;font:inherit;font-size:1.05em;
+  font-weight:800;color:var(--num);text-align:left;cursor:pointer;line-height:1.45;border-radius:5px;transition:filter .15s
+}
+.numnote{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px}
+.mask-on .numv{filter:blur(6px);color:var(--muted);background:var(--line)}
+.mask-on .numv.revealed{filter:none;color:var(--num);background:none}
+.numitem.done .numk,.numitem.done .numv{color:var(--accent-ink)}
+
+/* ---------- exams ---------- */
+.rounds{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin:6px 0}
+.rbtn{
+  flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:8px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);font:inherit;cursor:pointer;color:var(--muted)
+}
+.rbtn b{font-size:13px;color:var(--fg)}
+.rbtn span{font-size:10px;white-space:nowrap}
+.rbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+.rbtn[aria-pressed="true"] b,.rbtn[aria-pressed="true"] span{color:#fff}
+.round-head{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin:14px 0 8px}
+.round-head h2{font-size:1.1em;margin:0 0 3px;line-height:1.4}
+.round-meta{font-size:11.5px;color:var(--muted)}
+.round-score{margin-top:6px;font-size:12.5px;font-weight:800;color:var(--accent-ink)}
+.round-intro{font-size:12.5px;color:var(--muted);margin:6px 0}
+.round-tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;margin:12px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.qnum{font-weight:900;color:var(--accent-ink);font-size:13px;letter-spacing:.02em}
+.qstate{font-size:11.5px;font-weight:800}
+.qstate.ok{color:var(--accent)}
+.qstate.no{color:#c0392b}
+.qtext{margin:4px 0 8px;font-size:.95em;line-height:1.65;font-weight:700}
+.qbox{background:var(--accent-soft);border-radius:10px;padding:8px 11px;margin:0 0 9px;font-size:.87em;line-height:1.62}
+.qbox div+div{margin-top:3px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{
+  display:flex;gap:8px;align-items:flex-start;text-align:left;padding:9px 11px;border-radius:11px;
+  border:1px solid var(--line);background:var(--bg);font:inherit;font-size:.9em;line-height:1.55;cursor:pointer;color:var(--fg)
+}
+.opt b{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:var(--line);color:var(--fg);
+  font-size:11.5px;display:grid;place-items:center;margin-top:1px
+}
+.opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:#2f7d5f;background:#e4f4ec}
+.opt.wrong{border-color:#c0392b;background:#fdeceb}
+.opt.right b{background:#2f7d5f;color:#fff}
+.opt.wrong b{background:#c0392b;color:#fff}
+[data-theme="dark"] .opt.right{background:#173b2c;border-color:#3f9c78}
+[data-theme="dark"] .opt.wrong{background:#3a1d1c;border-color:#b4544a}
+.qfoot{margin-top:9px}
+.showans{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:800;color:var(--accent-ink);cursor:pointer}
+.explain{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
+.ansline{font-size:12.5px;font-weight:800;color:var(--num);margin-bottom:4px}
+.exptext{font-size:.86em;line-height:1.7}
+.exline+.exline{margin-top:2px}
 </style>
 </head>
 <body>
 
 <header class="player" id="player">
   <div class="pwrap">
+    <div class="row tabs" role="tablist" aria-label="학습 화면">
+      <button class="tab" data-view="summary" aria-pressed="true" role="tab">📖 총정리</button>
+      <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자 암기</button>
+      <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
+    </div>
+    <div class="stamp">최종 업데이트: <b>2026-12-03 KST</b> · 숫자 암기 · 모의고사 1~6회차 반영</div>
+    <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
       <button class="part" data-part="1" aria-pressed="false"><b>Part 2</b><span>2과목 후반·3과목</span></button>
@@ -246,6 +363,7 @@ footer a{color:var(--accent-ink)}
       <button class="icon" id="fwd15" aria-label="15초 앞으로">+15</button>
       <span class="time"><b id="cur">0:00</b> / <span id="dur">0:00</span></span>
       <button class="icon menu" id="menuBtn" aria-label="목차와 설정" aria-expanded="false" aria-controls="panel">☰</button>
+    </div>
     </div>
   </div>
 
@@ -520,9 +638,1382 @@ footer a{color:var(--accent-ink)}
 </section>
 </main>
 
+<main id="numbersView" class="view" hidden>
+<section class="numpanel">
+<div class="sec-head"><h1>🔢 숫자 암기</h1><div class="sub">2026.7 · 9 개정 반영 핵심 숫자 99개 · 항목당 3회 반복 오디오</div></div>
+
+<div class="nplayer" id="nplayer">
+  <audio id="numAudio" preload="metadata" playsinline src="audio/numbers_3x.mp3"></audio>
+  <button class="play nplay" id="nPlay" aria-label="숫자 암기 3회 재생"></button>
+  <div class="nmid">
+    <div class="ntitle">숫자 암기 3회 반복 <span class="nbadge" id="nState">대기</span></div>
+    <input id="nSeek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="숫자 암기 재생 위치">
+    <div class="ntime"><b id="nCur">0:00</b> / <span id="nDur">0:00</span></div>
+  </div>
+  <button class="pill nrate" id="nRate" aria-label="숫자 암기 배속">1.0x</button>
+</div>
+<p class="hint nhint">화면을 꺼도·다른 앱을 켜도 계속 재생됩니다(백그라운드 재생). 차에서·자기 전에 3회 반복으로 듣고, 아래 표에서 가리기 모드로 자문자답하세요.</p>
+
+<div class="numtools">
+<button class="toggle big" id="maskToggle" aria-pressed="false" aria-label="숫자 가리기"><i></i></button><span class="numtools-label">숫자 가리기(암기 모드)</span>
+<span class="numprog"><b id="numDone">0</b>/99 완료</span>
+<button class="mini" id="maskAll">모두 가리기</button>
+<button class="mini" id="numReset">체크 초기화</button>
+</div>
+<p class="hint">가리기 모드에서 숫자를 탭하면 그 항목만 정답이 보입니다. 체크는 이 기기에 저장돼 다음에 열어도 남아 있습니다.</p>
+<section class="numcat" id="cat-time">
+<h2 class="cat-h">⏱️ 기한 · 시간</h2>
+<p class="hint catdesc">10일·5일·72시간·30일처럼 하루 차이로 갈리는 기한부터.</p>
+<div class="numitem" data-key="time-1"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-1"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">열람 요구 처리</div><button type="button" class="numv" data-num="1">10일 이내</button><div class="numnote">요구일부터 계산. 연기하면 사유 소멸 후 지체 없이 열람</div></div></div>
+<div class="numitem" data-key="time-2"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-2"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">정정·삭제 조사·조치 후 통지</div><button type="button" class="numv" data-num="1">10일 이내</button><div class="numnote">조사 후 조치하고 그 결과를 통지</div></div></div>
+<div class="numitem" data-key="time-3"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-3"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">처리정지 요구 처리</div><button type="button" class="numv" data-num="1">지체 없이</button><div class="numnote">10일이 아니다 — 지체 없이</div></div></div>
+<div class="numitem" data-key="time-4"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-4"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">동의철회 시 파기</div><button type="button" class="numv" data-num="1">지체 없이</button><div class="numnote">다른 법적 근거까지 자동 소멸하는 것은 아님</div></div></div>
+<div class="numitem" data-key="time-5"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-5"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">개인정보 파기</div><button type="button" class="numv" data-num="1">5일 이내</button><div class="numnote">보유기간 종료·목적 달성일부터 5일</div></div></div>
+<div class="numitem" data-key="time-6"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-6"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">개인영상정보 파기</div><button type="button" class="numv" data-num="1">5일 이내</button><div class="numnote">보관기간 산정 곤란 시 30일이 기본값(법정 상한 아님)</div></div></div>
+<div class="numitem" data-key="time-7"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-7"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 통지</div><button type="button" class="numv" data-num="1">72시간 이내</button><div class="numnote">알게 된 때부터·1명이라도. &#x27;최종 확인 시점&#x27;이 아님</div></div></div>
+<div class="numitem" data-key="time-8"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-8"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 신고</div><button type="button" class="numv" data-num="1">72시간 이내</button><div class="numnote">1천 명 이상 / 민감·고유식별 / 외부 불법 접근</div></div></div>
+<div class="numitem" data-key="time-9"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-9"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 가능성 통지</div><button type="button" class="numv" data-num="1">72시간 이내</button><div class="numnote">2026.9.11 신설 — 2유형, 확정 시 추가 통지</div></div></div>
+<div class="numitem" data-key="time-10"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-10"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 통지 게시로 갈음</div><button type="button" class="numv" data-num="1">30일 이상</button><div class="numnote">연락처를 알 수 없을 때 홈페이지 게시</div></div></div>
+<div class="numitem" data-key="time-11"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-11"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">공공기관 목적 외 이용·제공 공개</div><button type="button" class="numv" data-num="1">30일 이내 · 10일 이상</button><div class="numnote">제공일부터 30일 이내 관보·홈피에 10일 이상</div></div></div>
+<div class="numitem" data-key="time-12"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-12"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">분쟁조정 조정안 수락 간주</div><button type="button" class="numv" data-num="1">15일 이내</button><div class="numnote">제시일부터 15일 미회신 → 수락 간주(재판상 화해 효력)</div></div></div>
+<div class="numitem" data-key="time-13"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-13"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">공공기관 개인정보파일 등록</div><button type="button" class="numv" data-num="1">60일 이내</button><div class="numnote">운용 시작일부터. 30일 아님</div></div></div>
+<div class="numitem" data-key="time-14"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-14"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 이사회 의결·신고</div><button type="button" class="numv" data-num="1">6개월 이내</button><div class="numnote">사유 발생일부터 · 소집 곤란 시 1년 범위 연장</div></div></div>
+<div class="numitem" data-key="time-15"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-15"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">PIA 개선사항 이행</div><button type="button" class="numv" data-num="1">1년 이내</button><div class="numnote">확인서 제출</div></div></div>
+<div class="numitem" data-key="time-16"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-16"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">접속기록 보관</div><button type="button" class="numv" data-num="1">1년 이상</button><div class="numnote">기본. 정보주체 접속기록은 제외</div></div></div>
+<div class="numitem" data-key="time-17"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-17"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">접속기록 보관 (강화)</div><button type="button" class="numv" data-num="1">2년 이상</button><div class="numnote">5만 명 이상 · 고유식별·민감정보 · 기간통신사업자</div></div></div>
+<div class="numitem" data-key="time-18"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-18"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">접근권한 부여·변경·말소 기록</div><button type="button" class="numv" data-num="1">3년 이상</button><div class="numnote">접속기록(1~2년)과 구분</div></div></div>
+<div class="numitem" data-key="time-19"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-19"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">내부관리계획 이행 실태 점검</div><button type="button" class="numv" data-num="1">연 1회 이상</button><div class="numnote">CPO가 점검</div></div></div>
+<div class="numitem" data-key="time-20"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-20"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">위탁 교육·감독</div><button type="button" class="numv" data-num="1">연 1회 이상</button><div class="numnote">표준</div></div></div>
+<div class="numitem" data-key="time-21"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-21"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">공공시스템 점검</div><button type="button" class="numv" data-num="1">반기 1회 이상</button><div class="numnote">취약점 점검 연 1회 + 외부 침투테스트 연 1회(제18조, 2027.1.1 시행)</div></div></div>
+<div class="numitem" data-key="time-22"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-22"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">백신 자동 업데이트</div><button type="button" class="numv" data-num="1">1일 1회 이상</button><div class="numnote">경보·보안공지 시 즉시</div></div></div>
+<div class="numitem" data-key="time-23"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-23"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과징금 미납 가산금</div><button type="button" class="numv" data-num="1">연 6% · 최대 60개월</button><div class="numnote">미납 가산금</div></div></div>
+<div class="numitem" data-key="time-24"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-24"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">전자상거래법 보존기간</div><button type="button" class="numv" data-num="1">5년 · 5년 · 3년 · 6개월</button><div class="numnote">계약·청약철회 5년 / 대금결제·재화공급 5년 / 불만·분쟁 3년 / 표시·광고 6개월</div></div></div>
+<div class="numitem" data-key="time-25"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-25"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">통신비밀보호법</div><button type="button" class="numv" data-num="1">12개월 · 3개월</button><div class="numnote">통신사실확인자료 12개월 / 접속지 추적자료 3개월</div></div></div>
+<div class="numitem" data-key="time-26"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-26"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">정보통신망법 거래관계 예외</div><button type="button" class="numv" data-num="1">6개월 이내</button><div class="numnote">거래 종료 후 6개월 내 동종 재화 광고는 사전동의 예외</div></div></div>
+<div class="numitem" data-key="time-27"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-27"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">정보통신망법 수신거부 처리결과 통지</div><button type="button" class="numv" data-num="1">14일 이내</button><div class="numnote">30일 아님</div></div></div>
+<div class="numitem" data-key="time-28"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-28"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">정보통신망법 수신동의 재확인</div><button type="button" class="numv" data-num="1">2년마다</button><div class="numnote">동의 받은 날부터</div></div></div>
+<div class="numitem" data-key="time-29"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-29"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">위치정보법 제3자 통보</div><button type="button" class="numv" data-num="1">매회 즉시</button><div class="numnote">동의 시 최대 30일 모아 통보 가능</div></div></div>
+<div class="numitem" data-key="time-30"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-30"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">국외 이전 중지명령 이의신청</div><button type="button" class="numv" data-num="1">7일 이내</button><div class="numnote">명령을 받은 날부터</div></div></div>
+<div class="numitem" data-key="time-31"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-31"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">위치정보 확인자료 보관</div><button type="button" class="numv" data-num="1">6개월 이상</button><div class="numnote">위치정보 이용·제공사실 확인자료</div></div></div>
+<div class="numitem" data-key="time-32"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-32"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">신용정보 상거래 종료 후 삭제</div><button type="button" class="numv" data-num="1">5년 이내</button><div class="numnote">다른 법령 보존 의무 시 분리 보관</div></div></div>
+<div class="numitem" data-key="time-33"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="time-33"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">GDPR 유출 통지</div><button type="button" class="numv" data-num="1">72시간 이내</button><div class="numnote">컨트롤러가 인지한 때부터 감독기구에 통지</div></div></div>
+</section>
+<section class="numcat" id="cat-money">
+<h2 class="cat-h">💰 금액 · 과징금 · 과태료 · 매출</h2>
+<p class="hint catdesc">3%·10%, 20억·50억, 900·1,800·3,000만 — 숫자만 바뀌는 함정.</p>
+<div class="numitem" data-key="money-1"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-1"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과징금 (일반)</div><button type="button" class="numv" data-num="1">전체 매출액 3% 이하 · 산정곤란 시 20억 원</button><div class="numnote">위반과 무관한 매출은 제외</div></div></div>
+<div class="numitem" data-key="money-2"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-2"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">징벌적 과징금</div><button type="button" class="numv" data-num="1">전체 매출액 10% 이하 · 산정곤란 시 50억 원</button><div class="numnote">2026.9.11 신설</div></div></div>
+<div class="numitem" data-key="money-3"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-3"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">예방투자 감경</div><button type="button" class="numv" data-num="1">최대 40%</button><div class="numnote">고의·중과실 위반은 제외</div></div></div>
+<div class="numitem" data-key="money-4"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-4"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">안전조치 위반 과태료</div><button type="button" class="numv" data-num="1">1차 900만 · 2차 1,800만 · 3차 이상 3,000만</button><div class="numnote">구 기준 600·1,200·2,400만</div></div></div>
+<div class="numitem" data-key="money-5"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-5"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과태료 (CCTV 위반)</div><button type="button" class="numv" data-num="1">5천만 원 이하</button><div class="numnote">과태료 4단계 중 최고</div></div></div>
+<div class="numitem" data-key="money-6"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-6"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과태료 (안전조치·유출통지·신고·CPO)</div><button type="button" class="numv" data-num="1">3천만 원 이하</button><div class="numnote">미신고도 3천만</div></div></div>
+<div class="numitem" data-key="money-7"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-7"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과태료 (국내대리인)</div><button type="button" class="numv" data-num="1">2천만 원 이하</button><div class="numnote">국내대리인 지정 위반</div></div></div>
+<div class="numitem" data-key="money-8"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-8"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">과태료 (처리방침·위탁계약)</div><button type="button" class="numv" data-num="1">1천만 원 이하</button><div class="numnote">과태료 최저 단계</div></div></div>
+<div class="numitem" data-key="money-9"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-9"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">법정손해배상</div><button type="button" class="numv" data-num="1">300만 원 이하</button><div class="numnote">유출등 시 상당한 금액</div></div></div>
+<div class="numitem" data-key="money-10"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-10"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">징벌적 손해배상</div><button type="button" class="numv" data-num="1">손해액의 5배 이하</button><div class="numnote">고의·중대한 과실</div></div></div>
+<div class="numitem" data-key="money-11"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-11"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">벌칙 1단계 (최고)</div><button type="button" class="numv" data-num="1">10년 이하 징역 · 1억 원 이하 벌금</button><div class="numnote">거짓·부정 취득 후 영리·부정 제공 / 공공업무 방해 변경·말소</div></div></div>
+<div class="numitem" data-key="money-12"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-12"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">벌칙 2단계</div><button type="button" class="numv" data-num="1">5년 이하 · 5천만 원 이하</button><div class="numnote">무단 제3자 제공·목적 외 이용·누설·권한초과 유출·훼손</div></div></div>
+<div class="numitem" data-key="money-13"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-13"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">벌칙 3단계</div><button type="button" class="numv" data-num="1">3년 이하 · 3천만 원 이하</button><div class="numnote">거짓 동의 취득 / 고정형 CCTV 조작·녹음</div></div></div>
+<div class="numitem" data-key="money-14"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-14"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">벌칙 4단계</div><button type="button" class="numv" data-num="1">2년 이하 · 2천만 원 이하</button><div class="numnote">그 밖의 위반</div></div></div>
+<div class="numitem" data-key="money-15"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-15"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">양벌규정 (법인)</div><button type="button" class="numv" data-num="1">7천만 원 이하</button><div class="numnote">10년 단계 기준 · 상당한 주의·감독 시 면책</div></div></div>
+<div class="numitem" data-key="money-16"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-16"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CCTV 목적 외 조작·녹음</div><button type="button" class="numv" data-num="1">3년 이하 · 3천만 원 이하</button><div class="numnote">임의조작·다른 곳 촬영</div></div></div>
+<div class="numitem" data-key="money-17"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="money-17"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">GDPR 과징금</div><button type="button" class="numv" data-num="1">2,000만 유로 또는 전 세계 연 매출 4%</button><div class="numnote">둘 중 높은 금액</div></div></div>
+</section>
+<section class="numcat" id="cat-people">
+<h2 class="cat-h">👥 인원 · 건수 · 기준</h2>
+<p class="hint catdesc">1명·1천 명·5만·50만·100만·1,800억, 그리고 항목 개수.</p>
+<div class="numitem" data-key="people-1"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-1"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 통지 대상</div><button type="button" class="numv" data-num="1">1명이라도</button><div class="numnote">인원 기준 없이 전원 통지</div></div></div>
+<div class="numitem" data-key="people-2"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-2"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">유출 신고 인원 기준</div><button type="button" class="numv" data-num="1">1천 명 이상</button><div class="numnote">민감·고유식별은 인원 무관</div></div></div>
+<div class="numitem" data-key="people-3"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-3"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">PIA (민감·고유식별)</div><button type="button" class="numv" data-num="1">5만 명 이상</button><div class="numnote">공공기관 의무</div></div></div>
+<div class="numitem" data-key="people-4"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-4"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">PIA (파일 연계)</div><button type="button" class="numv" data-num="1">50만 명 이상</button><div class="numnote">연계 결과 기준</div></div></div>
+<div class="numitem" data-key="people-5"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-5"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">PIA (일반 파일)</div><button type="button" class="numv" data-num="1">100만 명 이상</button><div class="numnote">단일 파일 기준</div></div></div>
+<div class="numitem" data-key="people-6"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-6"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (매출)</div><button type="button" class="numv" data-num="1">연간 매출액 등 1,800억 원 초과</button><div class="numnote">구 기준 1,500억</div></div></div>
+<div class="numitem" data-key="people-7"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-7"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (민감·고유식별)</div><button type="button" class="numv" data-num="1">5만 명 이상</button><div class="numnote">1,800억 초과와 함께 충족</div></div></div>
+<div class="numitem" data-key="people-8"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-8"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (일반)</div><button type="button" class="numv" data-num="1">100만 명 이상</button><div class="numnote">1,800억 초과와 함께 충족</div></div></div>
+<div class="numitem" data-key="people-9"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-9"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (대학)</div><button type="button" class="numv" data-num="1">재학생 2만 명 이상</button><div class="numnote">대학원 포함, 전년도 말 기준</div></div></div>
+<div class="numitem" data-key="people-10"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-10"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (병원)</div><button type="button" class="numv" data-num="1">상급종합병원</button><div class="numnote">규모 기준 없음</div></div></div>
+<div class="numitem" data-key="people-11"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-11"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 강화 (공공)</div><button type="button" class="numv" data-num="1">공공시스템운영기관</button><div class="numnote">이사회 의결 + 보호위 신고</div></div></div>
+<div class="numitem" data-key="people-12"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-12"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">전문 CPO 자격</div><button type="button" class="numv" data-num="1">관련 경력 4년 + 개인정보보호 2년</button><div class="numnote">6개월은 신고 기한 — 섞는 함정</div></div></div>
+<div class="numitem" data-key="people-13"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-13"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPO 학위 인정</div><button type="button" class="numv" data-num="1">박사 2년 · 석사 1년 · 학사 6개월</button><div class="numnote">경력에 합산</div></div></div>
+<div class="numitem" data-key="people-14"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-14"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">접속기록 2년 대상</div><button type="button" class="numv" data-num="1">5만 명 이상</button><div class="numnote">고유식별·민감정보·기간통신사업자 포함</div></div></div>
+<div class="numitem" data-key="people-15"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-15"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">인터넷망 차단 (이용자)</div><button type="button" class="numv" data-num="1">일평균 100만 명 이상</button><div class="numnote">전년도 말 기준 직전 3개월</div></div></div>
+<div class="numitem" data-key="people-16"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-16"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">인터넷망 차단 (매출)</div><button type="button" class="numv" data-num="1">정보통신서비스 부문 매출 100억 원 이상</button><div class="numnote">이용자 수와 별개 요건</div></div></div>
+<div class="numitem" data-key="people-17"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-17"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">키 관리·재해대비 대상</div><button type="button" class="numv" data-num="1">10만 명(대·중견·공공) / 100만 명(중소·단체)</button><div class="numnote">두 의무 기준 동일</div></div></div>
+<div class="numitem" data-key="people-18"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-18"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">내부관리계획</div><button type="button" class="numv" data-num="1">18항목 · 1만 명 미만 생략 가능</button><div class="numnote">소상공인·개인·단체</div></div></div>
+<div class="numitem" data-key="people-19"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-19"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">위탁 계약서</div><button type="button" class="numv" data-num="1">6항목</button><div class="numnote">목적·범위, 재위탁 제한, 감독, 손해배상 등</div></div></div>
+<div class="numitem" data-key="people-20"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-20"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">수집·이용 근거</div><button type="button" class="numv" data-num="1">7가지</button><div class="numnote">제15조 제1항 — 공중위생 긴급 필요 포함</div></div></div>
+<div class="numitem" data-key="people-21"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-21"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">제3자 제공 고지</div><button type="button" class="numv" data-num="1">5가지</button><div class="numnote">제공받는 자·목적·항목·기간·거부권 및 불이익</div></div></div>
+<div class="numitem" data-key="people-22"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-22"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">처리방침 필수 기재</div><button type="button" class="numv" data-num="1">11항목</button><div class="numnote">제3자 제공·위탁·민감정보·가명정보는 &#x27;해당 시&#x27;</div></div></div>
+<div class="numitem" data-key="people-23"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-23"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">정보주체 권리</div><button type="button" class="numv" data-num="1">7가지</button><div class="numnote">열람·정정삭제·처리정지·동의철회·손해배상·자동화결정·전송요구</div></div></div>
+<div class="numitem" data-key="people-24"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-24"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">열람 거절 사유</div><button type="button" class="numv" data-num="1">3가지</button><div class="numnote">법률 금지·타인 피해·공공기관 5대 업무 지장</div></div></div>
+<div class="numitem" data-key="people-25"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-25"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">공공기관 5대 업무</div><button type="button" class="numv" data-num="1">5가지</button><div class="numnote">조세 / 성적·입학 / 시험·자격 / 보상금·급부금 / 감사·조사</div></div></div>
+<div class="numitem" data-key="people-26"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-26"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">처리정지 거절 사유</div><button type="button" class="numv" data-num="1">4가지</button><div class="numnote">계약 이행 곤란 + 해지 의사 미표명 포함</div></div></div>
+<div class="numitem" data-key="people-27"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-27"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">자동화된 결정 요건</div><button type="button" class="numv" data-num="1">3가지</button><div class="numnote">완전 자동화 + 중대한 영향 + 행정청 자동처분 제외</div></div></div>
+<div class="numitem" data-key="people-28"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-28"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">고정형 CCTV 예외</div><button type="button" class="numv" data-num="1">5가지</button><div class="numnote">이동형은 3가지</div></div></div>
+<div class="numitem" data-key="people-29"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-29"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">징벌적 과징금 요건</div><button type="button" class="numv" data-num="1">3가지</button><div class="numnote">3년 내 반복 / 1천만 명 피해 / 시정명령 불이행 후 유출</div></div></div>
+<div class="numitem" data-key="people-30"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-30"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">고유식별정보</div><button type="button" class="numv" data-num="1">4종</button><div class="numnote">주민등록·여권·운전면허·외국인등록번호</div></div></div>
+<div class="numitem" data-key="people-31"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-31"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">민감정보</div><button type="button" class="numv" data-num="1">유전 · 범죄경력 · 생체인식 · 인종·민족</button><div class="numnote">사상·신념·노동조합·정당·정치적 견해·건강·성생활 포함</div></div></div>
+<div class="numitem" data-key="people-32"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-32"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">손해배상 3종</div><button type="button" class="numv" data-num="1">일반 · 300만 원 · 5배</button><div class="numnote">입증책임은 처리자</div></div></div>
+<div class="numitem" data-key="people-33"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-33"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">OECD 프라이버시 원칙</div><button type="button" class="numv" data-num="1">8원칙</button><div class="numnote">1980년 — 개인참여·책임 포함</div></div></div>
+<div class="numitem" data-key="people-34"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-34"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISMS</div><button type="button" class="numv" data-num="1">80개 (16+64)</button><div class="numnote">정보보호 관리체계</div></div></div>
+<div class="numitem" data-key="people-35"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-35"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISMS-P</div><button type="button" class="numv" data-num="1">101개 (16+64+21)</button><div class="numnote">개인정보 처리 단계 21개 추가</div></div></div>
+<div class="numitem" data-key="people-36"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-36"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">개인정보 처리 단계 21</div><button type="button" class="numv" data-num="1">7+5+4+2+3</button><div class="numnote">수집7·보유이용5·제공4·파기2·권리보호3</div></div></div>
+<div class="numitem" data-key="people-37"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-37"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISMS-P 유효기간</div><button type="button" class="numv" data-num="1">3년</button><div class="numnote">사후심사 매년 1회 이상</div></div></div>
+<div class="numitem" data-key="people-38"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="people-38"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">침해사고 대응</div><button type="button" class="numv" data-num="1">5단계</button><div class="numnote">탐지 → 초동대응·격리 → 분석 → 통지·신고 → 복구·재발방지</div></div></div>
+</section>
+<section class="numcat" id="cat-etc">
+<h2 class="cat-h">📅 ISMS-P · 시행일 · 기타</h2>
+<p class="hint catdesc">2026.7.1·2026.9.11·2027.7.1처럼 시행일이 섞이는 개정 포인트.</p>
+<div class="numitem" data-key="etc-1"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-1"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">개인정보 보호법 개정 시행</div><button type="button" class="numv" data-num="1">2026.9.11 (법률 제21445호)</button><div class="numnote">징벌적 과징금·유출 가능성 통지·CPO 강화</div></div></div>
+<div class="numitem" data-key="etc-2"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-2"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">개인정보 보호법 시행령</div><button type="button" class="numv" data-num="1">대통령령 제36671호 · 2026.9.11 시행</button><div class="numnote">CPO 1,800억·안전조치 과태료 별표</div></div></div>
+<div class="numitem" data-key="etc-3"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-3"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">안전성 확보조치 기준</div><button type="button" class="numv" data-num="1">고시 제2026-9호 · 2026.7.1 시행</button><div class="numnote">접속기록에서 정보주체 제외</div></div></div>
+<div class="numitem" data-key="etc-4"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-4"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">고시 제18조 (취약점·침투테스트)</div><button type="button" class="numv" data-num="1">2027.1.1 시행</button><div class="numnote">공공시스템운영기관 연 1회</div></div></div>
+<div class="numitem" data-key="etc-5"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-5"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISMS-P 의무화</div><button type="button" class="numv" data-num="1">2027.7.1 시행</button><div class="numnote">중요 개인정보처리자</div></div></div>
+<div class="numitem" data-key="etc-6"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-6"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISMS-P 취득기한</div><button type="button" class="numv" data-num="1">2027년 상반기 시행령으로 유보</button><div class="numnote">2028.12.31은 입법예고안 — 확정 아님</div></div></div>
+<div class="numitem" data-key="etc-7"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-7"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">Global CBPR</div><button type="button" class="numv" data-num="1">2025.6.2 운영 시작</button><div class="numnote">APEC CBPR의 글로벌 확장</div></div></div>
+<div class="numitem" data-key="etc-8"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-8"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">ISO/IEC 27001 · 27701 · 29100</div><button type="button" class="numv" data-num="1">정보보호 · PIMS · 프라이버시 프레임워크</button><div class="numnote">27701은 27001 전제</div></div></div>
+<div class="numitem" data-key="etc-9"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-9"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPPG 시험</div><button type="button" class="numv" data-num="1">2026-12-06(일) 15:00~17:00</button><div class="numnote">입실 14:00~14:30</div></div></div>
+<div class="numitem" data-key="etc-10"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-10"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">CPPG 합격 기준</div><button type="button" class="numv" data-num="1">평균 60점 이상 · 과목별 40점 미만 과락</button><div class="numnote">100문항 100점</div></div></div>
+<div class="numitem" data-key="etc-11"><label class="numchk" aria-label="암기 완료"><input type="checkbox" data-check="etc-11"><span class="cbox" aria-hidden="true"></span></label><div class="numtext"><div class="numk">공식 과목 배점</div><button type="button" class="numv" data-num="1">10 · 20 · 25 · 30 · 15</button><div class="numnote">1·2·3·4·5과목 — 4과목 보호조치가 최대</div></div></div>
+</section>
+</section>
+</main>
+
+<main id="examView" class="view" hidden>
+<section class="exampanel">
+<div class="sec-head"><h1>📝 실전 모의고사</h1><div class="sub">1~6회차 · 총 90문항 · 문제 + 5지선다 + 정답 + 전 선지 해설</div></div>
+<div class="rounds" id="rounds">
+<button class="rbtn" data-round="1" aria-pressed="false"><b>1회차</b><span>본인 채점 15/15 (100점)</span></button>
+<button class="rbtn" data-round="2" aria-pressed="false"><b>2회차</b><span>본인 채점 14/15 (93.3점)</span></button>
+<button class="rbtn" data-round="3" aria-pressed="false"><b>3회차</b><span>본인 채점 13/15 (86.7점)</span></button>
+<button class="rbtn" data-round="4" aria-pressed="false"><b>4회차</b><span>본인 채점 13/15 (86.7점)</span></button>
+<button class="rbtn" data-round="5" aria-pressed="false"><b>5회차</b><span>본인 채점 12/15 (80.0점)</span></button>
+<button class="rbtn" data-round="6" aria-pressed="false"><b>6회차</b><span>본인 채점 13/15 (86.7점)</span></button>
+</div>
+<p class="hint">회차를 고르고 1~5번 선지를 탭하면 바로 채점됩니다. 틀리면 정답이 표시되고 해설이 열립니다. 진행 상황은 이 기기에 저장됩니다.</p>
+<section class="round" id="round-1" data-round="1" hidden>
+<div class="round-head"><h2>실전 모의고사 1회차</h2><div class="round-meta">2026-11-30 08:30 · 최신 개정 · 오답/물음표 · 지엽 혼합</div><div class="round-score" data-score="1">아직 안 풀었어요</div></div>
+<p class="round-intro">과락 방지(1~4) + 오답·물음표 복습(5~11) + 낯선 지엽·고난도 사례(12~15) 구성.</p>
+<div class="round-tools"><button class="mini allexp" data-round="1">해설 전체 펼치기</button><button class="mini resetround" data-round="1">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="1" data-q="1" data-a="5">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 개인정보 수집·이용 및 유출 통지·신고에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공중위생 등 공공의 안전과 안녕을 위하여 긴급히 필요한 경우에는 정보주체의 동의 없이 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자는 개인정보가 유출되었음을 알게 된 때부터 72시간 이내에 해당 정보주체에게 유출 사실 등을 알려야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>유출 규모가 1,000명 이상이거나 민감정보·고유식별정보가 유출된 경우 72시간 이내에 개인정보보호위원회 또는 한국인터넷진흥원에 신고하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보가 분실·도난·유출된 경우뿐 아니라 위조·변조 또는 훼손된 경우에도 통지·신고 대상에 포함된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보 유출 가능성이 인정되는 경우에는 정보주체에게 통지할 의무는 없고, 개인정보보호위원회에만 72시간 이내에 신고하면 된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">① O — 제15조 제1항 제7호(공중위생 등 공공의 안전·안녕 긴급 필요).</div><div class="exline">② O — &#x27;알게 된 때&#x27;부터 72시간 이내.</div><div class="exline">③ O — 1천 명 이상 또는 민감정보·고유식별정보는 인원 무관 신고.</div><div class="exline">④ O — 위조·변조·훼손(랜섬웨어 포함)도 유출등.</div><div class="exline">⑤ X — 2026.9.11 신설된 &#x27;유출 가능성 통지&#x27;에 따라 정보주체에게도 72시간 이내 통지해야 합니다. 신고만 하면 되는 것이 아닙니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="2" data-a="1">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」(2026년 9월 시행 개정 포함)상 과징금·과태료·손해배상에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>과징금은 위반행위와 관련 없는 매출액을 제외한 전체 매출액의 100분의 3 이하로 부과함이 원칙이며, 매출액 산정이 곤란한 경우 20억 원 이하로 부과할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>중대·반복적인 위반행위에 대한 징벌적 과징금은 전체 매출액의 100분의 10 이하로 상향되었으나, 매출액 산정이 곤란한 경우의 상한은 20억 원으로 동일하다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>사전 예방투자 감경(최대 40%)은 고의 또는 중대한 과실이 인정되는 위반행위에도 일괄 적용된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>안전성 확보조치 의무 위반에 대한 과태료는 1차 600만 원, 2차 1,200만 원, 3차 이상 3,000만 원 이하로 부과된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>징벌적 손해배상은 손해액의 최대 3배, 법정 손해배상은 최대 500만 원 이하로 청구할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 무관한 매출 제외 전체 매출액 3% 이하, 산정 곤란 시 20억 원 이하.</div><div class="exline">② X — 징벌적 과징금(10%)은 산정 곤란 시 20억이 아니라 50억 원 이하.</div><div class="exline">③ X — 예방투자 감경(최대 40%)은 고의·중과실이 없을 때만.</div><div class="exline">④ X — 2026.9 개정 안전조치 과태료는 1차 900만 / 2차 1,800만 / 3차 이상 3,000만.</div><div class="exline">⑤ X — 징벌적 손해배상 5배, 법정 손해배상 300만 원 이하.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="3" data-a="5">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 보호책임자(CPO) 자격 및 지정 기준에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>일정 기준 이상의 개인정보처리자는 경력 요건을 갖춘 전문 개인정보 보호책임자를 지정하고 개인정보보호위원회에 6개월 이내에 신고하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>2026년 9월 시행 개정 시행령 기준 전문 개인정보 보호책임자 지정 대상 매출액 기준은 연간 매출액 등 1,800억 원 초과이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자는 개인정보 보호책임자가 업무를 독립적으로 수행할 수 있도록 보장하여야 하며 정당한 이유 없이 인사상 불이익을 주어서는 안 된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보 보호책임자는 개인정보 처리 실태를 점검하고 연 1회 이상 이사회 또는 대표자에게 보고할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공기관과 대기업은 규모와 무관하게 모두 경력 4년 이상의 외부 전문가만을 개인정보 보호책임자로 선임하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 6개월 내 신고(이사회 의결 포함), 1,800억 원 초과, 독립성·인사 불이익 금지, 연 1회 이상 이사회·대표자 보고.</div><div class="exline">⑤ X — &#x27;외부 전문가&#x27;만 선임해야 하는 것이 아니라, 내부 임직원이라도 경력 요건(4년 중 2년)을 갖추면 전문 CPO가 될 수 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="4" data-a="1">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」(고시 제2026-9호 포함)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>접속기록은 최소 1년 이상 보관하여야 하며, 5만 명 이상의 정보주체에 관하여 처리하거나 고유식별·민감정보를 처리하는 경우 또는 기간통신사업자는 최소 2년 이상 보관하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>현행 고시 제2026-9호상 접속기록 점검 주기는 법령에 &#x27;매월 1회 이상&#x27;으로만 고정되어 있어 내부관리계획으로 달리 정할 수 없다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리시스템에 대한 접근권한 부여·변경·말소 내역은 최소 2년간 보관하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>비밀번호 작성규칙은 영문·숫자·특수문자 중 3종 이상 조합 시 최소 10자리, 2종 이상 조합 시 최소 8자리 이상으로 설정한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공시스템 운영기관에 대한 추가 안전성 확보조치 기준은 고시에는 규정되어 있지 않고 별도 행정규칙으로만 존재한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 접속기록 1년 이상, 5만 명 이상·고유식별·민감정보·기간통신사업자는 2년 이상.</div><div class="exline">② X — 고시 제2026-9호는 점검 &#x27;주기·방법·사후조치 절차&#x27;를 내부관리계획으로 정해 이행하도록 규정(월 1회는 종전 기준).</div><div class="exline">③ X — 접근권한 기록은 3년 이상.</div><div class="exline">④ X — 2종 이상 10자리, 3종 이상 8자리로 뒤바꾼 함정.</div><div class="exline">⑤ X — 고시 제3장에 공공시스템운영기관 추가 기준이 규정되어 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="5" data-a="4">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 제3자 제공, 처리위탁 및 영업양도에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>제3자 제공 동의를 받을 때 고지해야 하는 필수 사항에는 정보주체의 동의 거부 권리 및 거부 시 불이익 내용이 포함된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>재화나 서비스의 홍보 또는 판매 권유를 위하여 개인정보 처리 업무를 위탁하는 경우, 위탁하는 업무의 내용과 수탁자를 정보주체에게 별도로 알려야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>수탁자가 위탁받은 개인정보 처리 업무를 제3자에게 다시 위탁(재위탁)하려면 위탁자의 동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>영업의 양도·합병 등으로 개인정보가 이전되는 경우 양수인은 이전받은 사실을 지체 없이 정보주체에게 통지해야 하며, 양도인에게는 통지 의무가 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>제3자 제공은 제공받는 자의 업무와 이익을 위해 이전하는 것이고, 처리위탁은 위탁자의 업무 목적을 위해 수탁자가 처리하는 것이다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①~③, ⑤ O.</div><div class="exline">④ X — 영업양도 시 양도인은 이전 사실·이전받는 자·거부 방법과 효과를 미리 통지해야 하고, 양수인도 지체 없이 통지해야 합니다. 양도인에게 통지 의무가 없다는 서술이 틀렸습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="6" data-a="1">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">공공기관의 개인정보 처리 특례에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공기관이 목적 외의 용도로 개인정보를 이용하거나 제3자에게 제공한 경우, 이용·제공한 날부터 30일 이내에 관보 또는 인터넷 홈페이지에 10일 이상 계속 게재하여 공개하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>공공기관의 장이 개인정보파일을 운용하기 시작한 날부터 30일 이내에 개인정보보호위원회에 등록하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>공공기관이 내부 업무 처리만을 위하여 운용하는 개인정보파일이라도 예외 없이 모두 등록 및 공개 대상이다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>공공기관의 개인정보 보호수준 평가 결과 미흡 등급을 받은 기관에 대하여 개인정보보호위원회는 개선 권고를 할 수 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공기관 개인정보 처리방침 평가 대상 기관은 평가 결과에 대하여 이의를 신청할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 30일 이내 게재, 10일 이상 공개.</div><div class="exline">② X — 파일 등록은 운용 시작일부터 60일 이내(30일 아님).</div><div class="exline">③ X — 내부 업무용·일회성·국가안보·범죄수사 등은 등록·공개 제외.</div><div class="exline">④ X — 미흡 기관에는 개선 권고 가능.</div><div class="exline">⑤ X — 평가 결과에 이의신청 가능.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="7" data-a="4">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">다음 중 정보주체의 권리 행사에 관한 설명으로 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 정보주체는 대리인을 통하여 개인정보의 정정·삭제를 요구할 수 있으며, 개인정보처리자가 정정·삭제를 한 경우 해당 개인정보를 제공받은 제3자에게도 지체 없이 알려야 한다.</div><div>ㄴ. 다른 법령에 따라 보존 의무가 명시된 개인정보에 대해 정보주체가 삭제를 요구하면, 다른 개인정보와 분리하여 보관하는 조치를 취한 뒤 삭제 거절을 알릴 수 있다.</div><div>ㄷ. 완전 자동화된 시스템으로 채용·신용평가 등 중대한 결정을 내린 경우, 정보주체는 거부할 수 있으며 계약 이행 등 거부권 예외에 해당하면 설명 요구권도 함께 소멸한다.</div><div>ㄹ. 정보주체가 계약 해지 의사 없이 처리정지만 요구하여 계약상 급부 이행이 불가능한 경우, 개인정보처리자는 처리정지 요구를 거절할 수 있다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄴ·ㄹ).</div><div class="exline">ㄱ O — 대리인 요구 가능, 정정·삭제 시 제3자에게 통지.</div><div class="exline">ㄴ O — 타 법령 보존 의무 시 분리 보관 후 삭제 거절.</div><div class="exline">ㄷ X — 거부권 예외(동의·법률·계약)여도 설명 요구권은 별도로 유지됩니다.</div><div class="exline">ㄹ O — 계약 이행 곤란 + 계약 해지 의사 미표명은 처리정지 거절 사유.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="8" data-a="4">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">영상정보처리기기(고정형·이동형) 운영에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>이동형 영상정보처리기기 규정은 업무를 목적으로 개인정보를 처리하는 경우에 적용되므로, 개인이 취미 활동으로 드론을 촬영하는 경우에는 적용되지 않는다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>공개된 장소에 고정형 CCTV를 설치·운영할 때는 안내판을 설치해야 하나, 건물 안에 다수의 기기를 설치하는 경우 출입구 등 잘 보이는 곳에 안내판 1개만 설치할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>업무 목적으로 이동형 영상정보처리기기로 촬영할 때는 불빛, 소리, 안내판 등 촬영 사실을 표시하여 정보주체가 쉽게 알 수 있도록 해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>인명 구조나 재난 구호 등을 위하여 급박한 필요가 있는 경우라도 이동형 기기 촬영 시 사전 촬영 사실 표시·안내는 생략할 수 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공개된 장소에 설치된 고정형 CCTV라도 목욕실, 화장실, 발한실, 탈의실 등 개인의 사생활을 현저히 침해할 우려가 있는 장소에는 설치가 금지된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①~③, ⑤ O — 취미 드론 제외, 건물 내 다수 기기는 안내판 1개 가능, 업무 목적 이동형은 표시 의무, 사생활 침해 장소 설치 금지.</div><div class="exline">④ X — 인명 구조·재난 구호 등 급박한 필요가 있으면 촬영 사실 표시·안내를 생략할 수 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="9" data-a="1">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 암호화 및 안전성 확보조치 대상 기준에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>암호 키 생성·이용·보관·배포·파기 절차 수립 대상과 재해·재난 대비 위기대응 매뉴얼 수립 대상 기준은 동일하다(10만 명 이상 대·중견·공공기관 또는 100만 명 이상 중소기업·단체).</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>비밀번호는 관리자의 확인 및 복구가 가능하도록 양방향 대칭키 알고리즘을 사용하여 암호화 저장하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>주민등록번호는 인터넷 구간으로 송수신할 때만 암호화하면 되고, 내부망에 저장할 때는 암호화하지 않아도 된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>DMZ 구간에 고유식별정보를 저장하는 경우에도 내부망과 동일하게 위험도 분석을 통해 암호화 적용 여부를 결정할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>일방향 해시 알고리즘의 대표적인 예로는 AES-256과 ARIA가 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 두 의무 모두 10만 명 이상 대·중견·공공 / 100만 명 이상 중소·단체.</div><div class="exline">② X — 비밀번호는 일방향 해시(복호화 불가).</div><div class="exline">③ X — 주민등록번호는 내부망 저장 시에도 암호화.</div><div class="exline">④ X — DMZ는 위험도 분석 예외 없이 암호화 필수.</div><div class="exline">⑤ X — AES-256·ARIA는 양방향 대칭키, 일방향 해시는 SHA-256 등.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="10" data-a="5">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">벌칙 및 「신용정보법」에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>거짓이나 부정한 수단으로 개인정보를 취득하고, 영리 또는 부정한 목적으로 이를 제3자에게 제공한 자는 10년 이하의 징역 또는 1억 원 이하의 벌금에 처한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리시스템에 접근권한이 없는 자가 정당한 권한을 초과하여 개인정보를 유출한 경우, 행위자뿐 아니라 법인도 양벌규정으로 처벌될 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>「신용정보법」상 본인신용정보관리업(마이데이터)을 영위하려는 자는 금융위원회에 등록이 아닌 허가를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>「신용정보법」상 개인신용정보가 1만 명 이상 누설된 경우 지체 없이(72시간 이내) 금융위원회에 신고해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>「신용정보법」상 상거래 거절 등 불이익을 줄 수 있는 경우에도 개인신용정보의 자동화 평가 결과에 대한 설명 요구권은 인정되지 않는다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 10년/1억, 양벌규정, 마이데이터 허가제, 1만 명 이상 72시간 신고.</div><div class="exline">⑤ X — 신용정보법에서도 상거래 거절 등 불이익이 있으면 자동화 평가 결과에 대한 설명 요구권이 인정됩니다(프로파일링 대응권).</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="11" data-a="1">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 분쟁조정, 영향평가(PIA) 및 ISMS-P에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보 분쟁조정위원회의 조정안을 당사자가 통지받은 날부터 15일 이내에 수락 여부를 알리지 않으면 조정을 수락한 것으로 본다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 영향평가(PIA) 결과 개선이 필요한 사항이 도출된 경우, 해당 기관은 특별한 사유가 없는 한 2년 이내에 개선 조치를 이행해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 영향평가는 일반 보안 컨설팅 업체라면 누구나 수행할 수 있으며, 개인정보보호위원회의 평가기관 지정 제도는 없다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ISMS-P 인증의 유효기간은 5년이며, 인증 취득 후 유효기간 중 사후심사는 면제된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ISMS-P 의무화 확대(공공·대규모 처리자 등)의 시행일은 2028년 12월 31일로 확정 공포되었다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 15일 내 미회신 시 수락 간주(재판상 화해 효력).</div><div class="exline">② X — 개선 조치는 1년 이내.</div><div class="exline">③ X — 보호위가 지정한 평가기관만 수행.</div><div class="exline">④ X — 유효기간 3년, 사후심사 매년 1회.</div><div class="exline">⑤ X — 의무화 시행일은 2027.7.1(2028.12.31은 입법예고안에서 유보).</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="12" data-a="5">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">가명정보의 결합 및 반출 절차에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>서로 다른 개인정보처리자가 보유한 가명정보를 결합하려는 경우 개인정보보호위원회 또는 관계 중앙행정기관의 장이 지정한 결합전문기관이 결합을 수행한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>결합신청자는 결합된 가명정보를 결합전문기관 내부의 안전한 분석공간에서 분석한 뒤, 반출심사위원회의 승인을 거쳐 외부로 반출할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>결합전문기관이 결합을 수행할 때 결합 키 생성 업무와 실제 결합 수행 업무는 결합키관리기관 등을 통해 분리하여 처리할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>가명정보를 처리하는 과정에서 특정 개인을 알아볼 수 있는 정보가 생성된 경우 즉시 해당 정보의 처리를 중지하고 지체 없이 회수·파기해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>가명정보의 결합은 영리 목적의 통계 작성이나 산업적 연구에는 허용되지 않고, 공공기관의 공익 목적 연구에만 한정된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 결합전문기관 결합, 분석공간 분석 후 반출심사위 승인, 결합키관리기관 분리, 재식별 정보 생성 시 즉시 중지·회수·파기.</div><div class="exline">⑤ X — 가명정보 결합은 공익 목적뿐 아니라 영리 목적의 통계작성·산업적 연구에도 허용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="13" data-a="5">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">국내외 개인정보보호 제도 및 원칙에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>OECD 프라이버시 8원칙에는 수집제한, 정보정확성, 목적명확화, 이용제한, 안전확보, 공개, 개인참여, 책임의 원칙이 포함된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>유럽연합 GDPR상 정보주체의 권리에는 삭제권(잊혀질 권리)과 개인정보 이동권(Data Portability)이 포함된다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>GDPR상 핵심 처리 원칙이나 국외 이전 요건 등 중대한 위반에 대해서는 전 세계 연간 매출액의 최대 4% 또는 2,000만 유로 중 높은 금액까지 과징금이 부과될 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>APEC CBPR은 아태지역 회원국 간 자율 인증 체계이며, 이를 전 세계로 확장한 Global CBPR 포럼 인증 제도는 2025년 6월부터 운영이 시작되었다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>「개인정보 보호법」상 개인정보파일의 등록 및 공개 의무는 민간 기업과 공공기관 모두에게 동일하게 적용된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 개인정보파일 등록·공개 의무는 공공기관에만 적용됩니다(민간 기업 해당 없음).</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="14" data-a="5">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 처리방침의 작성·공개 및 평가제에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보 처리방침에는 처리 목적, 처리 및 보유 기간, 제3자 제공에 관한 사항, 위탁에 관한 사항, 정보주체의 권리·의무 및 행사방법 등이 포함되어야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자는 처리방침을 정하거나 변경하는 경우 정보주체가 쉽게 확인할 수 있도록 인터넷 홈페이지 등에 지속적으로 게재해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>처리방침을 변경하는 경우에는 변경 전후의 내용을 비교하여 공개하는 등 정보주체가 변경 사항을 쉽게 알 수 있도록 조치해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보보호위원회는 개인정보 처리방침 평가 대상자를 선정하여 처리방침의 적정성과 가독성 등을 평가하고 개선을 권고할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보 처리방침은 정보주체의 동의를 받아야 효력이 발생하므로, 내용을 변경할 때마다 전체 회원으로부터 재동의를 받아야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 처리방침은 정보주체의 동의로 효력이 생기는 것이 아니고, 변경 시 전체 회원 재동의 의무도 없습니다. 변경 전후 비교 공개로 충분합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="1" data-q="15" data-a="4">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">[사례형] 연 매출액 2,000억 원, 개인정보 보유량 120만 명인 플랫폼 기업 A사는 최근 해킹으로 회원 800명의 이름·연락처·주민등록번호가 유출된 정황을 12월 1일 10시에 인지했다. 다음 중 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. A사는 2026년 9월 시행 개정 시행령 기준 전문 개인정보 보호책임자(CPO) 지정·신고 의무 대상(연 매출 1,800억 원 초과)에 해당한다.</div><div>ㄴ. 유출 인원이 1,000명 미만이므로 개인정보보호위원회 또는 KISA 신고 대상에서는 제외되나, 정보주체에게는 알게 된 때부터 72시간 이내에 통지해야 한다.</div><div>ㄷ. A사는 보유량 10만 명 이상 대·중견기업에 해당하므로 암호 키 관리 절차 및 재해·재난 대비 위기대응 매뉴얼 수립 대상이다.</div><div>ㄹ. A사가 접속기록을 1년만 보관하고 있었다면, 보유량 5만 명 이상 및 고유식별정보 처리 기준(최소 2년 이상) 위반에 해당한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 매출 2,000억 &gt; 1,800억 초과 → 전문 CPO 지정·신고 대상.</div><div class="exline">ㄴ X — 800명이라도 주민등록번호(고유식별정보)가 포함되어 신고 대상입니다. 1천 명 이상 &#x27;또는&#x27; 고유식별정보.</div><div class="exline">ㄷ O — 120만 명 대·중견기업 → 키 관리·위기대응 매뉴얼 대상.</div><div class="exline">ㄹ O — 5만 명 이상 + 고유식별정보 → 접속기록 2년 이상 의무 위반.</div></div></div>
+</article>
+</section>
+<section class="round" id="round-2" data-round="2" hidden>
+<div class="round-head"><h2>실전 모의고사 2회차</h2><div class="round-meta">2026-12-01 08:30 · 과락방지 · 3/4과목 보호조치 · 5과목 타법/ISO</div><div class="round-score" data-score="2">아직 안 풀었어요</div></div>
+<p class="round-intro">과락 방지(1~4) + 3·4과목 보호조치(5~8) + 5과목·타법·고난도 사례(9~15).</p>
+<div class="round-tools"><button class="mini allexp" data-round="2">해설 전체 펼치기</button><button class="mini resetround" data-round="2">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="2" data-q="1" data-a="5">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 기한·기간에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보 보유기간 경과·처리목적 달성 시 지체 없이 파기하되, 파기 사유 발생일로부터 5일 이내에 파기해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체의 열람 요구를 받은 날로부터 10일 이내에 열람할 수 있도록 해야 하며, 정당한 사유로 연기할 때도 10일 이내에 연기 사유를 알려야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>정정·삭제 또는 처리정지 요구를 받은 경우 지체 없이 조치하고 10일 이내에 조치 결과를 통지해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>만 14세 미만 아동의 개인정보를 수집할 때는 법정대리인의 동의를 받아야 하며, 동의를 받기 위한 최소한의 정보(법정대리인 성명·연락처)는 아동으로부터 직접 수집할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보 분쟁조정위원회의 조정안을 통지받은 당사자가 30일 이내에 수락 여부를 알리지 않으면 조정을 거부한 것으로 본다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">① O — 파기 5일 이내.</div><div class="exline">② O — 열람 10일 이내, 연기 시 사유 통지.</div><div class="exline">③ O — 정정·삭제·처리정지는 지체 없이 조치하고 10일 이내 결과 통지.</div><div class="exline">④ O — 만 14세 미만은 법정대리인 동의, 동의 확인용 최소 정보는 아동에게 직접 수집 가능.</div><div class="exline">⑤ X — 15일 이내 미회신이면 &#x27;수락한 것으로&#x27; 봅니다(30일·거부 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="2" data-a="3">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 민감정보·고유식별정보·가명정보에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>범죄경력자료와 생체인식정보(지문·홍채 등)는 모두 고유식별정보에 해당한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>외국인등록번호와 여권번호는 고유식별정보에 해당하며, 정보주체의 별도 동의가 있더라도 주민등록번호와 동일하게 처리 자체가 원칙적으로 금지된다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>다른 정보와 쉽게 결합하여 알아볼 수 있는 정보인지 판단할 때는 시간·비용·기술 등을 합리적으로 고려하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>가명정보는 통계 작성·과학적 연구·공익적 기록보존 목적이라면 동의 없이 제3자 제공이 가능하나, 상업적·영리 목적의 산업적 연구에는 이용할 수 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>가명정보를 처리할 때는 개인정보 처리방침 수립·공개 의무가 면제된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">① X — 범죄경력자료·생체인식정보는 민감정보(고유식별정보 4종은 주민·여권·운전면허·외국인등록번호).</div><div class="exline">② X — 여권·외국인등록번호는 별도 동의로 처리 가능하고, 동의로도 안 되는 것은 주민등록번호.</div><div class="exline">③ O — 결합 가능성 판단 시 시간·비용·기술을 합리적으로 고려.</div><div class="exline">④ X — 가명정보는 영리 목적 통계·산업적 연구에도 이용 가능.</div><div class="exline">⑤ X — 가명정보도 개인정보이므로 처리방침 공개 의무 등이 적용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="3" data-a="5">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 이전(제3자 제공·처리위탁·국외이전)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>처리위탁은 위탁자의 업무 목적을 위해 수탁자가 처리하는 것이므로 정보주체의 별도 동의가 필요 없으나, 위탁 업무 내용과 수탁자를 공개해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>제3자 제공 동의를 받을 때 고지해야 하는 필수 사항에는 제공받는 자, 이용 목적, 항목, 보유·이용기간 및 동의 거부 권리·불이익이 포함된다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보를 국외로 이전할 때는 별도 동의, 조약·국가간 협정, 적정성 인정 국가, 인증 취득(CBPR 등), 계약 이행을 위한 위탁·보관(처리방침 공개 시) 등의 근거가 있어야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리자가 국외 이전을 한 경우라도, 개인정보보호위원회는 보호 수준이 현저히 낮아 피해가 우려될 때 국외 이전 중지를 명할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>수탁자가 위탁받은 업무로 인해 정보주체에게 손해를 입힌 경우 손해배상 책임에 있어 수탁자는 위탁자의 소속 직원으로 보지 않으므로 위탁자는 책임을 지지 않는다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 손해배상 책임에서 수탁자는 위탁자의 소속 직원으로 간주되므로 위탁자도 책임을 집니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="4" data-a="1">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 처리방침」 및 평가제에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보 처리방침에는 처리 목적·항목·보유기간·제3자 제공·위탁·정보주체 권리·파기·CPO 성명/연락처 등이 포함되며, 인터넷 홈페이지 첫 화면 또는 연결화면을 통해 지속적으로 공개해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 처리방침을 변경한 경우에는 변경 전·후 내용을 비교하여 정보주체가 쉽게 확인할 수 있도록 공개할 필요가 없다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 처리방침 평가제는 공공기관만을 대상으로 하며, 민간기업의 처리방침은 평가 대상에서 제외된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>인터넷 홈페이지가 없는 개인정보처리자는 개인정보 처리방침 수립·공개 의무 자체가 면제된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>처리방침 평가 결과 개선이 필요한 경우라도 개인정보보호위원회는 개선 권고를 할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 필수 기재 + 첫 화면 등 지속 공개.</div><div class="exline">② X — 변경 시 전·후 비교 공개 필수.</div><div class="exline">③ X — 민간기업도 평가 대상.</div><div class="exline">④ X — 홈페이지가 없어도 사업장 비치 등 다른 방법으로 공개해야 합니다.</div><div class="exline">⑤ X — 개선 권고 가능.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="5" data-a="4">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 접근통제 및 망분리에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보통신망을 통한 불법적인 접근 및 침해사고 방지를 위해 침입차단시스템과 침입탐지시스템 등을 설치·운영해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>외부에서 인터넷망을 통해 개인정보처리시스템에 접속할 때는 가상사설망(VPN) 또는 전용선 등 안전한 접속수단과 안전한 인증수단을 적용해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>인터넷망 차단 조치(망분리) 의무 대상은 전년도 말 기준 직전 3개월간 일일평균 이용자 수 100만 명 이상이거나 정보통신서비스 부문 전년도 매출액 100억 원 이상인 자 등이다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>인터넷망 차단 조치 대상 기관이라도 취급자의 업무용 컴퓨터는 제외하고 개인정보처리시스템 서버에 대해서만 망분리를 적용하면 된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>접근통제에는 유휴시간 경과 시 자동 로그오프 및 P2P·공유설정 등 비인가 프로그램 차단 등이 포함된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①~③, ⑤ O.</div><div class="exline">④ X — 망분리는 서버뿐 아니라 접근권한 설정·다운로드·파기 취급자의 &#x27;업무용 컴퓨터&#x27;에도 적용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="6" data-a="1">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">고시상 출력·복사 시 보호조치, 개인정보 표시제한(마스킹) 및 물리적 안전조치에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보를 출력·복사할 때에는 출력·복사 목적을 사전에 확인하고, 개인정보 항목을 마스킹하는 등 최소한의 정보만 출력·복사되도록 보호조치를 하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리시스템 조회 시 표시제한(마스킹) 조치는 고객센터 상담원 화면에만 적용되며 그 외 취급자 화면에는 적용할 수 없다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>전산실·자료보관실 등 물리적 장소에 대한 출입통제 절차를 수립·운영해야 하나, 출입 내역 기록은 관리할 필요가 없다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보가 포함된 서류나 보조저장매체를 잠금장치가 있는 안전한 장소에 보관하는 의무는 10만 명 이상 대규모 처리자에게만 적용된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보를 파기할 때는 영구삭제만 인정되며, 출력물의 소각이나 파쇄 방식은 허용되지 않는다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 목적 확인·마스킹 등 최소 정보 출력.</div><div class="exline">② X — 모든 취급자 화면에 적용 가능.</div><div class="exline">③ X — 출입 내역 기록 관리도 필수.</div><div class="exline">④ X — 규모와 무관하게 적용.</div><div class="exline">⑤ X — 출력물은 파쇄·소각이 허용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="7" data-a="5">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">고시상 내부관리계획, 접근권한 관리 및 악성프로그램 방지에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>내부관리계획은 개인정보 보호책임자(또는 대표자)의 승인을 받아 수립·시행하며, 연 1회 이상 이행 실태를 점검·관리해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리시스템에 대한 접근권한은 업무 수행에 필요한 최소한의 범위로 업무 담당자에 따라 차등 부여해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>인사이동 등으로 개인정보취급자가 변경된 경우 지체 없이 접근권한을 변경 또는 말소해야 하며, 그 내역을 최소 3년간 보관해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보취급자별로 계정을 발급하고 다른 취급자와 공유하지 않도록 해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>악성프로그램 방지를 위한 백신 소프트웨어는 월 1회 이상 업데이트하고 연 1회 이상 점검을 수행하면 된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 백신은 &#x27;일 1회 이상&#x27; 자동 업데이트·점검(월 1회 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="8" data-a="1">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 라이프사이클 관리 및 개인정보 영향평가(PIA)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보 라이프사이클은 수집·이용·제공·보관·파기의 전 생애주기를 말하며, 각 단계별 처리 책임(오너십)을 명확히 해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 영향평가(PIA) 의무 대상은 5만 명 이상의 민감·고유식별정보 파일 또는 100만 명 이상 개인정보 파일을 운용·변경하려는 민간기업이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 영향평가 결과 개선이 필요한 사항이 도출되면 특별한 사유가 없는 한 6개월 이내에 개선 조치를 이행해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>다른 법령에 따라 보존해야 하는 개인정보를 분리 보관할 때도 반드시 기존 운영 테이블 안에서 상태값만 변경하여 보관해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>수집 단계에서 최소한의 정보만 수집하였다는 입증책임은 정보주체에게 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 라이프사이클 4단계와 단계별 오너십.</div><div class="exline">② X — PIA 의무 대상은 민간기업이 아니라 공공기관.</div><div class="exline">③ X — 개선 조치는 1년 이내.</div><div class="exline">④ X — 별도 DB·테이블 등으로 분리 보관이 원칙.</div><div class="exline">⑤ X — 최소수집 입증책임은 개인정보처리자에게 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="9" data-a="5">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">ISMS-P 인증 및 공공기관 개인정보 보호수준 평가에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ISMS-P 인증 기준은 관리체계 수립 및 운영(16개), 보호대책 요구사항(64개), 개인정보 처리단계별 요구사항(21개) 총 101개 항목으로 구성된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ISMS-P 인증의 유효기간은 3년이며, 유효기간 중 매년 1회 이상 사후심사를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ISMS-P 의무화 확대(공공·대규모 처리자 등)는 2027년 7월 1일 시행으로 개정 확정되었다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>공공기관 개인정보 보호수준 평가 결과 미흡한 기관에 대해서는 개인정보보호위원회가 개선을 권고할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ISMS-P 인증을 취득한 기업은 「개인정보 보호법」상 개인정보 유출 시 과징금 부과 대상에서 전액 면제된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — ISMS-P 인증은 과징금 감경 사유가 될 수는 있어도 전액 면제는 아닙니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="10" data-a="1">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">「위치정보법」 및 「정보통신망법」에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>「위치정보법」상 개인위치정보는 해당 정보만으로는 특정 개인을 알아볼 수 없더라도 다른 정보와 용이하게 결합하여 알아볼 수 있는 것을 포함한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>「위치정보법」상 위치기반서비스사업을 하려는 자는 방송통신위원회에 신고가 아닌 허가를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>「정보통신망법」상 영리목적 광고성 정보를 전송할 때는 원칙적으로 사전 동의 없이 전송한 뒤 수신거부 시에만 중단하면 된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>「정보통신망법」상 광고성 정보 수신 동의를 받은 자는 동의 받은 날부터 5년마다 수신동의 여부를 재확인해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>「정보통신망법」상 야간(오후 9시~익일 오전 8시) 광고성 정보 전송에는 별도의 야간 수신 동의가 필요하지 않다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 위치정보법상 개인위치정보 정의.</div><div class="exline">② X — 위치기반서비스사업은 신고제(개인위치정보사업이 등록제).</div><div class="exline">③ X — 광고성 정보는 사전 동의(Opt-in) 원칙.</div><div class="exline">④ X — 5년이 아니라 2년마다 재확인.</div><div class="exline">⑤ X — 야간(21:00~08:00)에는 별도 사전 동의 필요.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="11" data-a="5">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 국제표준(ISO/IEC) 및 침해사고 대응 절차에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ISO/IEC 27701은 정보보안 경영시스템인 ISO/IEC 27001의 확장 표준으로, 개인정보보호 경영시스템(PIMS) 요구사항과 가이드를 규정한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ISO/IEC 29100은 개인정보(PII) 처리를 위한 프라이버시 프레임워크와 11가지 프라이버시 원칙을 제시하는 국제표준이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>침해사고 대응 절차는 일반적으로 사전 준비 → 탐지 및 분석 → 억제·근절·복구 → 사후 조치 순으로 진행된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>침해사고 발생 시 증거 보전을 위해서는 시스템 전원을 즉시 강제 종료하기보다 메모리 덤프·로그 등 휘발성 데이터를 우선 확보하는 것이 원칙이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ISO/IEC 27701 인증은 ISO/IEC 27001 인증을 보유하지 않은 조직이라도 단독으로 최초 인증을 취득할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 27701은 27001 확장(PIMS), 29100은 11대 원칙, 휘발성 데이터 우선 확보.</div><div class="exline">⑤ X — ISO 27701은 ISO 27001 인증을 보유(또는 동시 취득)해야 취득할 수 있고, 단독 최초 취득은 불가합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="12" data-a="5">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">다음 중 「개인정보 보호법」(2026년 9월 시행 개정 포함)에 관한 설명으로 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 개인정보가 유출된 경우뿐만 아니라 유출 가능성이 인정되는 경우에도 정보주체에게 통지하여야 한다.</div><div>ㄴ. 유출 통지 시에는 유출 항목·시점·경위·대응 방법·담당부서 연락처와 함께 분쟁조정·손해배상 청구 등 피해구제 절차를 안내해야 한다.</div><div>ㄷ. 안전성 확보조치 위반으로 3회 이상 반복 위반 시 최대 3,000만 원 이하의 과태료가 부과될 수 있다.</div><div>ㄹ. 징벌적 과징금(전체 매출액 10% 이하) 부과 시, 사전 예방투자 감경(최대 40%)은 고의 또는 중대한 과실이 인정되는 경우에는 적용되지 않는다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번(전부 O).</div><div class="exline">ㄱ O — 유출 가능성 통지제 신설.</div><div class="exline">ㄴ O — 피해구제 절차(분쟁조정·손해배상 청구) 안내 의무.</div><div class="exline">ㄷ O — 안전조치 위반 과태료 3차 이상 3,000만 원.</div><div class="exline">ㄹ O — 예방투자 감경은 고의·중과실 위반에 적용되지 않습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="13" data-a="2">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">쇼핑몰 A사는 고객 주문 배송을 위해 B택배사에 성명·주소·연락처를 넘겼고, B택배사는 물량 증가로 C지역대리점에 배송 업무를 다시 맡겼다. 한편 A사는 신상품 홍보·판매 권유를 위한 전화 마케팅 업무를 D콜센터에 맡겼다. 이 사례에 대한 법적 판단으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>A사가 B택배사에 배송 정보를 넘기는 것은 B택배사의 이익을 위한 것이므로 처리위탁이 아니라 제3자 제공에 해당한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>B택배사가 C지역대리점에 배송 업무를 재위탁하려면 최초 위탁자인 A사의 동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>A사가 D콜센터에 홍보·판매 권유 업무를 위탁할 때는 개인정보 처리방침 공개만으로 갈음되며 정보주체에게 별도 통지할 의무가 없다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>B택배사가 배송 중 과실로 고객 정보를 유출한 경우, 위탁자 A사는 관리·감독 책임을 다했더라도 무조건 형사처벌을 받는다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>A사는 B택배사와 위탁 계약을 체결할 때 서면이나 전자문서가 아닌 구두 합의로만 계약 내용을 정해도 무방하다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>2번</b></div><div class="exptext"><div class="exline">정답 2번.</div><div class="exline">① X — 택배 배송은 A사 업무를 대신하는 처리위탁.</div><div class="exline">② O — 수탁자의 재위탁에는 최초 위탁자의 동의가 필요.</div><div class="exline">③ X — 홍보·판매 권유 위탁은 처리방침 공개 외에 개별 통지 필수.</div><div class="exline">④ X — 관리·감독 책임을 다하면 무조건 형사처벌은 아님.</div><div class="exline">⑤ X — 위탁 계약은 문서(전자문서 포함)로 체결해야 합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="14" data-a="5">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">공공기관의 개인정보 처리 및 가명정보 결합에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공기관이 개인정보파일을 운용하기 시작한 날부터 60일 이내에 개인정보보호위원회에 등록하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>국가 안전·외교상 비밀에 관한 사항이나 일회성·내부 업무 처리만을 위한 개인정보파일은 등록 대상에서 제외된다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>공공기관이 통계 작성·학술 연구 등의 사유로 목적 외로 개인정보를 제3자에게 제공한 경우 제공한 날부터 30일 이내에 관보 또는 홈페이지에 10일 이상 계속 공개해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>서로 다른 기업 A와 B가 보유한 가명정보를 결합하려면 지정된 결합전문기관을 통해 결합해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>결합전문기관 내부 분석공간에서 결합된 가명정보를 분석한 결과는 반출심사위원회의 승인 없이도 신청자 요청만으로 자유롭게 외부로 반출할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 반출에는 반출심사위원회(외부 전문가 포함)의 심의·승인이 필요합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="2" data-q="15" data-a="3">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">직원 200명, 이용자 15만 명을 보유한 중견 쇼핑몰 E사는 다음 4가지 보안 조치를 검토 중이다. 「개인정보의 안전성 확보조치 기준」에 부합하지 않는 것은 모두 몇 개인가?</p>
+<div class="qbox"><div>(가) 15만 명의 개인정보를 보유한 중견기업이므로 암호 키 생성·이용·보관·배포·파기 절차 수립 대상에서 제외된다.</div><div>(나) 5만 명 이상의 개인정보를 처리하므로 개인정보처리시스템 접속기록을 최소 2년 이상 보관·관리하기로 하였다.</div><div>(다) 이용자의 비밀번호는 복구가 필요 없으므로 일방향 해시함수로 암호화하여 저장하기로 하였다.</div><div>(라) 내부망 서버에 저장된 주민등록번호는 외부 노출 위험이 낮다고 보아 위험도 분석 없이 일괄 평문 저장하기로 하였다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>0개</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>1개</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>2개</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>3개</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>4개</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(2개).</div><div class="exline">(가) X — 10만 명 이상 대·중견기업이므로 키 관리 대상.</div><div class="exline">(나) O — 5만 명 이상 → 접속기록 2년.</div><div class="exline">(다) O — 비밀번호는 일방향 해시.</div><div class="exline">(라) X — 주민등록번호는 내부망에서도 위험도 분석 예외 없이 암호화 필수.</div><div class="exline">→ 부합하지 않는 것 2개.</div></div></div>
+</article>
+</section>
+<section class="round" id="round-3" data-round="3" hidden>
+<div class="round-head"><h2>실전 모의고사 3회차</h2><div class="round-meta">2026-12-01 21:30 · 만 14세 · 국외이전 · 파기/가명특례 · 타법 · 2026.9 개정</div><div class="round-score" data-score="3">아직 안 풀었어요</div></div>
+<p class="round-intro">1·2회차와 겹치지 않는 핵심 포인트 + 2026 최신 개정 + 사례형.</p>
+<div class="round-tools"><button class="mini allexp" data-round="3">해설 전체 펼치기</button><button class="mini resetround" data-round="3">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="3" data-q="1" data-a="4">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 만 14세 미만 아동의 개인정보 처리에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자가 만 14세 미만 아동의 개인정보를 처리하기 위해 동의를 받아야 할 때는 법정대리인의 동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>법정대리인의 동의를 받기 위하여 필요한 최소한의 정보는 법정대리인의 동의 없이 해당 아동으로부터 직접 수집할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자는 만 14세 미만 아동에게 개인정보 처리와 관련한 사항을 고지할 때 이해하기 쉬운 양식과 명확하고 알기 쉬운 언어를 사용하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>만 14세 미만 아동 본인이 서비스 이용 약관에 직접 추가 동의한 경우에는 법정대리인의 동의 없이도 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>법정대리인이 동의하였는지를 확인하기 위해 인터넷 사이트 게재, 휴대전화 문자메시지, 신용카드·체크카드 확인 등의 방법을 활용할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①~③, ⑤ O — 법정대리인 동의, 동의 확인용 최소 정보 직접 수집 허용, 알기 쉬운 언어, 확인 방법(문자·카드 등).</div><div class="exline">④ X — 만 14세 미만은 아동 본인의 동의만으로는 부족하고 법정대리인 동의가 반드시 필요합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="2" data-a="3">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」 제15조(수집·이용) 및 제17조(제3자 제공)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공중위생 등 공공의 안전과 안녕을 위하여 긴급히 필요한 경우에는 정보주체의 동의 없이 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체와 체결한 계약을 이행하거나 계약 체결 과정에서 정보주체의 요청에 따른 조치를 이행하기 위해 불가피한 경우 동의 없이 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자는 통계작성·학술연구 목적이라면 가명처리를 하지 않은 실명 개인정보라도 정보주체의 동의 없이 자유롭게 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리자는 당초 수집 목적과 합리적으로 관련된 범위에서 정보주체에게 불이익이 발생하는지, 암호화 등 안전성 확보조치를 하였는지 등을 고려해 동의 없이 제3자에게 제공할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 불가피한 경우 동의 없이 제3자에게 제공할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O — 공공안전 긴급, 계약 이행, 합리적 관련 범위 제공, 법령 근거.</div><div class="exline">③ X — 통계작성·학술연구 특례는 &#x27;가명정보&#x27;에만 적용됩니다. 가명처리하지 않은 실명 개인정보를 동의 없이 자유롭게 이용할 수는 없습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="3" data-a="5">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 국외 이전에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 정보주체로부터 별도의 동의를 받은 경우 개인정보를 국외로 이전할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>국외 이전에 관한 사항을 개인정보 처리방침에 공개하거나 전자우편 등으로 알린 경우로서, 정보주체와 체결한 계약의 이행을 위해 국외로 위탁·보관하는 것이 필요한 경우 별도 동의 없이 이전할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보보호위원회로부터 개인정보 보호 수준이 실질적으로 동등하다고 인정(적정성 결정)받은 국가·국제기구로 이전하는 경우에는 국외 이전이 허용된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보보호위원회의 국외 이전 중지 명령을 받은 자는 명령을 받은 날부터 7일 이내에 보호위원회에 이의를 신청할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>처리방침 공개를 통한 국외 위탁이나 적정성 결정 요건을 충족하더라도, 국외 이전 시에는 매 건마다 개인정보보호위원회의 사전 승인을 별도로 받아야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 별도 동의, 계약 이행 위탁·보관(공개 시), 적정성 결정, 중지명령 이의신청 7일.</div><div class="exline">⑤ X — 요건을 충족하면 이전할 수 있고, 매 건마다 사전 승인을 받는 제도는 없습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="4" data-a="2">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">정보주체의 열람·정정·삭제·처리정지 요구권에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 열람을 요구받은 날부터 10일 이내에 정보주체가 해당 개인정보를 열람할 수 있도록 하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자는 열람·정정·삭제·처리정지를 요구하는 자에게 어떠한 경우에도 실비에 해당하는 수수료나 우송료를 청구할 수 없다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>법률에 따라 열람이 금지되거나 제한되는 경우 개인정보처리자는 정보주체에게 그 사유를 알리고 열람을 제한하거나 거절할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리자가 정정·삭제를 거절할 수 있는 경우는 다른 법령에서 그 개인정보가 수집 대상으로 명시되어 있는 경우 등이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정정·삭제 또는 처리정지 요구에 따른 조치를 한 경우 지체 없이(10일 이내) 정보주체에게 그 결과를 알려야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>2번</b></div><div class="exptext"><div class="exline">정답 2번.</div><div class="exline">①·③·④·⑤ O.</div><div class="exline">② X — 열람·정정·삭제 요구 시 실비 범위의 수수료·우송료는 청구할 수 있습니다(전송요구도 최소 실비 청구 가능).</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="5" data-a="4">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 파기 및 가명정보 특례에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 보유기간의 경과, 개인정보의 처리 목적 달성 등 개인정보가 불필요하게 되었을 때는 지체 없이(정당한 사유가 없는 한 5일 이내) 파기하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>다른 법령에 따라 보존하여야 하는 경우에는 해당 개인정보 또는 개인정보파일을 다른 개인정보와 분리하여 저장·관리하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>전자적 파일 형태의 개인정보를 파기할 때는 복원이 불가능한 방법으로 영구 삭제하여야 하며, 기록물·인쇄물 등은 파쇄 또는 소각하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>가명정보의 경우에도 일반 개인정보와 동일하게 제21조(파기 의무) 및 제35~37조(열람·정정·삭제·처리정지 요구권)가 그대로 적용된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>가명정보를 생성하기 위해 사용된 추가정보는 별도로 분리하여 보관·관리하고, 불필요한 경우 파기하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①~③, ⑤ O.</div><div class="exline">④ X — 가명정보는 제28조의7 특례에 따라 제21조(파기)와 제35~37조(열람·정정·삭제·처리정지)가 적용되지 않습니다(추가정보 없이는 특정 개인을 알 수 없으므로).</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="6" data-a="1">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 접근통제에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 정보통신망을 통한 불법적인 접근 및 침해사고 방지를 위해 접근통제 시스템을 설치·운영하고, 취급자의 최대 접속시간 제한 등 조치를 취하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보취급자의 비밀번호 작성규칙은 영문·숫자·특수문자 중 2종 이상 조합 시 최소 10자리, 3종 이상 조합 시 최소 8자리 이상으로 설정하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자는 P2P·공유설정이나 웹하드 등 비인가 경로를 통한 개인정보 유출 차단 조치를 할 의무가 없다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>외부에서 인터넷망을 통해 개인정보처리시스템에 접속할 때는 별도의 안전한 인증 수단 없이 아이디와 비밀번호만으로 접속할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>인터넷 홈페이지 등 외부에 공개된 웹사이트의 취약점 점검은 법령상 5년에 1회만 실시하면 된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 접근통제 시스템 + 일정 시간 미사용 시 자동 차단 등.</div><div class="exline">② X — 2종 10자리 / 3종 8자리로 뒤바꾼 함정.</div><div class="exline">③ X — P2P·공유설정 등 비인가 경로 차단 의무가 있습니다.</div><div class="exline">④ X — 외부 접속은 인증서·보안토큰·OTP 등 안전한 인증수단 필요.</div><div class="exline">⑤ X — 취약점 점검은 연 1회 이상(5년 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="7" data-a="3">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 출력·복사 및 표시제한(마스킹) 보호조치에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 개인정보가 포함된 서면, 보조저장매체 등을 출력·복사할 때 출력·복사의 용도를 특정하여 최소화하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리시스템에서 개인정보를 조회하거나 출력할 때 업무상 필요한 최소한의 항목만 표시되도록 제한할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 표시제한(마스킹) 보호조치는 시스템 화면 조회 시에만 적용되며, 종이 문서로 출력·복사하는 경우에는 적용 대상에서 제외된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>목적 외 용도로 개인정보를 출력·복사하려는 경우에는 개인정보 보호책임자 또는 관리자의 사전 승인을 받거나 별도 기록을 남기는 등 통제 조치를 하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>출력·복사된 개인정보가 포함된 자료는 잠금장치가 있는 안전한 장소에 보관하고, 이용 목적 달성 후 파쇄·소각 등 안전하게 파기하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O.</div><div class="exline">③ X — 표시제한(마스킹)은 화면 조회뿐 아니라 출력·복사물에도 적용해야 합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="8" data-a="5">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 내부관리계획에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>내부관리계획에는 개인정보 보호책임자의 지정에 관한 사항과 개인정보 보호조직의 구성·운영에 관한 사항이 포함되어야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>내부관리계획에는 개인정보취급자에 대한 정기적인 교육(연 1회 이상 등)에 관한 사항이 포함되어야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자는 내부관리계획의 이행 실태를 연 1회 이상 점검·관리하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리시스템의 접속기록 보관 및 점검에 관한 사항은 내부관리계획에 포함되어야 하는 항목이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>1만 명 미만의 개인정보를 처리하는 소상공인이나 개인 등 모든 개인정보처리자는 규모와 무관하게 예외 없이 내부관리계획을 수립·시행하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 18항목 중 CPO·조직, 교육, 연 1회 점검, 접속기록.</div><div class="exline">⑤ X — 1만 명 미만 소상공인·개인·단체 등은 내부관리계획 수립이 생략될 수 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="9" data-a="2">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">「위치정보의 보호 및 이용 등에 관한 법률」(위치정보법)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인위치정보를 대상으로 하는 위치정보사업을 하려는 자는 방송통신위원회에 신고하여야 하며, 등록제는 폐지되었다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>위치기반서비스사업을 하려는 자는 상호, 주된 사무소 소재지 등을 방송통신위원회에 신고하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>위치정보사업자 등은 위치정보 이용·제공사실 확인자료를 최소 3개월간 보관한 뒤 즉시 파기하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인위치정보주체는 위치기반서비스사업자에게 자신의 개인위치정보 수집·이용·제공에 대한 일시적 중지를 요구할 수 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>만 14세 미만 아동의 개인위치정보를 수집할 때는 아동 본인의 동의만 받으면 법정대리인의 동의는 생략된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>2번</b></div><div class="exptext"><div class="exline">정답 2번.</div><div class="exline">① X — 개인위치정보사업은 등록제 유지.</div><div class="exline">② O — 위치기반서비스사업은 방통위 신고제.</div><div class="exline">③ X — 확인자료는 6개월 이상 보관.</div><div class="exline">④ X — 일시적 중지 요구 가능.</div><div class="exline">⑤ X — 만 14세 미만은 법정대리인 동의 필수.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="10" data-a="4">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">「정보통신망 이용촉진 및 정보보호 등에 관한 법률」상 영리목적의 광고성 정보 전송 제한에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>영리목적 광고성 정보를 전자우편이나 문자로 전송할 때는 사전 동의 없이 먼저 발송한 뒤 수신거부 의사만 확인하면 된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>야간 시간대(오후 9시~다음 날 오전 8시)에 광고성 정보를 전송할 때는 주간 수신동의만 받아 두면 별도의 야간 동의는 필요 없다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>수신자가 수신거부나 수신동의 철회 의사를 표시한 경우, 전송자는 30일 이내에 처리 결과를 수신자에게 알려야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>수신동의를 받은 날부터 매 2년마다 해당 수신자의 수신동의 여부를 확인하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>광고성 정보를 전송할 때 전송자의 명칭과 연락처만 표시하면 되며, 수신거부 또는 수신동의 철회 의사표시 방법은 생략할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">① X — 사전 동의 원칙.</div><div class="exline">② X — 야간(21~08시)에는 별도 사전 동의 필요.</div><div class="exline">③ X — 처리 결과는 14일 이내 통지.</div><div class="exline">④ O — 2년마다 수신동의 재확인.</div><div class="exline">⑤ X — 수신거부·철회 방법(무료 080 등)도 표시 필수.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="11" data-a="1">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 영향평가(PIA)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공기관이 구축·운용 또는 변경하려는 개인정보파일 중 5만 명 이상의 민감정보·고유식별정보가 포함되거나 100만 명 이상의 개인정보가 포함된 파일 등은 영향평가 대상에 해당한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 영향평가는 공공기관뿐 아니라 연 매출 1,000억 원 이상의 모든 민간 기업도 법적 의무로 수행하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>영향평가 결과 도출된 개선 필요 사항은 특별한 사유가 없는 한 2년 이내에 이행하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보 영향평가는 개인정보보호위원회가 지정한 평가기관이 아니더라도 일반 보안업체라면 누구나 대행할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>이미 영향평가를 받은 개인정보파일의 검색체계를 중대하게 변경하는 경우에도 재평가는 면제된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 5만 명(민감·고유) / 50만 명(연계) / 100만 명(일반).</div><div class="exline">② X — PIA 법적 의무는 공공기관만(민간은 자율).</div><div class="exline">③ X — 개선 사항은 1년 이내 이행.</div><div class="exline">④ X — 보호위 지정 평가기관만 수행.</div><div class="exline">⑤ X — 검색체계 등 중대한 변경 시 재평가 대상.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="12" data-a="4">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">[사례형] 통신판매업자 B사는 자사에서 물건을 구매한 고객에게 3개월 뒤 신상품 할인 문자(영리목적 광고성 정보)를 보내려고 한다. 다음 중 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>B사가 해당 고객으로부터 재화 거래를 통해 직접 연락처를 수집했고, 거래가 종료된 날부터 6개월 이내에 같은 종류의 재화에 대한 광고성 정보를 보내는 경우 예외적으로 별도 사전 동의 없이 전송할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>위 거래관계 예외에 해당하더라도, 밤 10시(21:00~익일 08:00)에 광고성 문자를 보내려면 반드시 수신자로부터 별도의 야간 수신동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>문자 본문에는 &#x27;(광고)&#x27; 문구, 전송자의 명칭·연락처, 무료 수신거부 방법(080 번호 등)을 명시하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>고객이 080 번호로 수신거부를 요청한 경우 B사는 지체 없이 조치한 뒤 30일 이내에 처리 결과를 고객에게 통지하면 된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>B사가 고객으로부터 명시적인 사전 수신동의를 받아 광고성 문자를 계속 발송한다면, 동의를 받은 날부터 매 2년마다 수신동의 여부를 확인해야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O — 거래관계 6개월 예외, 야간 별도 동의, (광고)·명칭·연락처·080 표시, 2년마다 재확인.</div><div class="exline">④ X — 처리 결과 통지는 30일이 아니라 14일 이내입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="13" data-a="3">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">[박스형] 개인정보 처리방침 및 가명정보에 관한 설명으로 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 개인정보처리자는 처리방침을 변경하는 경우 변경 전·후의 내용을 비교하여 공개하는 등 정보주체가 쉽게 알 수 있도록 조치해야 한다.</div><div>ㄴ. 개인정보처리자는 가명정보가 유출되었음을 알게 된 때에도 일반 개인정보와 동일하게 정보주체에게 72시간 이내에 통지해야 한다.</div><div>ㄷ. 가명정보에는 개인정보 보호법상 제21조(파기 의무) 및 제35~37조(열람·정정·삭제·처리정지 요구권)가 적용되지 않는다.</div><div>ㄹ. 개인정보보호위원회는 처리방침 평가 대상자를 선정하여 처리방침의 적정성·가독성 등을 평가하고 개선을 권고할 수 있다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 변경 전후 비교 공개.</div><div class="exline">ㄴ X — 가명정보는 유출 통지·신고(제34조) 의무도 적용 제외.</div><div class="exline">ㄷ O — 제21조·제35~37조 적용 제외.</div><div class="exline">ㄹ O — 처리방침 평가·개선 권고 가능.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="14" data-a="3">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">[사례형] 2026년 9월 시행 개정 「개인정보 보호법」 기준에 따른 과징금 및 과태료에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>안전성 확보조치 의무를 위반해 개인정보가 유출된 경우, 고의 또는 중대한 과실이 인정되더라도 사전 예방투자 실적에 따라 과징금을 최대 40%까지 감경받을 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>중대·반복적인 위반행위에 대해 징벌적 과징금(전체 매출액의 10% 이하)을 부과할 때 매출액 산정이 곤란한 경우의 상한은 기존과 동일한 20억 원이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>2026년 9월 개정 시행령 별표 2에 따라 안전성 확보조치 의무 위반에 대한 과태료는 1차 900만 원, 2차 1,800만 원, 3차 이상 3,000만 원 이하로 부과된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>과징금 산정 시 위반행위와 관련 없는 매출액도 예외 없이 모두 포함하여 전체 매출액의 3%를 부과한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>징벌적 손해배상 제도는 삭제되었으며 법정 손해배상(최대 300만 원)만 남아 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">① X — 고의·중과실에는 예방투자 감경(40%) 적용 불가.</div><div class="exline">② X — 징벌적 과징금 산정 곤란 시 상한은 50억 원.</div><div class="exline">③ O — 1차 900만 / 2차 1,800만 / 3차 이상 3,000만.</div><div class="exline">④ X — 위반과 무관한 매출은 제외.</div><div class="exline">⑤ X — 징벌적 손해배상(5배)은 유지.</div></div></div>
+</article>
+<article class="qcard" data-round="3" data-q="15" data-a="5">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">[박스형] 국내외 개인정보보호 관리체계 및 원칙에 관한 설명으로 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. ISO/IEC 27701은 정보보호 관리체계(ISO/IEC 27001)의 확장 표준으로 개인정보보호 관리체계(PIMS) 요구사항과 지침을 규정한다.</div><div>ㄴ. ISO/IEC 29100은 개인정보의 식별·처리·보호를 위한 기본 용어와 11대 프라이버시 원칙 등을 정한 최상위 프라이버시 프레임워크다.</div><div>ㄷ. 공공기관 개인정보 보호수준 평가(구 관리수준 진단) 결과 미흡 등급을 받은 기관에 대해 개인정보보호위원회는 개선을 권고할 수 있다.</div><div>ㄹ. OECD 프라이버시 8원칙 중 &#x27;목적명확화의 원칙&#x27;은 수집 시점에 목적을 명확히 하고 그 목적에 부합하게만 이용해야 함을 뜻한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번(전부 O).</div><div class="exline">ㄱ ISO 27701 = 27001 확장(PIMS).</div><div class="exline">ㄴ ISO 29100 = 11대 프라이버시 원칙 프레임워크.</div><div class="exline">ㄷ 보호수준 평가 미흡 시 개선 권고 가능.</div><div class="exline">ㄹ OECD 목적명확화 원칙 설명 정확.</div></div></div>
+</article>
+</section>
+<section class="round" id="round-4" data-round="4" hidden>
+<div class="round-head"><h2>실전 모의고사 4회차</h2><div class="round-meta">2026-12-02 08:30 · 낯선 지엽 · 비식별 기법 · 공공시스템 · 동의서 · 타법/해외표준</div><div class="round-score" data-score="4">아직 안 풀었어요</div></div>
+<p class="round-intro">과락 방지(1~4) + 세부 고시·가이드라인·타법·해외표준(5~12) + 고난도 사례/박스(13~15).</p>
+<div class="round-tools"><button class="mini allexp" data-round="4">해설 전체 펼치기</button><button class="mini resetround" data-round="4">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="4" data-q="1" data-a="5">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 손해배상·집단분쟁조정·단체소송에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보주체는 개인정보처리자가 이 법을 위반한 행위로 손해를 입으면 손해배상을 청구할 수 있으며, 개인정보처리자는 고의 또는 과실이 없음을 입증하지 아니하면 책임을 면할 수 없다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체는 개인정보처리자의 고의 또는 중대한 과실로 인하여 개인정보가 분실·도난·유출·위조·변조 또는 훼손된 경우로서 300만 원 이하의 범위에서 상당한 금액을 손해액으로 하여 배상을 청구할 수 있다(법정손해배상).</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리자의 고의 또는 중대한 과실로 개인정보가 유출되어 손해가 발생한 경우 법원은 그 손해액의 5배를 넘지 아니하는 범위에서 손해배상액을 정할 수 있다(징벌적 손해배상).</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>국가·지방자치단체, 개인정보처리자 및 정보주체는 피해 또는 권리침해가 다수의 정보주체에게 같거나 비슷한 유형으로 발생하는 경우 분쟁조정위원회에 일괄적인 분쟁조정(집단분쟁조정)을 의뢰하거나 신청할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>소비자단체나 비영리민간단체가 개인정보처리자의 권리침해 행위 중지를 구하는 단체소송을 제기하려면, 정보주체 전원으로부터 사전에 개별 서면 위임을 받아야만 소송을 제기할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — 입증책임 전환, 법정손해배상 300만, 징벌적 5배, 집단분쟁조정.</div><div class="exline">⑤ X — 단체소송은 &#x27;권리침해 행위의 금지·중지&#x27;를 구하는 소송(금전 배상 아님)이라 피해자 전원의 개별 서면 위임이 필요 없습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="2" data-a="2">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」 제37조의2(자동화된 결정에 대한 정보주체의 권리)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>완전히 자동화된 시스템으로 개인정보를 처리하여 이루어지는 결정이 정보주체의 권리 또는 의무에 중대한 영향을 미치는 경우라도, 법령에 명시된 예외 사유에 해당하면 정보주체는 그 결정에 대해 어떠한 설명도 요구할 수 없다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체는 자신의 권리·의무에 중대한 영향을 미치는 완전히 자동화된 결정에 대하여 거부하거나, 인적 개입에 의한 재처리를 요구할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>자동화된 결정에 대한 거부권은 채용·신용평가·복지수급 등 공공기관의 결정에만 적용되며 민간 기업의 결정에는 적용되지 않는다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>자동화된 결정이 정보주체와의 계약을 이행하기 위해 불가피한 경우에는 정보주체가 거부할 수 있으나, 설명 요구도 함께 배제된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>자동화된 결정 과정에는 인공지능(AI) 기술이 반드시 포함되어야 하며, 단순 규칙 기반 알고리즘으로 이루어지는 결정은 대상에서 제외된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>2번</b></div><div class="exptext"><div class="exline">정답 2번.</div><div class="exline">① X — 거부권이 제한돼도 설명 요구권은 남습니다.</div><div class="exline">② O — 거부권 + 인적 개입 재처리 요구권.</div><div class="exline">③ X — 공공·민간 모두 적용.</div><div class="exline">④ X — 계약 이행 불가피 시 거부는 제한되지만 설명 요구권은 인정.</div><div class="exline">⑤ X — AI뿐 아니라 규칙 기반 알고리즘도 포함.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="3" data-a="5">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 개인정보 전송요구권(제35조의2)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보주체는 일정 요건을 갖춘 개인정보 전송요구 대상자(정보전송자)에 대하여 본인의 개인정보를 본인에게 전송해 줄 것을 요구할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체는 본인의 개인정보를 개인정보관리 전문기관이나 다른 개인정보처리자에게 전송해 줄 것을 요구할 수도 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>정보주체의 전송 요구를 받은 정보전송자는 다른 사람의 권리나 정당한 이익을 침해해서는 아니 되며, 타인의 개인정보가 포함된 경우 이를 함께 전송해서는 안 된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>정보전송자는 정보주체가 전송을 요구할 때 컴퓨터 등 정보처리장치로 처리 가능한 형태로 전송하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보전송자는 어떠한 경우에도 정보주체에게 전송에 필요한 최소한의 실비(수수료)조차 청구할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 전송에 필요한 최소한의 실비(수수료)는 청구할 수 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="4" data-a="3">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보 보호법」상 영상정보처리기기(고정형·이동형)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공개된 장소에 고정형 영상정보처리기기를 설치·운영하는 자는 정보주체가 쉽게 인식할 수 있도록 설치 목적 및 장소, 촬영 범위 및 시간, 관리책임자 성명·연락처가 포함된 안내판을 설치해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>이동형 영상정보처리기기(드론·자율주행차·바디캠 등)로 공개된 장소에서 업무를 목적으로 사람이나 사물을 촬영할 때는 정보주체가 촬영 사실을 명확히 알 수 있도록 빛·소리·안내판 등으로 표시해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>이동형 영상정보처리기기를 업무 목적으로 운영할 때, 촬영되는 정보주체가 명시적으로 거부 의사를 표시하더라도 공익을 위한 촬영이라면 무조건 촬영을 계속할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인이 취미나 사적 기록을 목적으로 드론이나 액션캠을 촬영하는 것은 「개인정보 보호법」상 이동형 영상정보처리기기 규제 대상에 해당하지 않는다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>고정형 영상정보처리기기의 녹음기능은 원칙적으로 사용할 수 없으며, 임의로 다른 곳을 비추거나 조작할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O.</div><div class="exline">③ X — 정보주체가 거부 의사를 밝히면 촬영 중단 등 거부 의사를 반영한 조치가 필요합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="5" data-a="5">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">「가명정보 처리 가이드라인」 및 비식별 조치 기법에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>k-익명성은 같은 값을 가지는 레코드가 최소 k개 이상 존재하도록 하여 특정 개인이 추론되는 것을 방지하는 모델이다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>l-다양성은 동질집단(k개 레코드 묶음) 내에서 민감한 속성값이 최소 l개 이상 다양하게 분포하도록 하여 동질성 공격이나 배경지식 공격을 방어한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>t-근접성은 동질집단 내 민감 속성의 분포와 전체 데이터 분포 간의 차이가 임계값 t 이하가 되도록 하여 쏠림 공격을 방지한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>서로 다른 기업이 보유한 가명정보를 결합할 때는 결합키 관리기관이 결합키를 생성하고, 결합전문기관이 실제 결합을 수행한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>결합된 가명정보를 분석한 결과를 결합전문기관 외부로 반출할 때는 결합전문기관 내부 직원 3명만으로 구성된 자체 검토회의에서 만장일치로 승인하면 된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — k-익명성, l-다양성, t-근접성, 결합키관리기관+결합전문기관.</div><div class="exline">⑤ X — 반출은 외부 전문가가 포함된 반출심사위원회의 심의·승인이 필요합니다(내부 직원 3명 자체 검토 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="6" data-a="1">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」 제3장(공공시스템운영기관의 안전성 확보조치 특례)에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공시스템운영기관은 소관 공공시스템별로 관리책임자를 지정하여 해당 시스템의 개인정보 보호 및 안전성 확보조치를 총괄 관리하도록 해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>공공시스템운영기관의 시스템별 관리책임자는 접근권한 부여·변경 내역을 1년마다 한 번씩만 확인하면 되며, 퇴직자 권한 말소는 분기별로 일괄 처리한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>공공시스템운영기관은 일반 민간기업과 동일한 기준만 적용받으므로, 별도의 이상행위 탐지나 접속기록 점검 강화 기준은 존재하지 않는다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>공공시스템에 접속하는 취급자 계정에는 2단계 인증(다중인증) 적용이 금지되어 있으며, 비밀번호만으로 접속해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공시스템운영기관이 민간 위탁업체에 시스템 운영을 맡긴 경우, 해당 수탁자는 공공시스템 안전성 확보조치 특례에서 완전히 면제된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 공공시스템별 관리책임자 지정.</div><div class="exline">② X — 퇴직·변경 시 &#x27;지체 없이&#x27; 말소, 권한 내역 점검도 수시·반기.</div><div class="exline">③ X — 고시 제3장에 추가 기준이 별도로 있습니다.</div><div class="exline">④ X — 공공시스템 취급자는 다중인증(2단계 인증) 의무.</div><div class="exline">⑤ X — 수탁자도 특례가 적용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="7" data-a="1">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 처리 방법에 관한 고시」상 동의서 작성 및 개인정보 처리방침 표시에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자가 정보주체의 동의를 받을 때 중요한 내용(민감정보, 제3자 제공받는 자, 보유·이용기간, 홍보·판매 권유 동의 등)은 글씨 크기를 최소 9포인트 이상으로 하고 다른 내용보다 20% 이상 크게 하거나 굵기·색깔 등으로 명확히 표시하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 동의서의 모든 글자는 크기가 6포인트 이상이기만 하면 중요 내용에 대한 별도의 강조 표시 없이 일괄 동일한 서체로 작성해도 무방하다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 처리방침에는 텍스트만 사용해야 하며, 정보주체의 이해를 돕기 위한 그림이나 라벨링(표준 아이콘)을 함께 표시하는 것은 법령상 금지되어 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>홍보 및 판매 권유를 위한 동의는 필수 서비스 이용 동의 항목과 하나의 체크박스로 묶어 일괄 동의를 받아야 정보주체의 편의성이 높아진다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>인터넷 홈페이지가 있는 개인정보처리자가 처리방침을 공개할 때는 반드시 로그인을 완료한 회원에게만 열람을 허용하고, 비회원에게는 비공개로 해야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 중요 내용 9pt 이상 + 다른 내용보다 20% 이상 크게(또는 굵기·색깔).</div><div class="exline">② X — 6pt 일괄 동일 서체는 안 됩니다.</div><div class="exline">③ X — 그림·표준 아이콘 라벨링은 권장 사항.</div><div class="exline">④ X — 홍보·판매 권유 동의는 필수 동의와 분리해야 합니다.</div><div class="exline">⑤ X — 비회원도 볼 수 있게 첫 화면 등에 공개.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="8" data-a="5">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 암호화 대상 및 방식에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>비밀번호는 복호화가 불가능한 일방향 암호화(안전한 해시함수) 방식을 사용하여 저장해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>바이오정보, 고유식별정보(주민등록번호·여권번호·운전면허번호·외국인등록번호), 신용카드번호, 계좌번호는 암호화 대상 개인정보에 해당한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>정보통신망을 통해 개인정보를 송·수신할 때와 보조저장매체에 저장할 때는 안전한 암호알고리즘으로 암호화하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>외부망과 내부망의 중간 지점인 DMZ(비무장지대)에 고유식별정보를 저장할 때는 반드시 암호화하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>내부망에 개인정보를 저장하는 경우, 주민등록번호를 포함한 모든 암호화 대상 정보는 위험도 분석 결과와 무관하게 어떠한 예외도 없이 무조건 암호화하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 내부망 저장 시 주민등록번호는 원칙적 암호화이나, 주민등록번호 외 고유식별정보는 개인정보 영향평가·위험도 분석 결과에 따라 암호화 적용 범위를 조정할 수 있습니다(&#x27;어떠한 예외도 없이&#x27;가 틀림).</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="9" data-a="5">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 접속기록의 보관 및 점검에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리시스템에 대한 접속기록은 최소 1년 이상 보관·관리하여야 하며, 5만 명 이상의 정보주체에 관한 개인정보를 처리하거나 고유식별정보·민감정보를 처리하는 시스템은 최소 2년 이상 보관·관리해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>접속기록에 포함되어야 하는 필수 항목에는 개인정보취급자 계정(ID), 접속일시, 접속지 정보(IP 등), 처리한 정보주체 정보, 수행업무 등이 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>접속기록이 위·변조 및 도난·분실되지 않도록 해당 접속기록을 안전하게 보관하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>고시 제2026-9호(2026.7.1 시행) 개정 기준에 따르면 접속기록의 점검 주기는 내부관리계획으로 정하여 이행하도록 규정하고 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보취급자가 개인정보를 조회(읽기)만 하고 수정·삭제를 하지 않은 경우에는 접속기록을 남기지 않아도 무방하다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 조회(읽기)만 해도 접속기록을 남겨야 합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="10" data-a="1">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">「개인정보의 안전성 확보조치 기준」상 재해·재난 대비 안전조치 및 물리적 안전조치에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>전산실, 자료보관실 등 개인정보를 보관하고 있는 물리적 장소에 대한 출입통제 절차를 수립·운영하고 출입 내역을 관리해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>재해·재난 대비 위기대응 매뉴얼 마련 및 백업·복구 점검(연 1회 이상) 의무는 개인정보를 처리하는 모든 1인 자영업자에게도 예외 없이 적용된다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보가 포함된 서류나 보조저장매체는 부서 공용 책상 위 서류함에 잠금장치 없이 보관하더라도 사무실 출입문에 도어락이 있으면 충분하다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보가 포함된 보조저장매체를 외부로 반출할 때는 반출 대장 기록이나 관리자 승인 없이 자유롭게 휴대할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>재해·재난 대비 백업 및 복구 테스트는 최초 시스템 구축 시 1회만 수행하면 이후에는 다시 점검할 필요가 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 출입통제 절차 + 출입 내역 관리.</div><div class="exline">② X — 매뉴얼·백업 의무는 10만 명(대·중견·공공)/100만 명(중소·단체) 기준, 1인 자영업자 전체가 아닙니다.</div><div class="exline">③ X — 잠금장치 있는 안전한 장소 보관 필요.</div><div class="exline">④ X — 반출입 통제·기록 필요.</div><div class="exline">⑤ X — 정기적 백업·복구 점검(연 1회 이상) 필요.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="11" data-a="4">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">「신용정보의 이용 및 보호에 관한 법률」(신용정보법)과 「개인정보 보호법」의 비교 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>「신용정보법」상 본인신용정보관리업(금융 마이데이터)을 영위하려는 자는 금융위원회에 신고가 아니라 허가를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>「신용정보법」에 따라 금융거래 등 상거래 관계가 종료된 날부터 원칙적으로 5년 이내에 해당 개인신용정보를 삭제하여야 한다(다른 법령 의무 보존 시 분리 보관).</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>신용정보회사 등은 정보주체가 개인신용정보 제공 동의를 철회하거나 전화 마케팅 중지를 요구할 수 있는 권리를 보장해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>「신용정보법」상 신용정보주체가 선택적 동의(마케팅 등)를 거부하더라도, 금융회사 등은 필수 서비스 계약 체결 자체를 거절할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>「신용정보법」이 적용되는 개인신용정보의 처리에 관하여는 일반법인 「개인정보 보호법」보다 특별법인 「신용정보법」이 우선 적용된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O — 마이데이터 허가제, 상거래 종료 후 5년 내 삭제, 동의 철회·두낫콜, 특별법 우선.</div><div class="exline">④ X — 선택적 동의를 거부해도 필수 서비스 계약 체결을 거절할 수 없습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="12" data-a="5">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">해외 개인정보 보호제도 및 국제표준에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>EU 일반개인정보보호법(GDPR)은 EU 역내에 사업장이 없는 한국 기업이라도 EU 거주자에게 재화·서비스를 제공하거나 EU 거주자의 행동을 모니터링하는 경우 역외 적용된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>GDPR상 개인정보 침해(유출)가 발생한 경우, 컨트롤러는 침해를 인지한 때부터 원칙적으로 72시간 이내에 관할 감독기구에 통지해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>GDPR 위반 시 중대한 위반(기본 원칙·동의·국외이전 등)에 대해서는 전 세계 연간 매출액의 4% 또는 2,000만 유로 중 더 큰 금액까지 과징금이 부과될 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ISO/IEC 27018은 퍼블릭 클라우드 환경에서 개인정보(PII) 처리 수탁자(클라우드 서비스 제공자)가 준수해야 할 개인정보 보호 지침을 담은 국제표준이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>APEC CBPR(국경 간 프라이버시 규칙) 인증은 EU 회원국 간에만 적용되는 유럽 전용 인증 체계이므로 한국·미국·일본 등 아시아태평양 지역 기업은 취득할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — GDPR 역외 적용·72시간 통지·4%/2,000만 유로, ISO 27018(클라우드 PII).</div><div class="exline">⑤ X — APEC CBPR은 아시아태평양(한·미·일 등) 국경 간 프라이버시 인증 체계입니다(EU 전용 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="13" data-a="5">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">[박스형 · 1과목 지엽] 개인정보의 개념 및 가치 산정에 관한 설명으로 옳은 것만을 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 프라이버시권이 사생활의 비밀과 자유를 침해받지 않으려는 소극적 방어권의 성격이 강하다면, 개인정보 자기결정권은 자신에 관한 정보가 언제 누구에게 어느 범위까지 알려지고 이용될지 스스로 결정할 수 있는 적극적 권리다.</div><div>ㄴ. 시간·비용·기술 등을 합리적으로 고려할 때 다른 정보를 사용하여도 더 이상 개인을 알아볼 수 없는 정보(익명정보)에는 「개인정보 보호법」을 적용하지 아니한다.</div><div>ㄷ. 개인정보의 경제적 가치 산정 방법 중 &#x27;시장가치법&#x27;은 유사한 개인정보가 실제 시장에서 거래되는 가격이나 설문 기반 지불의사금액 등을 참고해 가치를 산정하는 접근법이다.</div><div>ㄹ. 개인정보는 비경합성·비배제성 성격을 가질 수 있어 한 번 유출되면 여러 주체가 동시에 복제·유통할 수 있고 원상회복이 어렵다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번(전부 O).</div><div class="exline">ㄱ 소극적 프라이버시 vs 적극적 자기결정권.</div><div class="exline">ㄴ 익명정보는 법 적용 제외.</div><div class="exline">ㄷ 시장가치법(거래가격·WTP 설문).</div><div class="exline">ㄹ 비경합성·비배제성 → 복제·유통 용이, 원상회복 어려움.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="14" data-a="1">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">[사례형 · 2026 개정 종합] 직전 연도 매출액이 2,500억 원이고 일일평균 이용자 수가 150만 명인 이커머스 기업 C사는 외부 고객상담 콜센터 D사에 상담 업무를 위탁하고 있다. 어느 날 D사 상담원 PC에서 해킹 의심 정황이 발견되어 고객 5,000명의 성명·연락처·주소가 유출되었을 가능성이 확인되었다. 이 사례에 대한 법적 판단으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>C사는 직전 연도 매출액이 1,800억 원을 초과하므로 강화된 자격 요건을 갖춘 개인정보 보호책임자(CPO)를 지정하고, 해당 사유 발생일로부터 6개월 이내에 개인정보보호위원회에 신고해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>아직 유출이 최종 확정되지 않고 &#x27;유출 가능성&#x27;만 인정된 상태이므로, C사는 최종 포렌식 결과가 나올 때까지 정보주체에게 통지하지 않고 72시간을 넘겨도 법 위반이 아니다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>유출이 수탁자인 D사 PC에서 발생하였으므로, 정보주체에 대한 손해배상 책임은 오직 D사만 부담하며 위탁자 C사는 손해배상 책임에서 완전히 제외된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>유출 규모가 1,000명 이상이지만 민감정보나 주민등록번호가 포함되지 않았으므로 개인정보보호위원회 또는 KISA에 신고할 의무는 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>C사는 일일평균 이용자 수가 100만 명 이상이더라도 정보통신서비스 부문 매출액이 1,000억 원 미만이면 인터넷망 차단 조치(망분리) 대상에서 무조건 제외된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 매출 1,800억 초과 → 전문 CPO 지정 + 사유 발생일로부터 6개월 내 신고.</div><div class="exline">② X — &#x27;유출 가능성&#x27;만 확인돼도 알게 된 때부터 72시간 내 통지·신고.</div><div class="exline">③ X — 수탁자를 위탁자 소속 직원으로 보아 위탁자도 손해배상 책임.</div><div class="exline">④ X — 1,000명 이상이면 정보 종류와 무관하게 신고 대상.</div><div class="exline">⑤ X — 일일평균 이용자 100만 명 이상이면 매출과 무관하게 망분리 대상.</div></div></div>
+</article>
+<article class="qcard" data-round="4" data-q="15" data-a="4">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">[사례형 · 웹/시스템 보안조치] 신규 웹서비스를 개발·운영 중인 D사의 보안 점검 결과 중 「개인정보의 안전성 확보조치 기준」에 부합하는 올바른 조치는?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개발자가 결제 로직 오류를 빠르게 재현하기 위해 운영 DB에 있던 실제 고객 1만 명의 이름·전화번호·주소 데이터를 아무런 가명·익명 조치 없이 테스트 서버 DB에 그대로 복사해 테스트하였다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보취급자 계정의 비밀번호는 영문·숫자·특수문자 3종을 조합하되 관리 편의를 위해 최소 6자리로 설정하도록 강제하였다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>홈페이지 관리자 페이지에 로그인한 취급자가 자리를 비우더라도 업무 연속성을 위해 자동 로그오프(세션 타임아웃) 기능을 완전히 꺼두었다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>인터넷에 공개된 자사 웹사이트에 대해 SQL 인젝션·크로스사이트스크립팅(XSS) 등 보안 취약점이 있는지 연 1회 이상 점검하고 필요한 조치를 수행하였다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>고객센터 상담원 화면에서는 빠른 본인확인을 위해 고객의 주민등록번호 13자리와 계좌번호 전체가 마스킹 없이 항상 평문 그대로 표시되도록 하였다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">① X — 운영 데이터를 비식별 조치 없이 테스트 서버로 복사 금지.</div><div class="exline">② X — 3종 조합 시 최소 8자리 이상.</div><div class="exline">③ X — 일정 시간 미사용 시 자동 차단(로그오프) 필요.</div><div class="exline">④ O — 취약점 점검 연 1회 이상.</div><div class="exline">⑤ X — 조회 화면 표시제한(마스킹) 필요.</div></div></div>
+</article>
+</section>
+<section class="round" id="round-5" data-round="5" hidden>
+<div class="round-head"><h2>실전 모의고사 5회차 (매운맛 리마스터)</h2><div class="round-meta">2026-12-02 22:25 · 극단 표현 제거 · 숫자·주어·단서 한 끗 차이</div><div class="round-score" data-score="5">아직 안 풀었어요</div></div>
+<p class="round-intro">티 나는 극단어(&#x27;무조건&#x27;, &#x27;어떠한 경우에도&#x27;)를 빼고 숫자·주어·인허가·단서만 비튼 매운맛 버전.</p>
+<div class="round-tools"><button class="mini allexp" data-round="5">해설 전체 펼치기</button><button class="mini resetround" data-round="5">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="5" data-q="1" data-a="4">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">개인정보보호법상 수집·이용 근거(제15조) 및 만 14세 미만 아동의 개인정보 처리에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보주체와 체결한 계약을 이행하거나 계약 체결 과정에서 정보주체의 요청에 따른 조치를 이행하기 위하여 필요한 경우에는 동의 없이 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>법령에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 불가피한 경우에도 동의 없이 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>공중위생 등 공공의 안전과 안녕을 위하여 긴급히 필요한 경우에도 정보주체의 동의 없이 개인정보를 수집·이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>만 14세 미만 아동의 개인정보를 처리할 때는 법정대리인의 동의를 받아야 하며, 법정대리인이 동의하였는지 확인하기 위하여 필요한 최소한의 정보도 법정대리인의 동의 없이는 아동으로부터 직접 수집할 수 없다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보처리자는 만 14세 미만 아동에게 개인정보 처리와 관련한 사항의 고지 등을 할 때 이해하기 쉬운 양식과 명확하고 알기 쉬운 언어를 사용하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O — 계약 이행, 법령 근거, 공중위생 긴급 필요, 알기 쉬운 언어.</div><div class="exline">④ X — 법정대리인 동의 여부 확인을 위한 최소한의 정보(법정대리인 성명·연락처 등)는 법정대리인 동의 없이 아동으로부터 직접 수집할 수 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="2" data-a="4">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">2026년 9월 시행 개정 개인정보보호법상 유출 통지·신고 및 게시 기준에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 개인정보 유출 통지 및 신고 기산점은 유출이 발생한 시점이 아니라 개인정보처리자가 유출 사실을 알게 된 때로부터 72시간 이내이다.</div><div>ㄴ. 개인정보가 분실·도난·유출된 경우뿐 아니라 위조·변조·훼손된 경우에도 일정 요건에 따라 통지·신고 대상에 포함된다.</div><div>ㄷ. 연락처를 알 수 없어 개별 통지가 어려운 경우 인터넷 홈페이지 등에 14일 이상 게시하면 개별 통지를 갈음할 수 있다.</div><div>ㄹ. 유출 통지 시에는 유출된 개인정보 항목과 시점 외에도 분쟁조정 신청 방법 및 손해배상 청구 방법 등 피해 구제 절차를 함께 안내해야 한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄴ·ㄹ).</div><div class="exline">ㄱ O — &#x27;알게 된 때&#x27;부터 72시간.</div><div class="exline">ㄴ O — 위조·변조·훼손도 포함.</div><div class="exline">ㄷ X — 게시로 갈음할 때는 14일이 아니라 30일 이상.</div><div class="exline">ㄹ O — 분쟁조정·손해배상 청구 등 피해구제 절차 안내.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="3" data-a="3">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">개인정보보호법상 과징금·과태료 및 CPO(개인정보 보호책임자) 기준에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>위반행위와 관련 없는 매출액을 제외한 전체 매출액의 3% 이하(매출액 산정 곤란 시 20억 원 이하)의 과징금을 부과할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>중대하거나 반복적인 법 위반 등 일정 요건을 충족하는 경우에는 전체 매출액의 10% 이하(산정 곤란 시 50억 원 이하)까지 과징금을 부과할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보 보호를 위한 사전 예방투자를 충실히 한 경우에는 고의·중과실에 해당하는 위반행위라 하더라도 산정된 과징금의 40% 범위에서 감경할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>안전성 확보조치 의무 위반에 따른 과태료는 1차 위반 900만 원, 2차 위반 1,800만 원, 3차 이상 위반 3,000만 원이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>2026년 9월 시행령 기준 전문 CPO 지정 및 이사회 의결·신고 대상 기준 매출액 등은 연간 1,800억 원 초과로, 기준 충족 후 6개월 이내에 신고해야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O.</div><div class="exline">③ X — 예방투자 감경(최대 40%)은 고의·중과실 위반에는 적용되지 않습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="4" data-a="4">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">가명정보 특례 및 개인정보 영향평가(PIA)에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 가명정보에는 개인정보보호법 제21조(파기) 및 제35~37조(열람·정정·삭제·처리정지 요구권)가 적용되지 않는다.</div><div>ㄴ. 가명정보를 처리하는 경우에도 안전성 확보조치 의무(제29조)와 개인정보 보호책임자 지정(제31조) 규정은 적용된다.</div><div>ㄷ. 일정 규모(5만·50만·100만 등) 이상의 개인정보파일을 구축·운용·변경하려는 경우 공공기관과 민간기업 모두 개인정보 영향평가(PIA)를 의무적으로 실시해야 한다.</div><div>ㄹ. 가명정보 처리 과정에서 특정 개인을 알아볼 수 있는 정보가 생성된 경우에는 즉시 처리를 중지하고 지체 없이 회수·파기해야 한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄴ·ㄹ).</div><div class="exline">ㄱ O — 제21조·제35~37조 적용 제외.</div><div class="exline">ㄴ O — 안전조치·CPO 의무는 그대로.</div><div class="exline">ㄷ X — PIA 의무는 공공기관만(민간은 자율).</div><div class="exline">ㄹ O — 재식별 정보 생성 시 즉시 중지·회수·파기.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="5" data-a="4">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 처리위탁과 제3자 제공, 영업양도에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>처리위탁은 위탁자의 업무 처리를 위한 것이므로 정보주체의 동의를 받을 필요는 없으나, 위탁하는 업무의 내용과 수탁자를 정보주체가 언제든 확인할 수 있도록 공개해야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>재화 또는 서비스의 홍보·판매 권유 업무를 위탁하는 경우에는 처리방침 공개 외에 서면·전자우편·문자 등의 방법으로 위탁 내용과 수탁자를 정보주체에게 개별적으로 알려야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>제3자 제공 동의를 받을 때는 제공받는 자, 이용 목적, 제공하는 항목, 보유·이용 기간, 동의 거부권 및 거부에 따른 불이익의 내용을 고지해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>영업의 양도·합병 등으로 개인정보를 이전받은 영업양수자는 양도 당시의 본래 목적 외의 용도로도 정보주체의 별도 동의 없이 이용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>수탁자가 위탁받은 개인정보의 처리 업무를 제3자에게 다시 위탁(재위탁)하려는 경우에는 위탁자의 동의를 받아야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O.</div><div class="exline">④ X — 영업양수자도 이전받은 본래 목적 범위 내에서만 이용할 수 있고, 목적 외 이용에는 별도 근거가 필요합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="6" data-a="4">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">정보주체의 권리 및 개인정보 파기에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보주체의 열람 요구를 받은 개인정보처리자는 정당한 사유가 없는 한 요구를 받은 날부터 15일 이내에 열람할 수 있도록 하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보주체의 정정·삭제 요구에 따라 개인정보를 정정·삭제한 경우, 이미 제3자에게 제공된 정보는 정보주체가 직접 제3자에게 통지하도록 안내하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>다른 법령에 따라 보존하여야 하는 개인정보라도 정보주체가 삭제를 요구하면 지체 없이 파기하고 그 결과를 통지해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>보유기간이 경과하거나 처리목적이 달성된 개인정보는 복구·재생되지 않도록 정당한 사유가 없는 한 그날로부터 5일 이내에 파기하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>완전히 자동화된 결정에 대해 정보주체가 거부할 권리를 행사할 수 없는 예외 사유에 해당하는 경우 설명 요구권도 함께 제한된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">① X — 열람은 10일 이내(15일 아님).</div><div class="exline">② X — 제3자 통지는 처리자가 직접 지체 없이.</div><div class="exline">③ X — 타 법령 보존 의무 시 삭제 거절 + 분리 보관.</div><div class="exline">④ O — 5일 이내 파기.</div><div class="exline">⑤ X — 거부권 예외여도 설명 요구권은 유지.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="7" data-a="5">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 내부관리계획·접근권한·접속기록에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 내부관리계획을 수립·시행하여야 하며, 매년 1회 이상 내부관리계획의 이행 실태를 점검·관리하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리시스템에 대한 접근권한 부여·변경·말소 내역은 최소 3년간 보관하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보처리시스템 접속기록은 최소 1년 이상 보관·관리하되, 5만 명 이상의 개인정보 또는 고유식별·민감정보를 처리하는 시스템은 최소 2년 이상 보관·관리하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>고시 제2026-9호(2026.7.1 시행) 개정 기준에 따르면 접속기록의 점검 주기는 내부관리계획으로 정하여 이행하도록 규정하고 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보취급자가 퇴직하거나 인사이동으로 직무가 변경된 경우, 기존에 부여된 접근권한은 다음 반기 정기 점검 시 일괄 변경 또는 말소한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 퇴직·전보 시 &#x27;지체 없이&#x27; 변경·말소해야 합니다(다음 반기 일괄 처리 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="8" data-a="3">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 암호화 및 재해·재난 대비에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 비밀번호는 복호화되지 아니하도록 일방향 암호화(해시함수)하여 저장하여야 한다.</div><div>ㄴ. 인터넷 구간 및 인터넷 구간과 내부망의 중간 지점(DMZ)에 고유식별정보를 저장할 때는 암호화하여야 하며, 내부망에 저장할 때는 위험도 분석 결과 등을 고려해 암호화 적용 여부를 정할 수 있다.</div><div>ㄷ. 안전한 암호 키 관리 절차 수립·시행 및 재해·재난 대비 위기대응 매뉴얼 마련 의무는 10만 명 이상 대기업·중견기업·공공기관 또는 100만 명 이상 중소기업·단체 기준이 적용된다.</div><div>ㄹ. 정보통신망을 통해 비밀번호를 송·수신할 때는 안전한 암호화 조치를 적용해야 하나, 사내 인트라넷 구간에서는 별도의 암호화 없이 평문으로 전송할 수 있다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄴ·ㄷ).</div><div class="exline">ㄱ O — 일방향 해시.</div><div class="exline">ㄴ O — DMZ 필수, 내부망은 위험도 분석으로 조정.</div><div class="exline">ㄷ O — 10만(대·중견·공공) / 100만(중소·단체).</div><div class="exline">ㄹ X — 사내 인트라넷이라도 인증정보·고유식별정보 송수신 시 암호화 필요.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="9" data-a="5">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 출력·복사, 표시제한, 악성프로그램, 물리적 보안 및 공공시스템에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리시스템에서 개인정보를 출력·복사할 때에는 출력·복사자의 성명, 일시, 목적 등을 확인하거나 이력을 남기는 등 보호조치를 하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보취급자가 개인정보를 조회·출력할 때 업무상 불필요한 개인정보는 마스킹(*) 등으로 표시를 제한하는 조치를 적용할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>악성프로그램 방지를 위해 백신 소프트웨어 등의 보안 프로그램을 설치·운영하고, 일 1회 이상 주기적으로 갱신·점검하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보를 보관하고 있는 물리적 보관 장소(전산실 등)에는 출입통제 절차를 수립·운영하고, 보조저장매체의 반출·입을 통제하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공기관이 운영하는 공공시스템(5만 명 이상 등 일정 기준)은 민간기업과 동일한 안전성 확보조치 기준 제2장만 적용받으며, 제3장의 추가 기준은 적용 대상에서 제외된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 공공시스템에는 제2장 외에 제3장(공공시스템 추가 기준)이 함께 적용됩니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="10" data-a="3">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">고정형 및 이동형 영상정보처리기기(CCTV)에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 불특정 다수가 이용하는 목욕실·화장실·발한실·탈의실 등 사생활 침해 우려 장소에는 원칙적으로 고정형 영상정보처리기기를 설치·운영할 수 없다.</div><div>ㄴ. 개인이 취미나 사적 기록을 목적으로 드론이나 바디캠을 이용해 촬영하는 경우에도 개인정보보호법상 이동형 영상정보처리기기 규제가 동일하게 적용된다.</div><div>ㄷ. 고정형 영상정보처리기기 설치 목적과 다른 목적으로 임의로 조작하거나 다른 곳을 비춰서는 아니 되며, 녹음기능은 사용할 수 없다.</div><div>ㄹ. 이동형 영상정보처리기기로 촬영 시 빛·소리·안내판 등으로 촬영 사실을 표시·안내하여야 하나, 인명의 구조·구급 등을 위해 필요한 경우에는 예외가 인정된다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 사생활 침해 장소 설치 금지.</div><div class="exline">ㄴ X — 개인 취미 드론은 &#x27;업무 목적&#x27;이 아니라 이동형 규정 적용 제외.</div><div class="exline">ㄷ O — 임의조작·녹음 금지.</div><div class="exline">ㄹ O — 촬영 표시 의무, 인명구조·구급 예외.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="11" data-a="4">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">ISMS-P 및 개인정보 관련 국제표준(ISO)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ISMS-P 인증 기준은 관리체계 수립 및 운영(16개), 보호대책 요구사항(64개), 개인정보 처리단계별 요구사항(21개) 등 총 101개 인증기준으로 구성된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ISMS-P 인증의 유효기간은 3년이며, 인증 취득 후 매년 1회 이상 사후심사를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개정 정보통신망법 등에 따라 일정 규모 이상 주요 공공·민간 대상 ISMS-P 의무화 확대 조항의 시행일은 2027년 7월 1일이다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ISO/IEC 27701(개인정보경영시스템 PIMS)은 ISO/IEC 27001의 확장 규격이지만, ISO/IEC 27001 인증 보유 여부와 관계없이 단독으로 최초 인증을 취득할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ISO/IEC 29100은 정보기술 보안기법 중 프라이버시 프레임워크를 정의한 국제표준이다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O.</div><div class="exline">④ X — ISO 27701은 ISO 27001 인증을 보유하거나 동시 취득해야 하며, 단독 최초 취득은 불가합니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="12" data-a="3">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">공공기관 개인정보 보호수준 평가, 파일 등록 및 침해사고 대응에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공기관 개인정보 보호수준 평가 결과 미흡 판정을 받은 기관에 대해서도 개인정보보호위원회는 법적 개선 권고를 할 수 없다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>침해사고 대응 과정에서 장애 확산을 막기 위해 증거 확보 전이라도 즉시 시스템을 재부팅하고 임시 로그를 초기화하는 것이 우선 원칙이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>침해사고 대응은 일반적으로 &#x27;사전 예방(준비) → 탐지 및 분석 → 억제·근절·복구 → 사후 조치(재발 방지)&#x27;의 절차로 진행된다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보 유출 사고 발생 시 포렌식 분석이 최종 완료된 시점부터 72시간 이내에 개인정보보호위원회에 신고해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>공공기관이 개인정보파일을 신규로 운용하려는 경우 운용을 시작한 날부터 30일 이내에 개인정보보호위원회에 등록하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">① X — 개선 권고 가능.</div><div class="exline">② X — 휘발성 증거(메모리·로그) 우선 확보 후 격리.</div><div class="exline">③ O — 예방→탐지·분석→억제·근절·복구→사후조치.</div><div class="exline">④ X — 알게 된 때부터 72시간 내 우선 신고, 이후 보완.</div><div class="exline">⑤ X — 파일 등록은 60일 이내.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="13" data-a="3">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">위치정보법·신용정보법·정보통신망법에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>위치정보법상 개인위치정보를 수집·제공하는 위치정보사업을 하려는 자는 등록하여야 하며, 위치기반서비스사업을 하려는 자는 신고하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>위치정보법상 만 14세 미만 아동의 개인위치정보를 처리할 때는 법정대리인의 동의를 받아야 하며, 위치정보 취급·제공 사실 확인자료는 6개월 이상 보관하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>신용정보법상 본인신용정보관리업(마이데이터)을 영위하려는 자는 일정 자본금 등 요건을 갖추어 금융위원회에 등록하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>정보통신망법상 영리목적 광고성 정보를 전자적 전송매체로 전송하려면 원칙적으로 수신자의 사전 동의를 받아야 하며, 야간(21시~익일 08시) 전송 시에는 별도의 사전 동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보통신망법상 수신자가 수신거부 의사를 표시한 경우 처리 결과를 14일 이내에 통지해야 하며, 최초 동의일로부터 매 2년마다 수신동의 여부를 확인하여야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O.</div><div class="exline">③ X — 마이데이터는 등록제가 아니라 허가제(금융위원회 허가)입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="14" data-a="4">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">&lt;사례&gt; 온라인 쇼핑몰 A사(연 매출 2,000억 원, 개인정보 보유 고객 80만 명)가 검토 중인 조치에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 직전 연도 매출이 1,800억 원을 초과하므로 전문 자격을 갖춘 CPO를 지정하고, 이사회 의결을 거쳐 개인정보보호위원회에 신고해야 한다.</div><div>ㄴ. 고객에게 상품을 배송하기 위해 택배사 B에 성명·주소·연락처를 제공하는 것은 처리위탁에 해당하므로 정보주체의 동의 없이 가능하나, 위탁 업무 내용과 수탁자(B사)를 공개해야 한다.</div><div>ㄷ. A사가 마케팅 홍보 및 판매 권유 업무를 C사에 위탁하는 경우, 처리방침 공개 외에 서면·이메일 등으로 위탁 사실을 고객에게 개별적으로 알려야 한다.</div><div>ㄹ. A사가 보유한 고객 개인정보 중 1년간 로그인하지 않은 휴면회원의 개인정보는 관련 법령에 따라 1년이 경과한 날부터 5일 이내에 의무적으로 파기해야 한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄷ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄴ·ㄷ).</div><div class="exline">ㄱ O — 1,800억 초과 → 전문 CPO 지정·이사회 의결·신고.</div><div class="exline">ㄴ O — 배송은 처리위탁, 동의 불필요 + 공개.</div><div class="exline">ㄷ O — 홍보·판매권유 위탁은 개별 통지 필수.</div><div class="exline">ㄹ X — 휴면계정 1년 유효기간제(1년 미이용 시 파기·분리보관) 특례는 2023년 개정으로 폐지되었습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="5" data-q="15" data-a="5">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">OECD 프라이버시 8원칙, 분쟁조정 및 가명처리·비식별 기법에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>OECD 프라이버시 8원칙에는 수집제한, 정보정확성, 목적명확화, 이용제한, 안전성 확보, 공개, 개인참여, 책임의 원칙이 포함된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보 분쟁조정위원회가 제시한 조정안을 당사자가 제시받은 날부터 15일 이내에 수락 여부를 알리지 아니한 때에는 조정을 수락한 것으로 본다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>가명처리 기법 중 총계처리는 데이터의 합계나 평균 등을 이용하는 기법이고, 데이터 마스킹은 특정 값을 * 등 대체 문자로 가리는 기법이다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>k-익명성은 동일한 준식별자 값을 가진 레코드가 최소 k개 이상 존재하도록 하여 추론을 막는 기법이며, 동질성·배경지식 공격을 보완하기 위해 l-다양성이 제안되었다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>개인정보 분쟁조정위원회에 분쟁조정을 신청할 때 피신청인이 공공기관인 경우에는 분쟁조정 대상에서 제외되므로 민사소송이나 행정심판으로만 다툴 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 공공기관도 분쟁조정 대상에 포함됩니다(오히려 공공기관은 의무 참여).</div></div></div>
+</article>
+</section>
+<section class="round" id="round-6" data-round="6" hidden>
+<div class="round-head"><h2>실전 모의고사 6회차</h2><div class="round-meta">2026-12-03 08:33 · 매운맛 · 숫자 한 끗 차이 · 과락방지</div><div class="round-score" data-score="6">아직 안 풀었어요</div></div>
+<p class="round-intro">극단어 없이 실제 시험 말투로 숫자·주어·단서만 비튼 회차.</p>
+<div class="round-tools"><button class="mini allexp" data-round="6">해설 전체 펼치기</button><button class="mini resetround" data-round="6">이 회차 기록 지우기</button></div>
+<article class="qcard" data-round="6" data-q="1" data-a="4">
+<div class="qhead"><span class="qnum">Q1</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 수집·이용 동의 및 만 14세 미만 아동의 개인정보 처리에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자가 정보주체의 동의를 받을 때에는 각각의 동의 사항을 구분하여 정보주체가 이를 명확하게 인지할 수 있도록 알리고 각각 동의를 받아야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>서면·전자적 형태로 동의를 받을 때 중요 내용은 최소 9포인트 이상이면서 다른 내용보다 20% 이상 큰 글씨(또는 굵기·색깔 등)로 명확히 표시하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>재화·서비스 홍보 및 판매 권유를 목적으로 동의를 받을 때는 해당 내용이 필수 동의 사항과 별개임을 표시하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>만 14세 미만 아동의 개인정보를 처리하기 위해 법정대리인의 동의를 받은 경우, 그 동의 여부에 대한 입증 책임은 정보주체 측에 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보주체가 선택적으로 동의할 수 있는 사항에 동의하지 않는다는 이유로 재화 또는 서비스의 제공을 거부하여서는 아니 된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번.</div><div class="exline">①·②·③·⑤ O — 개별 동의, 9pt·20% 강조, 필수와 별개 표시, 선택동의 거부 이유로 서비스 거부 금지.</div><div class="exline">④ X — 법정대리인 동의 여부에 대한 입증책임은 정보주체가 아니라 개인정보처리자에게 있습니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="2" data-a="4">
+<div class="qhead"><span class="qnum">Q2</span><span class="qstate"></span></div>
+<p class="qtext">개인정보의 목적 외 이용·제공 및 국외 이전에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 공공기관이 법 제18조 제2항 제2호~제10호에 따라 개인정보를 목적 외의 용도로 이용·제공한 경우, 그 날부터 30일 이내에 관보 또는 인터넷 홈페이지에 10일 이상 게재하여야 한다.</div><div>ㄴ. 개인정보 국외 이전 중 정보주체의 별도 동의를 받지 않더라도 개인정보보호위원회로부터 국외 이전 인증을 받은 경우나 적정성 결정이 있는 국가로 이전하는 경우에는 국외 이전이 가능하다.</div><div>ㄷ. 개인정보처리자는 국외 이전과 관련해 법령 위반이 인정되는 경우라도 이미 국외로 이전된 정보에 대해서는 개인정보보호위원회가 국외 이전 중지를 명할 수 없다.</div><div>ㄹ. 개인정보처리자가 정보주체와 체결한 계약의 이행을 위해 국외 이전을 하는 경우에는 처리방침 등에 국외 이전 관련 사항을 공개하면 별도 동의 없이 이전할 수 있다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄱ, ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>4번</b></div><div class="exptext"><div class="exline">정답 4번(ㄱ·ㄴ·ㄹ).</div><div class="exline">ㄱ O — 30일 이내·10일 이상 게재.</div><div class="exline">ㄴ O — 인증·적정성 결정.</div><div class="exline">ㄷ X — 이미 이전된 정보라도 국외 이전 중지명령 가능.</div><div class="exline">ㄹ O — 계약 이행 목적 이전은 공개 시 별도 동의 불필요.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="3" data-a="3">
+<div class="qhead"><span class="qnum">Q3</span><span class="qstate"></span></div>
+<p class="qtext">정보주체의 권리 및 손해배상에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>정보주체는 개인정보처리자에게 자신의 개인정보에 대한 정정 또는 삭제를 요구할 수 있으며, 이 요구는 대리인을 통해서도 행사할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자가 정정·삭제 요구를 받고 정당한 사유로 10일 이내에 조치를 하지 못해 열람 등 제한 사유를 통지할 때는 불복 절차와 함께 안내하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>정보주체가 개인정보 처리정지를 요구한 경우, 계약의 이행이 곤란한 경우라도 정보주체가 계약 해지 의사를 명확히 밝히지 않았다면 처리정지 요구에 무조건 응해야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리자의 고의 또는 과실로 개인정보가 분실·도난·유출·위조·변조·훼손된 경우 정보주체는 300만 원 이하의 범위에서 상당한 금액을 법정손해배상으로 청구할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보주체의 개인정보를 분실·도난·유출한 경우, 개인정보처리자가 고의 또는 과실이 없음을 입증하지 못하면 손해배상 책임을 면할 수 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O — 대리인 행사, 10일 내 제한 사유·불복 절차 안내, 법정손해배상 300만, 입증책임 전환.</div><div class="exline">③ X — 계약 이행 곤란 + 계약 해지 의사 미표명은 처리정지 거절 사유입니다(무조건 응해야 하는 것이 아님).</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="4" data-a="3">
+<div class="qhead"><span class="qnum">Q4</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 처리방침 및 처리방침 평가제에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 개인정보 처리방침에는 처리 목적, 처리 및 보유 기간, 제3자 제공 사항, 처리위탁 사항, 정보주체의 권리·의무 및 행사방법 등이 포함되어야 한다.</div><div>ㄴ. 개인정보 처리방침은 홈페이지 첫 화면 등에 지속적으로 게재하여야 하며, 기존 처리방침을 변경한 경우에는 변경 전·후 내용을 비교하여 정보주체가 쉽게 확인할 수 있도록 공개하여야 한다.</div><div>ㄷ. 개인정보보호위원회는 개인정보 처리방침의 적정성을 평가할 수 있으며, 평가 대상은 공공기관에 한정되고 민간기업은 평가 대상에서 제외된다.</div><div>ㄹ. 개인정보 처리방침과 개인정보의 실제 처리 내용이 다른 경우에는 정보주체에게 유리한 것을 적용한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄴ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄴ·ㄹ).</div><div class="exline">ㄱ O — 필수 기재.</div><div class="exline">ㄴ O — 지속 게재 + 변경 전후 비교 공개.</div><div class="exline">ㄷ X — 처리방침 적정성 평가는 민간기업도 대상.</div><div class="exline">ㄹ O — 처리방침과 실제 처리가 다르면 정보주체에게 유리한 것 적용.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="5" data-a="5">
+<div class="qhead"><span class="qnum">Q5</span><span class="qstate"></span></div>
+<p class="qtext">개인정보보호법상 벌칙·징벌적 손해배상·과징금에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>거짓이나 그 밖의 부정한 수단으로 개인정보를 취득하거나 처리에 관한 동의를 받는 행위를 업으로 하거나 영리 또는 부정한 목적으로 제3자에게 제공한 자는 10년 이하의 징역 또는 1억 원 이하의 벌금에 처한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자의 고의 또는 중대한 과실로 개인정보가 분실·도난·유출·위조·변조·훼손되어 정보주체에게 손해가 발생한 경우, 법원은 손해액의 5배를 넘지 아니하는 범위에서 손해배상액을 정할 수 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>권한 없이 다른 사람의 개인정보를 훼손·멸실·변경·위조 또는 유출한 자는 5년 이하의 징역 또는 5천만 원 이하의 벌금에 처한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보처리자의 대표자나 대리인·사용인이 법 위반 행위를 한 경우, 행위자를 벌하는 외에 그 법인 또는 개인에게도 해당 조문의 벌금형을 과하는 양벌규정이 적용된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>2026년 9월 시행 개정 기준 개인정보 유출에 따른 과징금 산정 시, 위반행위와 관련 있는 매출액만을 기준으로 최대 3% 이하의 과징금을 부과한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 과징금은 &#x27;관련 매출액만&#x27;이 아니라 위반과 무관한 매출을 제외한 &#x27;전체 매출액&#x27;의 3% 이하입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="6" data-a="3">
+<div class="qhead"><span class="qnum">Q6</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 처리위탁, 분쟁조정 및 단체소송, 영향평가에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 위탁자가 수탁자에게 개인정보 처리 업무를 위탁할 때에는 위탁업무 수행 목적 외 개인정보 처리 금지, 기술적·관리적 보호조치 등이 포함된 문서로 계약해야 한다.</div><div>ㄴ. 개인정보 분쟁조정위원회가 제시한 조정안을 당사자가 제시받은 날부터 15일 이내에 수락 여부를 알리지 않은 경우 조정은 불성립한 것으로 본다.</div><div>ㄷ. 개인정보 단체소송을 제기하는 소비자단체 등은 정보주체의 권리침해 행위 금지·중지를 청구할 수 있으며, 피해 정보주체 전원의 개별 서면 위임을 받을 필요는 없다.</div><div>ㄹ. 개인정보 영향평가(PIA)를 수행해야 하는 공공기관은 개인정보보호위원회가 지정한 평가기관 중에서 선정하여 의뢰하여야 한다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 문서로 위탁 계약.</div><div class="exline">ㄴ X — 15일 내 미응답은 &#x27;수락 간주&#x27;.</div><div class="exline">ㄷ O — 단체소송은 금지·중지 청구, 개별 서면 위임 불필요.</div><div class="exline">ㄹ O — 보호위 지정 평가기관에 의뢰.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="7" data-a="5">
+<div class="qhead"><span class="qnum">Q7</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 내부관리계획·접근통제·비밀번호에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리자는 내부관리계획을 수립·시행하되, 소상공인 등 일정 기준 이하의 소규모 개인정보처리자는 내부관리계획 수립 의무가 면제될 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>정보통신망을 통한 불법적인 접근 및 침해사고 방지를 위해 침입차단시스템·침입탐지시스템 등의 접근통제 장치를 설치·운영하여야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보취급자가 정보통신망을 통해 외부에서 개인정보처리시스템에 접속할 때에는 가상사설망(VPN) 또는 전용선 등 안전한 접속수단을 적용하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>비밀번호 작성규칙은 영문·숫자·특수문자 중 2종류 이상 조합 시 최소 10자리 이상, 3종류 이상 조합 시 최소 8자리 이상으로 설정하는 것이 일반 기준이다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>인터넷망 차단(망분리) 대상은 전년도 말 기준 직전 3개월간 개인정보가 저장·관리되고 있는 정보주체 수가 일일평균 50만 명 이상인 정보통신서비스 제공자이다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 망분리(인터넷망 차단) 대상은 일일평균 100만 명 이상(또는 정보통신서비스 매출 100억 원 이상)입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="8" data-a="3">
+<div class="qhead"><span class="qnum">Q8</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 접속기록·암호화·출력/표시제한에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>개인정보처리시스템의 접속기록 필수 항목 중에는 접속자의 계정(ID), 접속일시, 접속지 정보(IP), 처리한 정보주체 정보는 포함되나 수행업무(열람·수정·삭제 등)는 포함되지 않는다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>개인정보처리자가 개인정보취급자의 접속기록을 점검한 결과 개인정보 오·남용이나 유출이 의심되는 경우라도 해당 접속기록의 보관 기간이 1년을 경과했다면 즉시 파기해야 한다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>고유식별정보를 내부망에 저장하는 경우에도 개인정보 영향평가 또는 위험도 분석 결과에 따라 암호화 적용 여부 및 적용 범위를 정하여 시행할 수 있다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보취급자가 개인정보처리시스템에서 개인정보를 조회(읽기)만 하고 수정·삭제를 하지 않은 경우에는 접속기록을 남기지 않아도 된다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>출력·복사 시 보호조치는 종이 문서로 인쇄하는 경우에만 적용되며, 엑셀 등 파일 형태로 내려받는(다운로드) 경우에는 적용되지 않는다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">① X — 수행업무도 접속기록 필수 항목.</div><div class="exline">② X — 유출 의심 시 보관기간 경과와 무관하게 즉시 파기 금지·조사 필요.</div><div class="exline">③ O — 고유식별정보의 내부망 저장은 PIA·위험도 분석으로 암호화 범위 조정 가능(주민등록번호 제외).</div><div class="exline">④ X — 조회만 해도 기록.</div><div class="exline">⑤ X — 파일 다운로드에도 출력·복사 보호조치 적용.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="9" data-a="5">
+<div class="qhead"><span class="qnum">Q9</span><span class="qstate"></span></div>
+<p class="qtext">안전성 확보조치 기준상 공공시스템·파기·재해대비에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공시스템운영기관은 소관 공공시스템별로 관리책임자를 지정하여야 하며, 취급자가 시스템에 접속할 때 다중인증(2단계 인증 등)을 적용하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>공공시스템운영기관으로부터 개인정보 처리 업무를 위탁받은 수탁자도 공공시스템 취급자에 준하는 추가 안전조치 기준을 적용받는다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>개인정보를 전자적 파일 형태로 파기할 때는 복원이 불가능한 방법으로 영구 삭제하되, 덮어쓰기·초기화 등의 방법을 사용한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>출력물 등 비전자적 개인정보를 파기할 때는 파쇄기로 분쇄하거나 소각하는 방법을 사용하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>재해·재난 대비를 위한 위기대응 매뉴얼 마련 및 백업·복구 의무는 대기업·중견기업·공공기관 기준 5만 명 이상, 중소기업·단체 기준 50만 명 이상에게 적용된다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 재해·재난 대비 의무는 10만 명(대·중견·공공) / 100만 명(중소·단체) 기준입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="10" data-a="3">
+<div class="qhead"><span class="qnum">Q10</span><span class="qstate"></span></div>
+<p class="qtext">개인정보 가치산정, 공공기관 개인정보파일 등록 및 해외 제도에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. 개인정보의 경제적 가치 산정 방법 중 시장가치법은 실제 거래 사례나 지불의사금액(WTP) 설문 등을 활용하여 가치를 산정하는 기법이다.</div><div>ㄴ. 공공기관이 개인정보파일을 신규로 운용하는 경우 운용 시작일부터 60일 이내에 개인정보보호위원회에 등록하여야 하며, 국회·법원·헌재·중앙선관위 등의 사무를 처리하는 기관도 예외 없이 모두 등록해야 한다.</div><div>ㄷ. EU GDPR은 역내(EU)에 사업장이 없는 한국 기업이라도 EU 거주 정보주체에게 재화·서비스를 제공하거나 행동을 모니터링하는 경우 역외 적용된다.</div><div>ㄹ. APEC CBPR(국경 간 프라이버시 규칙)은 아시아태평양 경제협력체 회원국 간 안전한 개인정보 이전을 위한 자율 인증 체계이다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 시장가치법.</div><div class="exline">ㄴ X — 파일 등록 예외(국가안보·외교 비밀, 범죄수사, 내부 업무용, 일회성 등)가 있습니다.</div><div class="exline">ㄷ O — GDPR 역외 적용.</div><div class="exline">ㄹ O — APEC CBPR 자율 인증.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="11" data-a="5">
+<div class="qhead"><span class="qnum">Q11</span><span class="qstate"></span></div>
+<p class="qtext">ISMS-P 및 개인정보 관련 국제표준(ISO)에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ISMS-P 인증 기준은 관리체계 수립 및 운영(16개), 보호대책 요구사항(64개), 개인정보 처리단계별 요구사항(21개)으로 총 101개 항목으로 구성된다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ISMS-P 인증의 &#x27;개인정보 처리단계별 요구사항(3영역)&#x27;은 수집·보유/이용·제공·파기 및 정보주체 권리보장 등 라이프사이클 5대 분야로 나뉜다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ISMS-P 최초 인증 취득 후 유효기간 3년 동안 매년 1회 이상 사후심사를 받아야 하며, 유효기간 만료 전 갱신심사를 거쳐야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ISO/IEC 27701(PIMS) 인증을 취득하려면 정보보호 경영시스템인 ISO/IEC 27001 인증을 이미 보유하고 있거나 동시에 취득하여야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ISMS 인증(개인정보 제외)은 총 80개 항목이며, ISMS-P 인증을 받으려면 기존 ISMS 80개 항목 외에 개인정보 처리단계별 요구사항 24개를 추가로 충족해야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O.</div><div class="exline">⑤ X — 추가되는 개인정보 항목은 24개가 아니라 21개(16+64+21=101)입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="12" data-a="1">
+<div class="qhead"><span class="qnum">Q12</span><span class="qstate"></span></div>
+<p class="qtext">공공기관 보호수준 평가, 유출 통지 및 침해사고 대응에 관한 설명으로 옳은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>공공기관 개인정보 보호수준 평가는 자체진단 지표와 정성평가(심층진단) 지표로 나뉘며, 평가 결과 미흡 기관에 대해 개인정보보호위원회가 개선 권고를 할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>침해사고 대응 5단계에서 &#x27;탐지 및 분석&#x27; 단계보다 &#x27;억제·근절 및 복구&#x27; 단계를 먼저 수행해 서비스를 즉시 재개한 뒤 원인을 파악하는 것이 원칙이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>침해사고 발생 시 휘발성 메모리 정보는 시스템 전원을 끄거나 재부팅하더라도 디스크에 영구 보존되므로 우선 시스템을 재부팅한 뒤 채증한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>개인정보 유출 통지 시 유출 항목·시점·경위·대응조치·피해 구제 절차·담당부서 및 연락처 등 필수 통지 항목 중 일부가 아직 확정되지 않은 경우에는 확정될 때까지 통지를 보류해야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보주체의 권익을 침해하는 개인정보 유출 사고라도 유출 규모가 100명 미만이면 정보주체에게 개별 통지할 의무가 없다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>1번</b></div><div class="exptext"><div class="exline">정답 1번.</div><div class="exline">① O — 자체진단 + 심층진단, 미흡 시 개선 권고.</div><div class="exline">② X — 탐지·분석이 먼저.</div><div class="exline">③ X — 휘발성 메모리는 재부팅 시 소실 → 우선 확보.</div><div class="exline">④ X — 미확정 항목은 &#x27;확정 시 추가 통지&#x27; 문구로 알리고 72시간 내 우선 통지.</div><div class="exline">⑤ X — 규모와 무관하게 1명이라도 통지.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="13" data-a="3">
+<div class="qhead"><span class="qnum">Q13</span><span class="qstate"></span></div>
+<p class="qtext">위치정보법·신용정보법·정보통신망법에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>위치정보법상 개인위치정보를 수집·제공하는 위치정보사업자는 등록하여야 하고, 이를 이용해 서비스를 제공하는 위치기반서비스사업자는 신고하여야 한다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>위치정보법상 위치정보사업자등이 위치정보 취급·제공 사실 확인자료를 자동으로 기록·보존해야 하는 최소 기간은 6개월 이상이다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>신용정보법상 금융회사 등이 개인신용정보를 수집·조사하여 상거래 관계가 종료된 경우, 다른 법령에 보존 의무가 없는 한 원칙적으로 종료일부터 3년 이내에 삭제하여야 한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>신용정보법상 본인신용정보관리업(마이데이터)은 금융위원회의 허가를 받아야 영위할 수 있다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>정보통신망법상 영리목적 광고성 정보를 전송할 때는 21시부터 익일 08시까지의 야간 전송에 대해 별도의 사전 동의를 받아야 한다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번.</div><div class="exline">①·②·④·⑤ O.</div><div class="exline">③ X — 신용정보법상 상거래 관계 종료 후 삭제는 원칙적으로 5년 이내(3년 아님)입니다.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="14" data-a="3">
+<div class="qhead"><span class="qnum">Q14</span><span class="qstate"></span></div>
+<p class="qtext">&lt;사례&gt; 직전 연도 매출액 2,500억 원, 개인정보 보유 이용자 15만 명인 B사(민간기업)에 발생한 상황에 관한 설명으로 옳은 것만을 &lt;보기&gt;에서 모두 고른 것은?</p>
+<div class="qbox"><div>ㄱ. B사는 직전 연도 매출액 1,800억 원 초과 기준에 해당하므로 전문 자격을 갖춘 CPO를 지정하고, 사유 발생일로부터 6개월 이내에 개인정보보호위원회에 신고해야 한다.</div><div>ㄴ. B사 서버가 랜섬웨어 공격을 받아 고객 개인정보가 위조·변조·훼손되었으나 외부로 유출된 정황이 없다면, 개정 개인정보보호법상 유출 등 통지·신고 대상에 해당하지 않는다.</div><div>ㄷ. B사가 해킹으로 고객 2,000명의 개인정보 유출 가능성을 인지한 경우, 실제 유출 여부가 최종 확정되기 전이라도 알게 된 때로부터 72시간 이내에 통지·신고 대상이 된다.</div><div>ㄹ. B사가 보안 점검 중 안전성 확보조치 위반으로 처음 과태료 처분을 받게 된다면, 1차 위반 기준 900만 원의 과태료가 부과된다.</div></div>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>ㄱ, ㄴ</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>ㄱ, ㄷ</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>ㄱ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>ㄴ, ㄷ, ㄹ</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>ㄱ, ㄴ, ㄷ, ㄹ</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>3번</b></div><div class="exptext"><div class="exline">정답 3번(ㄱ·ㄷ·ㄹ).</div><div class="exline">ㄱ O — 1,800억 초과 → 전문 CPO·6개월 내 신고.</div><div class="exline">ㄴ X — 랜섬웨어로 인한 위조·변조·훼손도 2026.9 개정상 &#x27;유출등&#x27;에 포함.</div><div class="exline">ㄷ O — 유출 가능성 인지 시 72시간 내 통지·신고.</div><div class="exline">ㄹ O — 안전조치 위반 1차 과태료 900만 원.</div></div></div>
+</article>
+<article class="qcard" data-round="6" data-q="15" data-a="5">
+<div class="qhead"><span class="qnum">Q15</span><span class="qstate"></span></div>
+<p class="qtext">비식별 기법·가명정보 결합·이동형 CCTV에 관한 설명으로 옳지 않은 것은?</p>
+<div class="opts">
+<button type="button" class="opt" data-i="1"><b>1</b><span>k-익명성은 동일한 준식별자 값을 가진 레코드가 최소 k개 이상 존재하도록 하여 특정 개인 식별을 막지만, 동질성 공격과 배경지식 공격에 취약할 수 있다.</span></button>
+<button type="button" class="opt" data-i="2"><b>2</b><span>l-다양성은 k-익명성 동질집단 내 민감한 속성값이 최소 l개 이상 서로 다른 값을 갖도록 하여 동질성 공격을 보완하지만, 데이터 분포가 한쪽에 치우친 쏠림 공격에는 한계가 있다.</span></button>
+<button type="button" class="opt" data-i="3"><b>3</b><span>t-근접성은 동질집단 내 민감한 속성의 분포와 전체 데이터셋의 분포 간 차이가 t 이하가 되도록 하여 쏠림 공격을 보완한다.</span></button>
+<button type="button" class="opt" data-i="4"><b>4</b><span>서로 다른 개인정보처리자가 보유한 가명정보를 결합하여 외부로 반출하려면 결합전문기관이 구성한 반출심사위원회(외부 전문가 포함)의 심의·승인을 거쳐야 한다.</span></button>
+<button type="button" class="opt" data-i="5"><b>5</b><span>이동형 영상정보처리기기를 업무 목적으로 운영하여 불특정 다수를 촬영하는 경우라도, 빛·소리·안내판 등으로 촬영 사실을 표시하기만 하면 정보주체가 촬영 거부를 요청하더라도 촬영을 계속할 수 있다.</span></button>
+</div>
+<div class="qfoot"><button type="button" class="showans">정답·해설 보기</button></div>
+<div class="explain" hidden><div class="ansline">정답 <b>5번</b></div><div class="exptext"><div class="exline">정답 5번.</div><div class="exline">①~④ O — k-익명성, l-다양성, t-근접성, 반출심사위원회 승인.</div><div class="exline">⑤ X — 촬영 사실을 표시했더라도 정보주체가 거부 의사를 밝히면 촬영 중단 등 거부 의사 반영 조치가 필요합니다.</div></div></div>
+</article>
+</section>
+</section>
+</main>
+
 <footer>
   CPPG 개인정보관리사 완전판 총정리 · 2026 개정 반영 · 개인 학습용 페이지<br>
-  오디오 3파트 2회 반복 · 정리본 원문 전체 수록
+  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 모의고사 1~6회차 90문항 수록
 </footer>
 
 <audio id="audio" preload="metadata" playsinline></audio>
@@ -906,6 +2397,259 @@ footer a{color:var(--accent-ink)}
   paintSeek(0);
   setTimeout(measurePlayer, 50);
   setTimeout(showResume, 400);
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var store = {
+    get: function(k, d){ try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+    set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.8v14.4c0 .8.9 1.3 1.6.9l11-7.2c.6-.4.6-1.4 0-1.8l-11-7.2C8.9 3.5 8 4 8 4.8z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.4c.6 0 1 .4 1 1v13c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1v-13c0-.6.4-1 1-1zm6.6 0H17c.6 0 1 .4 1 1v13c0 .6-.4 1-1 1h-3.4c-.6 0-1-.4-1-1v-13c0-.6.4-1 1-1z"/></svg>';
+
+  function fmt(s){
+    if (!isFinite(s) || s < 0) s = 0;
+    s = Math.floor(s);
+    var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), x = s%60;
+    var mm = (h > 0 && m < 10 ? '0' : '') + m;
+    return (h > 0 ? h + ':' : '') + mm + ':' + (x < 10 ? '0' : '') + x;
+  }
+
+  /* ---------- views ---------- */
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var views = { summary: $('content'), numbers: $('numbersView'), exam: $('examView') };
+  var mainAudio = $('audio');
+  var numAudio = $('numAudio');
+  function setView(v, noScroll){
+    if (!views[v]) v = 'summary';
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== v); });
+    tabs.forEach(function(t){ t.setAttribute('aria-pressed', t.dataset.view === v ? 'true' : 'false'); });
+    $('summaryBar').hidden = (v !== 'summary');
+    if (v !== 'summary' && mainAudio && !mainAudio.paused) mainAudio.pause();
+    if (v !== 'numbers' && numAudio && !numAudio.paused) numAudio.pause();
+    store.set('cppg-view', v);
+    document.documentElement.style.setProperty('--ph', Math.round($('player').getBoundingClientRect().height + 8) + 'px');
+    if (!noScroll) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ setView(t.dataset.view); });
+  });
+
+  /* ---------- numbers audio ---------- */
+  var nPlay = $('nPlay'), nSeek = $('nSeek'), nCur = $('nCur'), nDur = $('nDur'), nRate = $('nRate'), nState = $('nState');
+  var NRATES = [1, 1.25, 1.5];
+  var nStateData = { rate: 1, pos: 0 };
+  var savedN = store.get('cppg-num-v1', null);
+  if (savedN && typeof savedN === 'object') {
+    if (NRATES.indexOf(savedN.rate) >= 0) nStateData.rate = savedN.rate;
+    if (isFinite(savedN.pos) && savedN.pos > 0) nStateData.pos = savedN.pos;
+  }
+  var pendingPos = nStateData.pos, lastNSave = 0;
+  function saveNum(){ store.set('cppg-num-v1', nStateData); }
+  function setNumIcon(playing){ nPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY; nPlay.setAttribute('aria-label', playing ? '숫자 암기 일시정지' : '숫자 암기 3회 재생'); nState.textContent = playing ? '재생 중' : '대기'; }
+  function applyNRate(){ nRate.textContent = (nStateData.rate === 1 ? '1.0' : String(nStateData.rate)) + 'x'; }
+  function numMeta(){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'CPPG 숫자 암기 3회 반복', artist: 'CPPG 핵심 숫자 99개', album: '2026 개정 반영',
+        artwork: [ {src:'icon-192.png', sizes:'192x192', type:'image/png'}, {src:'icon-512.png', sizes:'512x512', type:'image/png'} ]
+      });
+    } catch(e){}
+  }
+  function toggleNum(){
+    if (numAudio.paused) {
+      numMeta();
+      var p = numAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    } else numAudio.pause();
+  }
+  nPlay.addEventListener('click', toggleNum);
+  numAudio.addEventListener('loadedmetadata', function(){
+    nDur.textContent = fmt(numAudio.duration);
+    if (pendingPos > 0 && isFinite(numAudio.duration) && pendingPos < numAudio.duration - 2) {
+      try { numAudio.currentTime = pendingPos; } catch(e){}
+    }
+    pendingPos = 0;
+    nCur.textContent = fmt(numAudio.currentTime);
+  });
+  numAudio.addEventListener('timeupdate', function(){
+    var d = numAudio.duration || 0;
+    if (d) nSeek.value = Math.round((numAudio.currentTime / d) * 1000);
+    nCur.textContent = fmt(numAudio.currentTime);
+    var now = Date.now();
+    if (now - lastNSave > 5000) { lastNSave = now; nStateData.pos = numAudio.currentTime || 0; saveNum(); }
+  });
+  numAudio.addEventListener('play', function(){ setNumIcon(true); numMeta(); });
+  numAudio.addEventListener('pause', function(){ setNumIcon(false); nStateData.pos = numAudio.currentTime || 0; saveNum(); });
+  numAudio.addEventListener('ended', function(){ setNumIcon(false); nStateData.pos = 0; nSeek.value = 0; saveNum(); });
+  nSeek.addEventListener('input', function(){
+    var d = numAudio.duration || 0;
+    if (d) nCur.textContent = fmt((nSeek.value / 1000) * d);
+  });
+  nSeek.addEventListener('change', function(){
+    var d = numAudio.duration || 0;
+    if (d) { numAudio.currentTime = (nSeek.value / 1000) * d; nStateData.pos = numAudio.currentTime; saveNum(); }
+  });
+  nRate.addEventListener('click', function(){
+    var i = NRATES.indexOf(nStateData.rate);
+    nStateData.rate = NRATES[(i + 1) % NRATES.length];
+    numAudio.playbackRate = nStateData.rate;
+    applyNRate(); saveNum();
+  });
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('play', function(){ var p = numAudio.play(); if (p && p.catch) p.catch(function(){}); });
+      navigator.mediaSession.setActionHandler('pause', function(){ numAudio.pause(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function(){ numAudio.currentTime = Math.max(0, numAudio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function(){ numAudio.currentTime = Math.min(numAudio.duration || 0, numAudio.currentTime + 15); });
+    } catch(e){}
+  }
+  applyNRate();
+  numAudio.playbackRate = nStateData.rate;
+  setNumIcon(false);
+  document.addEventListener('keydown', function(e){
+    if (!views.numbers.hidden && e.code === 'Space') {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      e.preventDefault(); e.stopPropagation(); toggleNum();
+    }
+  }, true);
+
+  /* ---------- numbers: mask + check ---------- */
+  var maskOn = store.get('cppg-mask', false);
+  var maskBtn = $('maskToggle');
+  function applyMask(){
+    document.body.classList.toggle('mask-on', maskOn);
+    maskBtn.setAttribute('aria-pressed', maskOn ? 'true' : 'false');
+    store.set('cppg-mask', maskOn);
+    if (!maskOn) document.querySelectorAll('.numv.revealed').forEach(function(b){ b.classList.remove('revealed'); });
+  }
+  maskBtn.addEventListener('click', function(){ maskOn = !maskOn; applyMask(); });
+  $('maskAll').addEventListener('click', function(){ maskOn = true; applyMask(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.numv') : null;
+    if (b && maskOn) b.classList.toggle('revealed');
+  });
+
+  var CHK = 'cppg-num-checks';
+  var checks = store.get(CHK, {}) || {};
+  var boxes = [].slice.call(document.querySelectorAll('[data-check]'));
+  function updateProg(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    $('numDone').textContent = done;
+    boxes.forEach(function(b){
+      var item = b.closest('.numitem');
+      if (item) item.classList.toggle('done', b.checked);
+    });
+  }
+  boxes.forEach(function(b){
+    if (checks[b.dataset.check]) b.checked = true;
+    b.addEventListener('change', function(){
+      if (b.checked) checks[b.dataset.check] = 1; else delete checks[b.dataset.check];
+      store.set(CHK, checks); updateProg();
+    });
+  });
+  $('numReset').addEventListener('click', function(){
+    if (!window.confirm('숫자 암기 완료 체크를 모두 지울까요?')) return;
+    checks = {}; store.set(CHK, checks); boxes.forEach(function(b){ b.checked = false; }); updateProg();
+  });
+  updateProg();
+  applyMask();
+
+  /* ---------- exams ---------- */
+  var AKEY = 'cppg-exam-v1';
+  var ans = store.get(AKEY, {}) || {};
+  var roundEls = [].slice.call(document.querySelectorAll('.round'));
+  var rbtns = [].slice.call(document.querySelectorAll('.rbtn'));
+  function roundOf(n){ for (var i=0;i<roundEls.length;i++) if (roundEls[i].dataset.round === String(n)) return roundEls[i]; return null; }
+  function setRound(n, noScroll){
+    var r = roundOf(n); if (!r) return;
+    roundEls.forEach(function(el){ el.hidden = el !== r; });
+    rbtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.round === String(n) ? 'true' : 'false'); });
+    store.set('cppg-exam-round', Number(n));
+    if (!noScroll) {
+      var top = $('rounds').getBoundingClientRect().top + window.pageYOffset - $('player').getBoundingClientRect().height - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }
+  }
+  function paint(card, chosen){
+    var a = Number(card.dataset.a);
+    var st = card.querySelector('.qstate');
+    var ex = card.querySelector('.explain');
+    card.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('picked','right','wrong'); });
+    st.textContent = ''; st.className = 'qstate';
+    ex.hidden = true;
+    if (!chosen) return;
+    var sel = card.querySelector('.opt[data-i="' + chosen + '"]');
+    if (Number(chosen) === a) {
+      sel.classList.add('picked','right');
+      st.textContent = '정답'; st.className = 'qstate ok';
+    } else {
+      if (sel) sel.classList.add('picked','wrong');
+      var cor = card.querySelector('.opt[data-i="' + a + '"]');
+      if (cor) cor.classList.add('right');
+      st.textContent = '오답'; st.className = 'qstate no';
+      ex.hidden = false;
+    }
+  }
+  function scoreOf(n){
+    var r = roundOf(n), store2 = ans[String(n)] || {};
+    var cards = [].slice.call(r.querySelectorAll('.qcard'));
+    var answered = 0, correct = 0;
+    cards.forEach(function(c){
+      var v = store2[c.dataset.q];
+      if (v) { answered++; if (Number(v) === Number(c.dataset.a)) correct++; }
+    });
+    var el = r.querySelector('.round-score');
+    if (!answered) el.textContent = '아직 안 풀었어요';
+    else if (answered < cards.length) el.textContent = answered + '문항 풀이 중 · ' + correct + '개 정답';
+    else el.textContent = cards.length + '문항 완료 · ' + correct + '개 정답 (' + Math.round(correct / cards.length * 100) + '점)';
+  }
+  document.querySelectorAll('.qcard').forEach(function(card){
+    var n = card.dataset.round, q = card.dataset.q;
+    card.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click', function(){
+        ans[n] = ans[n] || {};
+        ans[n][q] = Number(o.dataset.i);
+        store.set(AKEY, ans);
+        paint(card, Number(o.dataset.i));
+        scoreOf(n);
+      });
+    });
+    card.querySelector('.showans').addEventListener('click', function(){
+      var ex = card.querySelector('.explain');
+      ex.hidden = !ex.hidden;
+    });
+    var saved = ans[n] && ans[n][q];
+    if (saved) paint(card, Number(saved)); else paint(card, 0);
+  });
+  rbtns.forEach(function(b){ b.addEventListener('click', function(){ setRound(Number(b.dataset.round)); }); });
+  document.querySelectorAll('.allexp').forEach(function(b){
+    b.addEventListener('click', function(){
+      var r = roundOf(Number(b.dataset.round));
+      r.querySelectorAll('.explain').forEach(function(ex){ ex.hidden = false; });
+    });
+  });
+  document.querySelectorAll('.resetround').forEach(function(b){
+    b.addEventListener('click', function(){
+      var n = b.dataset.round;
+      if (!window.confirm(n + '회차에 고른 답을 모두 지울까요?')) return;
+      delete ans[n]; store.set(AKEY, ans);
+      roundOf(Number(n)).querySelectorAll('.qcard').forEach(function(c){ paint(c, 0); });
+      scoreOf(n);
+    });
+  });
+  roundEls.forEach(function(r){ scoreOf(r.dataset.round); });
+
+  /* init */
+  var savedView = store.get('cppg-view', 'summary');
+  var savedRound = store.get('cppg-exam-round', 1);
+  setRound(savedRound, true);
+  setView(views[savedView] ? savedView : 'summary', true);
 })();
 </script>
 </body>
