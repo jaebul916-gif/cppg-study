@@ -400,7 +400,7 @@ main.view{padding-top:8px}
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-04 08:20 KST</b> · 전 오디오 탭 따라가기 버튼·±15초</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-04 08:32 KST</b> · 따라가기 상단 정렬</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -3315,7 +3315,7 @@ main.view{padding-top:8px}
       if (cur) {
         cur.classList.add('is-reading');
         if (playing && nFollow && !views.numbers.hidden) {
-          cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cur.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     }
@@ -3329,7 +3329,7 @@ main.view{padding-top:8px}
     if (idx >= 0 && jpHeadings[idx]) {
       jpHeadings[idx].classList.add('is-reading');
       if (playing && jFollow && !views.jipeop.hidden) {
-        jpHeadings[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        jpHeadings[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
   }
@@ -3347,7 +3347,7 @@ main.view{padding-top:8px}
       if (cur) {
         cur.classList.add('is-reading');
         if (playing && sFollow && !views.summary.hidden) {
-          cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cur.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
     }
