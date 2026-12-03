@@ -18,12 +18,17 @@
 <script>
   var v = new URLSearchParams(location.search).get('v');
   var f = document.getElementById('f');
-  f.addEventListener('load', function(){
+  function pick(){
+    if (!v) return;
     try {
       var d = f.contentDocument;
-      if (v) { var b = d.querySelector('.tab[data-view="' + v + '"]'); if (b) b.click(); }
+      var b = d && d.querySelector('.tab[data-view="' + v + '"]');
+      if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
     } catch (e) {}
-  });
+  }
+  f.addEventListener('load', pick);
+  setTimeout(pick, 600);
+  setTimeout(pick, 1500);
 </script>
 </body>
 </html>
