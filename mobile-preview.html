@@ -17,13 +17,19 @@
 <div class="cap">iPhone 390 × 812 · 임시 미리보기</div>
 <script>
   var v = new URLSearchParams(location.search).get('v');
+  var r = new URLSearchParams(location.search).get('r');
   var f = document.getElementById('f');
   function pick(){
-    if (!v) return;
     try {
       var d = f.contentDocument;
-      var b = d && d.querySelector('.tab[data-view="' + v + '"]');
-      if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+      if (v) {
+        var b = d.querySelector('.tab[data-view="' + v + '"]');
+        if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+      }
+      if (r) {
+        var rb = d.querySelector('.rbtn[data-round="' + r + '"]');
+        if (rb && rb.getAttribute('aria-pressed') !== 'true') rb.click();
+      }
     } catch (e) {}
   }
   f.addEventListener('load', pick);
