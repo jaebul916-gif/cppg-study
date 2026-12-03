@@ -232,6 +232,12 @@ table.two td:first-child{width:42%}
 [data-theme="dark"] #jipeopView h3.is-reading,[data-theme="dark"] #jipeopView h4.is-reading{
   background:rgba(208,133,96,.18);box-shadow:0 0 0 2px rgba(208,133,96,.3)
 }
+.unit.is-reading{
+  border-color:var(--accent)!important;box-shadow:0 0 0 2px rgba(45,112,79,.2)!important;
+  transition:border-color .2s,box-shadow .2s
+}
+.unit.is-reading > h3{color:var(--accent-ink)}
+.sfollow-btn{margin-left:4px;padding:4px 8px;font-size:11px}
 .jump-spk{
   display:inline-flex;align-items:center;justify-content:center;margin-left:6px;padding:1px 6px;
   border-radius:6px;border:1px solid var(--line);background:transparent;font-size:11px;cursor:pointer;
@@ -394,7 +400,7 @@ main.view{padding-top:8px}
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-04 08:10 KST</b> · 지엽·숫자 상단 고정 플레이어 · ±15초</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-04 08:20 KST</b> · 전 오디오 탭 따라가기 버튼·±15초</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -410,6 +416,7 @@ main.view{padding-top:8px}
       <button class="play" id="playBtn" aria-label="재생"></button>
       <button class="icon" id="fwd15" aria-label="15초 앞으로">+15</button>
       <span class="time"><b id="cur">0:00</b> / <span id="dur">0:00</span></span>
+      <button type="button" class="follow-btn sfollow-btn" id="sFollow" aria-pressed="true">🔄 따라가기 ON</button>
       <button class="icon menu" id="menuBtn" aria-label="목차와 설정" aria-expanded="false" aria-controls="panel">☰</button>
     </div>
     </div>
@@ -2814,6 +2821,7 @@ main.view{padding-top:8px}
       paintSeek(pct);
       curEl.textContent = fmt(audio.currentTime);
     }
+    syncSumScroll(state.p, audio.currentTime || 0, !audio.paused);
     var now = Date.now();
     if (now - lastSave > 5000) {
       lastSave = now;
@@ -3263,10 +3271,11 @@ main.view{padding-top:8px}
   }, true);
 
   /* ---------- audio sync auto-scroll (numbers & jipeop) ---------- */
-  var TIMINGS = {"numbers":[[13.88,45.9,"time-1"],[45.9,74.54,"time-2"],[74.54,97.31,"time-3"],[97.31,123.82,"time-4"],[123.82,147.12,"time-5"],[147.12,176.83,"time-6"],[176.83,206.29,"time-7"],[206.29,234.67,"time-8"],[234.67,265.75,"time-9"],[265.75,293.06,"time-10"],[293.06,332.22,"time-11"],[332.22,366.53,"time-12"],[366.53,395.64,"time-13"],[395.64,431.47,"time-14"],[431.47,452.03,"time-15"],[452.03,476.86,"time-16"],[476.86,511.47,"time-17"],[511.47,543.02,"time-18"],[543.02,566.62,"time-19"],[566.62,583.83,"time-20"],[583.83,627.15,"time-21"],[627.15,651.9,"time-22"],[651.9,677.23,"time-23"],[677.23,730.99,"time-24"],[730.99,763.41,"time-25"],[763.41,799.26,"time-26"],[799.26,823.66,"time-27"],[823.66,846.36,"time-28"],[846.36,874.2,"time-29"],[874.2,898.03,"time-30"],[898.03,921.42,"time-31"],[921.42,963.93,"time-32"],[963.93,988.79,"time-33"],[988.79,1021.82,"money-1"],[1021.82,1051.58,"money-2"],[1051.58,1071.53,"money-3"],[1071.53,1116.49,"money-4"],[1116.49,1140.56,"money-5"],[1140.56,1169.16,"money-6"],[1169.16,1191.54,"money-7"],[1191.54,1215.62,"money-8"],[1215.62,1237.44,"money-9"],[1237.44,1259.29,"money-10"],[1259.29,1303.72,"money-11"],[1303.72,1341.54,"money-12"],[1341.54,1374.41,"money-13"],[1374.41,1396.81,"money-14"],[1396.81,1426.37,"money-15"],[1426.37,1459.6,"money-16"],[1459.6,1492.25,"money-17"],[1492.25,1517.66,"people-1"],[1517.66,1543.86,"people-2"],[1543.86,1565.95,"people-3"],[1565.95,1587.46,"people-4"],[1587.46,1608.99,"people-5"],[1608.99,1638.52,"people-6"],[1638.52,1666.91,"people-7"],[1666.91,1693.01,"people-8"],[1693.01,1720.26,"people-9"],[1720.26,1740.07,"people-10"],[1740.07,1766.41,"people-11"],[1766.41,1800.66,"people-12"],[1800.66,1828.13,"people-13"],[1828.13,1856.73,"people-14"],[1856.73,1885.33,"people-15"],[1885.33,1917.31,"people-16"],[1917.31,1955.6,"people-17"],[1955.6,1984.55,"people-18"],[1984.55,2011.76,"people-19"],[2011.76,2039.55,"people-20"],[2039.55,2070.26,"people-21"],[2070.26,2102.71,"people-22"],[2102.71,2137.45,"people-23"],[2137.45,2165.9,"people-24"],[2165.9,2202.93,"people-25"],[2202.93,2231.37,"people-26"],[2231.37,2264.39,"people-27"],[2264.39,2283.67,"people-28"],[2283.67,2319.37,"people-29"],[2319.37,2345.34,"people-30"],[2345.34,2391.99,"people-31"],[2391.99,2418.57,"people-32"],[2418.57,2446.97,"people-33"],[2446.97,2469.89,"people-34"],[2469.89,2500.92,"people-35"],[2500.92,2543.67,"people-36"],[2543.67,2564.67,"people-37"],[2564.67,2600.17,"people-38"],[2600.17,2643.47,"etc-1"],[2643.47,2684.54,"etc-2"],[2684.54,2720.87,"etc-3"],[2720.87,2753.08,"etc-4"],[2753.08,2778.21,"etc-5"],[2778.21,2816.9,"etc-6"],[2816.9,2848.51,"etc-7"],[2848.51,2896.03,"etc-8"],[2896.03,2930.03,"etc-9"],[2930.03,2960.78,"etc-10"],[2960.78,2999.67,"etc-11"]],"jipeop":[[26.23,33.21,0],[33.21,78.18,1],[78.18,143.42,2],[143.42,192.82,3],[192.82,240.0,4],[240.0,243.58,5],[243.58,300.45,6],[300.45,362.21,7],[362.21,409.3,8],[409.3,449.5,9],[449.5,519.19,10],[519.19,521.9,11],[521.9,559.66,12],[559.66,602.3,13],[602.3,647.47,14],[647.47,703.85,15],[703.85,709.45,16],[709.45,752.45,17],[752.45,774.04,18],[774.04,810.74,19],[810.74,851.47,20],[851.47,853.22,21],[853.22,890.45,22],[890.45,923.31,23],[923.31,933.28,24],[933.28,979.42,25],[979.42,986.76,26],[986.76,1046.36,27],[1046.36,1133.47,28],[1133.47,1205.66,29],[1205.66,1214.76,30],[1214.76,1286.51,31],[1286.51,1393.1,32],[1393.1,1467.27,33],[1467.27,1471.39,34],[1471.39,1538.54,35],[1538.54,1622.87,36],[1622.87,1684.01,37],[1684.01,1687.63,38],[1687.63,1740.41,39],[1740.41,1772.83,40],[1772.83,1835.78,41],[1835.78,1897.7,42],[1897.7,1949.97,43],[1949.97,2111.9,44]]};
-  var nFollowBtn = $('nFollow'), jFollowBtn = $('jFollow');
+  var TIMINGS = {"numbers":[[13.88,45.9,"time-1"],[45.9,74.54,"time-2"],[74.54,97.31,"time-3"],[97.31,123.82,"time-4"],[123.82,147.12,"time-5"],[147.12,176.83,"time-6"],[176.83,206.29,"time-7"],[206.29,234.67,"time-8"],[234.67,265.75,"time-9"],[265.75,293.06,"time-10"],[293.06,332.22,"time-11"],[332.22,366.53,"time-12"],[366.53,395.64,"time-13"],[395.64,431.47,"time-14"],[431.47,452.03,"time-15"],[452.03,476.86,"time-16"],[476.86,511.47,"time-17"],[511.47,543.02,"time-18"],[543.02,566.62,"time-19"],[566.62,583.83,"time-20"],[583.83,627.15,"time-21"],[627.15,651.9,"time-22"],[651.9,677.23,"time-23"],[677.23,730.99,"time-24"],[730.99,763.41,"time-25"],[763.41,799.26,"time-26"],[799.26,823.66,"time-27"],[823.66,846.36,"time-28"],[846.36,874.2,"time-29"],[874.2,898.03,"time-30"],[898.03,921.42,"time-31"],[921.42,963.93,"time-32"],[963.93,988.79,"time-33"],[988.79,1021.82,"money-1"],[1021.82,1051.58,"money-2"],[1051.58,1071.53,"money-3"],[1071.53,1116.49,"money-4"],[1116.49,1140.56,"money-5"],[1140.56,1169.16,"money-6"],[1169.16,1191.54,"money-7"],[1191.54,1215.62,"money-8"],[1215.62,1237.44,"money-9"],[1237.44,1259.29,"money-10"],[1259.29,1303.72,"money-11"],[1303.72,1341.54,"money-12"],[1341.54,1374.41,"money-13"],[1374.41,1396.81,"money-14"],[1396.81,1426.37,"money-15"],[1426.37,1459.6,"money-16"],[1459.6,1492.25,"money-17"],[1492.25,1517.66,"people-1"],[1517.66,1543.86,"people-2"],[1543.86,1565.95,"people-3"],[1565.95,1587.46,"people-4"],[1587.46,1608.99,"people-5"],[1608.99,1638.52,"people-6"],[1638.52,1666.91,"people-7"],[1666.91,1693.01,"people-8"],[1693.01,1720.26,"people-9"],[1720.26,1740.07,"people-10"],[1740.07,1766.41,"people-11"],[1766.41,1800.66,"people-12"],[1800.66,1828.13,"people-13"],[1828.13,1856.73,"people-14"],[1856.73,1885.33,"people-15"],[1885.33,1917.31,"people-16"],[1917.31,1955.6,"people-17"],[1955.6,1984.55,"people-18"],[1984.55,2011.76,"people-19"],[2011.76,2039.55,"people-20"],[2039.55,2070.26,"people-21"],[2070.26,2102.71,"people-22"],[2102.71,2137.45,"people-23"],[2137.45,2165.9,"people-24"],[2165.9,2202.93,"people-25"],[2202.93,2231.37,"people-26"],[2231.37,2264.39,"people-27"],[2264.39,2283.67,"people-28"],[2283.67,2319.37,"people-29"],[2319.37,2345.34,"people-30"],[2345.34,2391.99,"people-31"],[2391.99,2418.57,"people-32"],[2418.57,2446.97,"people-33"],[2446.97,2469.89,"people-34"],[2469.89,2500.92,"people-35"],[2500.92,2543.67,"people-36"],[2543.67,2564.67,"people-37"],[2564.67,2600.17,"people-38"],[2600.17,2643.47,"etc-1"],[2643.47,2684.54,"etc-2"],[2684.54,2720.87,"etc-3"],[2720.87,2753.08,"etc-4"],[2753.08,2778.21,"etc-5"],[2778.21,2816.9,"etc-6"],[2816.9,2848.51,"etc-7"],[2848.51,2896.03,"etc-8"],[2896.03,2930.03,"etc-9"],[2930.03,2960.78,"etc-10"],[2960.78,2999.67,"etc-11"]],"jipeop":[[26.23,33.21,0],[33.21,78.18,1],[78.18,143.42,2],[143.42,192.82,3],[192.82,240.0,4],[240.0,243.58,5],[243.58,300.45,6],[300.45,362.21,7],[362.21,409.3,8],[409.3,449.5,9],[449.5,519.19,10],[519.19,521.9,11],[521.9,559.66,12],[559.66,602.3,13],[602.3,647.47,14],[647.47,703.85,15],[703.85,709.45,16],[709.45,752.45,17],[752.45,774.04,18],[774.04,810.74,19],[810.74,851.47,20],[851.47,853.22,21],[853.22,890.45,22],[890.45,923.31,23],[923.31,933.28,24],[933.28,979.42,25],[979.42,986.76,26],[986.76,1046.36,27],[1046.36,1133.47,28],[1133.47,1205.66,29],[1205.66,1214.76,30],[1214.76,1286.51,31],[1286.51,1393.1,32],[1393.1,1467.27,33],[1467.27,1471.39,34],[1471.39,1538.54,35],[1538.54,1622.87,36],[1622.87,1684.01,37],[1684.01,1687.63,38],[1687.63,1740.41,39],[1740.41,1772.83,40],[1772.83,1835.78,41],[1835.78,1897.7,42],[1897.7,1949.97,43],[1949.97,2111.9,44]],"summary":{"0":[[0.0,122.24,"s0"],[122.24,204.89,"s1-1"],[204.89,358.3,"s1-2"],[358.3,458.82,"s1-3"],[458.82,560.74,"s1-4"],[560.74,597.17,"s1-5"],[597.17,645.85,"s1-6"],[645.85,688.23,"s1-7"],[688.23,812.57,"s1-8"],[812.57,849.69,"s2-1"],[849.69,1050.73,"s2-2"],[1050.73,1224.1,"s2-3"],[1224.1,1277.69,"s2-4"],[1277.69,1368.4,"s2-5"],[1368.4,1475.93,"s2-6"]],"1":[[0.0,336.28,"s2-7"],[336.28,462.81,"s2-8"],[462.81,658.98,"s2-9"],[658.98,888.68,"s2-10"],[888.68,1174.01,"s2-11"],[1174.01,1477.6,"s2-12"],[1477.6,1558.7,"s2-13"],[1558.7,1658.48,"s3-1"],[1658.48,1764.2,"s3-2"],[1764.2,1846.58,"s3-3"],[1846.58,1972.26,"s3-4"],[1972.26,2068.64,"s3-5"],[2068.64,2164.18,"s3-6"]],"2":[[0.0,80.29,"s4-1"],[80.29,212.44,"s4-2"],[212.44,337.29,"s4-3"],[337.29,443.71,"s4-4"],[443.71,555.88,"s4-5"],[555.88,633.48,"s4-6"],[633.48,754.11,"s4-7"],[754.11,817.49,"s4-8"],[817.49,952.34,"s5-1"],[952.34,978.07,"s5-2"],[978.07,1009.96,"s5-3"],[1009.96,1034.16,"s5-4"],[1034.16,1172.08,"s5-5"],[1172.08,1460.2,"numbers-body"],[1460.2,1559.69,"distinctions-body"],[1559.69,1663.8,"revisions-body"],[1663.8,1830.91,"fixes-body"]]}};
+  var nFollowBtn = $('nFollow'), jFollowBtn = $('jFollow'), sFollowBtn = $('sFollow');
   var nFollow = store.get('cppg-nfollow', true);
   var jFollow = store.get('cppg-jfollow', true);
+  var sFollow = store.get('cppg-sfollow', true);
   function updFollowBtn(btn, on){
     if (!btn) return;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3274,14 +3283,18 @@ main.view{padding-top:8px}
   }
   updFollowBtn(nFollowBtn, nFollow);
   updFollowBtn(jFollowBtn, jFollow);
+  updFollowBtn(sFollowBtn, sFollow);
   if (nFollowBtn) nFollowBtn.addEventListener('click', function(){
     nFollow = !nFollow; store.set('cppg-nfollow', nFollow); updFollowBtn(nFollowBtn, nFollow);
   });
   if (jFollowBtn) jFollowBtn.addEventListener('click', function(){
     jFollow = !jFollow; store.set('cppg-jfollow', jFollow); updFollowBtn(jFollowBtn, jFollow);
   });
+  if (sFollowBtn) sFollowBtn.addEventListener('click', function(){
+    sFollow = !sFollow; store.set('cppg-sfollow', sFollow); updFollowBtn(sFollowBtn, sFollow);
+  });
 
-  var lastNKey = null, lastJpIdx = -1;
+  var lastNKey = null, lastJpIdx = -1, lastSumId = null;
   var jpHeadings = [].slice.call(document.querySelectorAll('#jipeopView h3, #jipeopView h4'));
   function findSeg(arr, t){
     for (var i = 0; i < arr.length; i++) {
@@ -3320,6 +3333,44 @@ main.view{padding-top:8px}
       }
     }
   }
+  function syncSumScroll(partIdx, t, playing){
+    var arr = (TIMINGS.summary && TIMINGS.summary[String(partIdx)]) || [];
+    var uid = findSeg(arr, t);
+    if (uid === lastSumId) return;
+    if (lastSumId) {
+      var prev = document.getElementById(lastSumId);
+      if (prev) prev.classList.remove('is-reading');
+    }
+    lastSumId = uid;
+    if (uid) {
+      var cur = document.getElementById(uid);
+      if (cur) {
+        cur.classList.add('is-reading');
+        if (playing && sFollow && !views.summary.hidden) {
+          cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+  }
+  Object.keys(TIMINGS.summary || {}).forEach(function(pk){
+    var pIdx = Number(pk);
+    (TIMINGS.summary[pk] || []).forEach(function(seg){
+      var u = document.getElementById(seg[2]);
+      if (!u) return;
+      var h = u.querySelector('h3, h4');
+      if (!h) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'jump-spk'; b.textContent = '🔊'; b.title = '이 항목부터 듣기';
+      b.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (state.p !== pIdx) setPart(pIdx, false);
+        audio.currentTime = seg[0];
+        state.t[pIdx] = seg[0]; save();
+        var p = audio.play(); if (p && p.catch) p.catch(function(){});
+      });
+      h.appendChild(b);
+    });
+  });
   (TIMINGS.numbers || []).forEach(function(seg){
     var item = document.querySelector('.numitem[data-key="' + seg[2] + '"] .numk');
     if (!item) return;
