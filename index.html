@@ -240,12 +240,15 @@ footer a{color:var(--accent-ink)}
 }
 
 /* ---------- view tabs ---------- */
-.tabs{display:flex;gap:6px;margin-bottom:5px}
+.tabs{display:flex;gap:5px;margin-bottom:5px}
 .tab{
-  flex:1;padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:var(--card);
-  color:var(--muted);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent
+  flex:1 1 0;min-width:0;padding:8px 3px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  color:var(--muted);font:inherit;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+  cursor:pointer;-webkit-tap-highlight-color:transparent
 }
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (min-width:400px){.tab{font-size:12.5px;letter-spacing:-.02em;padding:8px 5px}}
+@media (min-width:720px){.tab{font-size:13px;padding:8px 8px}}
 .stamp{font-size:10.5px;color:var(--muted);text-align:center;margin:0 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
 .stamp b{color:var(--accent-ink);font-weight:800}
 main.view{padding-top:8px}
@@ -356,10 +359,11 @@ main.view{padding-top:8px}
   <div class="pwrap">
     <div class="row tabs" role="tablist" aria-label="학습 화면">
       <button class="tab" data-view="summary" aria-pressed="true" role="tab">📖 총정리</button>
-      <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자 암기</button>
+      <button class="tab" data-view="jipeop" aria-pressed="false" role="tab">📌 지엽</button>
+      <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-03 22:30 KST</b> · 지엽 총정리 · 모의고사 7~8회차 추가</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-03 23:20 KST</b> · 지엽 전용 탭·음성 · 나머지 지엽 8~11 · 함정 20</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -392,7 +396,7 @@ main.view{padding-top:8px}
       <div class="pgroup">
         <div class="plabel">바로가기</div>
         <div class="chips" id="jumpChips">
-          <button data-target="jipeop">지엽 총정리</button>
+          <button data-view="jipeop">지엽 총정리</button>
           <button data-target="subj-1">1과목</button>
           <button data-target="s2-1">2과목 전반</button>
           <button data-target="s2-7">2과목 후반</button>
@@ -428,94 +432,6 @@ main.view{padding-top:8px}
 <h1>📘 CPPG 완전판 총정리 (2026 개정 반영)</h1>
 <div class="meta"><div>시험: 2026-12-06(일) 15:00~17:00 · 입실 14:00~14:30</div><div>반영 기준: 개인정보 보호법(법률 제21445호, 2026.9.11 시행) · 개인정보 보호법 시행령(대통령령 제36671호, 2026.9.11 시행) · 개인정보의 안전성 확보조치 기준(고시 제2026-9호, 2026.7.1 시행)</div><div>구성: 공식 1~5과목 + 타 법령 + 최종 숫자표 + 기존 자료 수정 목록</div></div>
 </div>
-<section class="chapter jipeop" id="jipeop" data-chapter="jp">
-<h2 class="chapter-h">📌 요약본 밖 핵심 지엽 총정리</h2>
-<p class="hint jp-lead">1~7회차 본진(법령·숫자) 밖에서 실제 시험에 나오는 <b>GDPR·국제표준·가치산정·제도 세부·가명결합·타법·포렌식</b>만 모았습니다. 아래 항목·표만 훑어도 지엽 30~40%가 정리됩니다.</p>
-<section class="jpgrp" id="jp-1">
-<h3>1. GDPR 세부 — 역외 적용 · 제재금 · DPO · 국외 이전</h3>
-<h4>1-1. 역외 적용 (EU에 사업장이 없어도 적용된다)</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>적용 요건 ①</td><td>EU 거주 정보주체에게 <strong>재화 또는 서비스 제공</strong> — 유료·무료 불문, 결제가 없어도 해당</td></tr><tr><td>적용 요건 ②</td><td>EU 거주 정보주체의 <strong>행동 모니터링</strong> — 쿠키·행태정보 추적, 프로파일링 등</td></tr><tr><td>결론</td><td>EU에 지사·사업장이 없어도 위 두 가지 중 하나에 해당하면 <strong>GDPR이 역외 적용</strong>된다</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: "EU에 지사가 있어야 적용된다", "무료 서비스는 제외된다" → 모두 <strong>X</strong></p>
-<h4>1-2. 제재금 2단계 (상위 vs 하위)</h4>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>단계</th><th>상한</th><th>대표 위반 유형</th></tr></thead><tbody><tr><td>상위 단계</td><td><strong><mark class="n">2,000만</mark> 유로</strong> 또는 전 세계 연간 매출액의 <strong><mark class="n">4%</mark></strong> 중 큰 금액</td><td>개인정보 처리 <strong>기본원칙</strong>(적법성·공정성·투명성), <strong>동의</strong> 요건, 정보주체 <strong>권리</strong> 침해, <strong>국외 이전</strong> 위반</td></tr><tr><td>하위 단계</td><td><strong><mark class="n">1,000만</mark> 유로</strong> 또는 전 세계 연간 매출액의 <strong><mark class="n">2%</mark></strong> 중 큰 금액</td><td>처리활동 <strong>기록 유지(제30조)</strong>, <strong>DPO</strong> 지정·지위, <strong>영향평가(DPIA)</strong>, 인증기관·모니터링기관 의무 등</td></tr></tbody></table></div>
-<ul><li>암기: <strong>"<mark class="n">4%</mark> = 기본·동의·권리·이전 / <mark class="n">2%</mark> = 기록·DPO·영향평가"</strong> (뒤쪽은 '관리·서류' 계열이라 낮은 단계)</li></ul>
-<p class="callout warn">⚠️ 함정: 처리활동 기록(제30조)·DPO 지정 위반을 상위(<mark class="n">4%</mark>) 단계에 넣으면 <strong>X</strong></p>
-<h4>1-3. DPO(개인정보보호책임자) 의무 지정 3가지</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>의무 지정 사유</th></tr></thead><tbody><tr><td>①</td><td><strong>공공기관·공공당국</strong>의 개인정보 처리 (단, <strong>법원이 사법적 기능을 수행하는 경우는 제외</strong>)</td></tr><tr><td>②</td><td>핵심 활동이 정보주체에 대한 <strong>대규모·정기적·체계적 모니터링</strong>을 필요로 하는 경우</td></tr><tr><td>③</td><td>핵심 활동이 <strong>특수유형(민감)정보</strong> 또는 <strong>범죄경력·위법행위</strong> 정보를 <strong>대규모</strong>로 처리하는 경우</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: <strong>매출액·직원 수 기준은 없다</strong>. 한국 CPO의 '매출 <mark class="n">1,800억 원</mark> 초과' 기준과 섞으면 <strong>X</strong> (GDPR은 매출 기준 아님)</p>
-<h4>1-4. 국외 이전 근거 (순서대로)</h4>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>순위</th><th>수단</th><th>키워드</th></tr></thead><tbody><tr><td>1</td><td><strong>적정성 결정</strong>(adequacy decision)</td><td>EU 집행위가 해당 국가·기관의 보호 수준을 '충분하다'고 인정</td></tr><tr><td>2</td><td><strong>적절한 보호조치</strong></td><td><strong>SCC(표준계약조항)</strong>, <strong>BCR(구속력 있는 기업규칙)</strong>, 행동강령, 인증</td></tr><tr><td>3</td><td>특정 상황의 예외</td><td>명시적 동의, 계약 이행에 필요, 중대한 공익 등</td></tr></tbody></table></div>
-<ul><li>흐름: <strong>적정성 결정 → 없으면 SCC·BCR → 그래도 없으면 예외</strong> (SCC·BCR은 '적정성 결정'을 대체하는 2순위)</li></ul>
-</section>
-<section class="jpgrp" id="jp-2">
-<h3>2. 국제표준 &amp; 프라이버시 원칙</h3>
-<h4>2-1. OECD 프라이버시 8원칙 (1980)</h4>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>번호</th><th>원칙</th><th>핵심 한 줄</th></tr></thead><tbody><tr><td>1</td><td>수집제한</td><td>적법·공정하게, 필요한 최소한만 수집</td></tr><tr><td>2</td><td>정보정확성</td><td>정확·완전·최신 상태로 유지</td></tr><tr><td>3</td><td>목적명확화</td><td>수집 전에 목적을 명확히 하고 그 목적에 한정</td></tr><tr><td>4</td><td>이용제한</td><td>명시한 목적 외 이용·제공 금지 (동의·법령 예외)</td></tr><tr><td>5</td><td>안전보호</td><td>분실·멸실·변조·유출 등 위험으로부터 보호</td></tr><tr><td>6</td><td>공개</td><td>처리 방침·관행을 공개</td></tr><tr><td>7</td><td>개인참여</td><td>자신의 정보를 확인하고 정정을 요구할 수 있게</td></tr><tr><td>8</td><td>책임</td><td>원칙을 지킬 책임을 질 것</td></tr></tbody></table></div>
-<h4>2-2. APEC 프라이버시 9원칙</h4>
-<ul><li><strong>위해방지</strong>, <strong>고지</strong>, 수집제한, <strong>개인정보 이용</strong>, <strong>선택</strong>, 개인정보 무결성, 안전보호, 접근 및 정정, 책임</li></ul>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>OECD 8원칙</th><th>APEC 9원칙 대응</th></tr></thead><tbody><tr><td>정보정확성</td><td>개인정보 무결성</td></tr><tr><td>공개</td><td>고지(Notice)</td></tr><tr><td>개인참여</td><td>접근 및 정정(Access and Correction)</td></tr><tr><td>목적명확화 + 이용제한</td><td>개인정보 이용(Uses of Personal Information)</td></tr><tr><td><strong>없음</strong></td><td><strong>위해방지(Preventing Harm)</strong> · <strong>선택(Choice)</strong></td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: <strong>APEC에만 있는 것 = 위해방지 · 고지 · 선택</strong>. OECD에만 있는 것 = 목적명확화 · 개인참여</p>
-<h4>2-3. ISO/IEC 29100 (프라이버시 프레임워크)</h4>
-<ul><li>정보기술 시스템에서 개인식별정보(PII)를 보호하기 위한 <strong>보편적 프라이버시 프레임워크</strong></li><li><strong><mark class="n">11개</mark></strong> 프라이버시 원칙 제시 (동의 및 선택, 목적 정당성 및 명세, 수집 제한, 데이터 최소화 등)</li><li><strong>PII 주체 · PII 관리자(controller) · PII 처리자(processor) · 제3자</strong> 역할을 정의</li></ul>
-<p class="callout warn">⚠️ 함정: <strong>법정 강제 인증이 아니다</strong>. "공공기관이 의무적으로 취득해야 하는 인증" → <strong>X</strong> (조직이 참조하는 자율 표준)</p>
-<h4>2-4. ISO/IEC 27701 · 27018</h4>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>표준</th><th>정체</th><th>함정</th></tr></thead><tbody><tr><td>ISO/IEC 27701 (PIMS)</td><td>ISO/IEC 27001·27002의 <strong>확장(extension)</strong> — 개인정보 관리체계</td><td>27001 없이 <strong>단독 취득 불가</strong></td></tr><tr><td>ISO/IEC 27018</td><td><strong>퍼블릭 클라우드</strong>에서의 PII 보호 실천지침 (클라우드 서비스 제공자 대상)</td><td>'클라우드 보안 인증'이 아니라 <strong>PII 보호 지침</strong></td></tr></tbody></table></div>
-</section>
-<section class="jpgrp" id="jp-3">
-<h3>3. 개인정보 가치산정 방법론</h3>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>접근법</th><th>세부 기법</th><th>계산 방식</th></tr></thead><tbody><tr><td>원가접근법</td><td><strong>재생산원가법</strong></td><td>같은 정보를 다시 생산할 때 드는 비용</td></tr><tr><td>원가접근법</td><td><strong>대체원가법</strong></td><td>같은 목적을 달성할 대체 정보를 구축하는 비용</td></tr><tr><td>시장가치접근법</td><td><strong>거래사례비교법</strong></td><td>유사 개인정보의 실제 거래 사례·가격과 비교</td></tr><tr><td>수익접근법</td><td><strong>현금흐름할인법(DCF)</strong></td><td>정보로 얻을 미래 수익을 현재가치로 환산</td></tr><tr><td>조건부가치평가법</td><td><strong>CVM</strong></td><td>설문으로 <strong>WTP(지불의사금액)·WTA(수용의사금액)</strong> 추정</td></tr></tbody></table></div>
-<ul><li><strong>CVM의 3대 키워드 = 설문 · WTP · WTA</strong> (시장에서 거래되지 않는 비시장재, 침해 피해액 추정)</li></ul>
-<p class="callout warn">⚠️ 함정: WTP와 WTA를 바꿔 놓기 / '거래사례비교법'을 시장가치가 아닌 원가접근법에 넣기</p>
-</section>
-<section class="jpgrp" id="jp-4">
-<h3>4. 법령·제도 지엽</h3>
-<h4>4-1. 추가 이용·제공 4요건 (제15조③ · 제17조④)</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>요건</th><th>판단 내용</th></tr></thead><tbody><tr><td>①</td><td>당초 수집 목적과 <strong>관련성</strong>이 있는지</td></tr><tr><td>②</td><td>수집 정황·처리 관행에 비추어 <strong>예측 가능성</strong>이 있는지</td></tr><tr><td>③</td><td>정보주체의 이익을 <strong>부당하게 침해</strong>하는지</td></tr><tr><td>④</td><td><strong>가명처리·암호화 등 안전조치</strong>를 했는지</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: "처리자의 <strong>영업이익이 증대</strong>되는지"는 법정 판단 기준이 <strong>아니다</strong></p>
-<h4>4-2. 개인정보 분쟁조정위원회</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>구성</td><td>위원장 1명을 포함하여 <strong><mark class="n">30명</mark> 이내</strong></td></tr><tr><td>임기</td><td><strong><mark class="n">2년</mark></strong>, <strong>연임 가능</strong></td></tr><tr><td>분쟁조정부</td><td><strong><mark class="n">5명</mark> 이하</strong>, 그중 <strong><mark class="n">1명</mark> 이상 변호사</strong> 자격</td></tr><tr><td>조정안</td><td>제시받은 날부터 <strong><mark class="n">15일</mark> 이내</strong> 거부 의사가 없으면 <strong>수락한 것으로 간주</strong></td></tr><tr><td>대상</td><td><strong>공공기관</strong>의 개인정보 처리에 관한 분쟁도 포함</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: 임기 '<mark class="n">3년</mark>·연임 불가' → <strong>X</strong>. 공공기관은 조정 대상 아님 → <strong>X</strong></p>
-<h4>4-3. 개인정보파일 등록 예외 (제32조②)</h4>
-<ul><li>국가 안전·외교상 비밀, 그 밖에 국가의 중대한 이익에 관한 사항</li><li>범죄의 수사, 공소의 제기·유지, 형 및 감호의 집행에 관한 사항</li><li>공공기관의 <strong>내부적 업무처리만</strong>을 위하여 사용되는 파일</li><li>다른 법령에 따라 <strong>비밀로 분류</strong>된 파일</li><li><strong>일회성</strong>으로 처리하는 자료(회의 참석자 명단 등)</li></ul>
-<p class="callout warn">⚠️ 함정: <strong>인원수 기준 예외는 없다</strong>. "<mark class="n">1만 명</mark> 미만 민원 파일은 등록 제외" → <strong>X</strong> (등록은 운용 시작일부터 <mark class="n">60일</mark> 이내)</p>
-<h4>4-4. 개인정보 영향평가(PIA) 의무 대상 (시행령 제35조)</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>대상</th><th>기준</th></tr></thead><tbody><tr><td>민감정보·고유식별정보 처리</td><td><strong><mark class="n">5만 명</mark> 이상</strong>의 정보주체에 관한 개인정보파일 신규 구축·운용</td></tr><tr><td>파일 연계</td><td>다른 기관 파일과 연계하여 연계 결과 <strong><mark class="n">50만 명</mark> 이상</strong> 포함</td></tr><tr><td>일반 개인정보</td><td><strong><mark class="n">100만 명</mark> 이상</strong>의 정보주체에 관한 개인정보파일 신규 구축·운용</td></tr><tr><td>운용체계 변경</td><td>이미 평가받은 파일의 검색체계 등 <strong>운용체계를 변경</strong>(변경된 부분에 한정)</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: '<mark class="n">5만 명</mark>'은 <strong>민감정보·고유식별정보일 때만</strong>. 일반정보 <mark class="n">5만 명</mark> → PIA 대상 <strong>X</strong> (일반은 <mark class="n">100만 명</mark>)</p>
-</section>
-<section class="jpgrp" id="jp-5">
-<h3>5. 가명정보 결합·반출 &amp; 안전성 확보조치 세부</h3>
-<h4>5-1. 결합·반출 3주체 (누가 무엇을)</h4>
-<div class="table-wrap"><table class="numtbl"><thead><tr><th>역할</th><th>담당</th><th>키워드</th></tr></thead><tbody><tr><td>결합키 생성·연계</td><td><strong>결합키관리기관</strong></td><td>한국인터넷진흥원 또는 보호위원회가 고시하는 기관</td></tr><tr><td>결합 수행</td><td><strong>결합전문기관</strong></td><td>보호위원회·관계 중앙행정기관의 장이 <strong>지정</strong></td></tr><tr><td>반출 승인</td><td><strong>반출심사위원회</strong></td><td>신청자와 <strong>이해관계 없는 외부 전문가 과반수</strong> 포함 필수</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: "처리자끼리 합의로 직접 결합" → <strong>X</strong> / "결합전문기관 내부 직원만으로 반출 심사" → <strong>X</strong></p>
-<h4>5-2. 재식별되면 (제28조의5)</h4>
-<ul><li>특정 개인을 알아볼 수 있는 정보가 생성되면 <strong>즉시 처리 중지</strong> + <strong>지체 없이 회수·파기</strong></li></ul>
-<p class="callout warn">⚠️ 함정: "나중에 정보주체 동의를 받으면 가명정보로 계속 처리 가능" → <strong>X</strong> (동의로 되살릴 수 없음)</p>
-<h4>5-3. 접속기록 (고시 제8조)</h4>
-<ul><li><strong>5요소</strong>: 계정, 접속일시, <strong>접속지 정보</strong>, 수행업무, <strong>처리한 정보주체 정보</strong></li><li>보관: 원칙 <strong><mark class="n">1년</mark> 이상</strong> / <strong><mark class="n">5만 명</mark> 이상</strong>, 고유식별·민감정보, <strong>공공시스템</strong>은 <strong><mark class="n">2년</mark> 이상</strong></li><li>위·변조 방지를 위해 <strong>보관기간 전체</strong>를 별도 저장장치에 보관, 다운로드 확인 시 <strong>사유 확인</strong> 필수</li></ul>
-<p class="callout warn">⚠️ 함정: 접속기록 점검 의무가 '폐지'된 것이 아니다(내부관리계획으로 정하여 이행)</p>
-<h4>5-4. 접근권한 · 비밀번호 · 망분리</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>접근권한 부여·변경·말소 내역</td><td><strong><mark class="n">3년</mark> 이상</strong> 보관</td></tr><tr><td>비밀번호 (2종 이상 조합)</td><td><strong>10자리 이상</strong></td></tr><tr><td>비밀번호 (3종 이상 조합)</td><td><strong>8자리 이상</strong></td></tr><tr><td>망분리(인터넷망 차단)</td><td><strong>물리적·논리적 방식 모두</strong> 인정 / 대상은 일일평균 이용자 <strong><mark class="n">100만 명</mark></strong> 이상 등</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: 3종 이상일 때 '6자리' → <strong>X</strong> (3종은 8자리) / '물리적 망분리만 인정' → <strong>X</strong></p>
-</section>
-<section class="jpgrp" id="jp-6">
-<h3>6. 타 법령 &amp; 디지털 포렌식</h3>
-<h4>6-1. 신용정보법</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>제도</th><th>내용</th></tr></thead><tbody><tr><td>자동화평가</td><td><strong>설명 요구</strong> / 유리한 정보 <strong>제출</strong> / 기초정보의 <strong>정정·삭제 요구</strong> 가능</td></tr><tr><td>상거래 거절·중단</td><td>정보주체의 <strong>요구가 있으면</strong> 그 기초가 된 정보의 내용 등을 <strong>고지</strong></td></tr><tr><td>삭제 요구</td><td>일반 거래정보는 상거래 종료 후 <strong>5년이 지난 후</strong> / 마케팅 등 <strong>선택정보는 <mark class="n">3개월</mark> 이후</strong></td></tr><tr><td>마이데이터(본인신용정보관리업)</td><td><strong>허가제</strong> (금융위원회 허가)</td></tr></tbody></table></div>
-<h4>6-2. 위치정보법</h4>
-<ul><li><strong>개인위치정보사업자 = 등록</strong> / <strong>위치기반서비스사업자 = 신고</strong> (등록·신고를 바꿔 놓는 함정)</li><li>이용·제공사실 확인자료는 최소 <strong><mark class="n">6개월</mark> 이상</strong> 자동 보존</li><li>제3자 제공 시 <strong>즉시 통보</strong>가 원칙, 정보주체 <strong>동의를 받은 경우 <mark class="n">30일</mark> 범위</strong>에서 모아 일괄 통보 가능</li></ul>
-<p class="callout warn">⚠️ 함정: "동의받아도 매 건 즉시 통보만 가능(일괄 통보 불가)" → <strong>X</strong></p>
-<h4>6-3. 정보통신망법</h4>
-<ul><li>영리목적 광고성 정보 수신동의 여부는 <strong>2년마다</strong> 확인</li></ul>
-<p class="callout warn">⚠️ 함정: '3년마다' → <strong>X</strong></p>
-<h4>6-4. 디지털 포렌식 5대 원칙</h4>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>원칙</th><th>의미</th></tr></thead><tbody><tr><td>정당성</td><td>적법한 절차에 따라 증거를 수집</td></tr><tr><td>무결성</td><td>원본 훼손 금지, <strong>해시값</strong>으로 동일성 입증</td></tr><tr><td>연계보관성</td><td><strong>Chain of Custody</strong> — 획득부터 분석까지 전 과정 <strong>이력 관리</strong></td></tr><tr><td>재현성</td><td>같은 조건·절차면 같은 결과가 나와야 함</td></tr><tr><td>신속성</td><td>증거 인멸 전에 신속하게 확보</td></tr></tbody></table></div>
-<p class="callout warn">⚠️ 함정: 연계보관성 = '이력 관리'. "원본 매체에 직접 분석 도구를 설치해 작업" → <strong>X</strong> (원본은 복제본으로 분석)</p>
-</section>
-<section class="jpgrp" id="jp-7">
-<h3>7. 시험장 직전 1분 점검 — 지엽 함정 12</h3>
-<div class="table-wrap"><table class="two numtbl"><thead><tr><th>헷갈리는 것</th><th>정답</th></tr></thead><tbody><tr><td>GDPR 상위 제재금 위반</td><td>기본원칙·동의·정보주체 권리·국외 이전 (<mark class="n">4%</mark>)</td></tr><tr><td>GDPR 하위 제재금 위반</td><td>처리활동 기록(제30조)·DPO·영향평가 (<mark class="n">2%</mark>)</td></tr><tr><td>GDPR DPO 지정 기준</td><td>공공기관(법원 제외)·대규모 모니터링·민감·범죄경력 대규모 (<strong>매출 기준 없음</strong>)</td></tr><tr><td>APEC에만 있는 원칙</td><td><strong>위해방지 · 고지 · 선택</strong></td></tr><tr><td>ISO 29100</td><td>프라이버시 <strong>프레임워크 · 11원칙</strong> (법정 강제 인증 아님)</td></tr><tr><td>ISO 27701</td><td>PIMS · 27001의 <strong>확장</strong> · <strong>단독 취득 불가</strong></td></tr><tr><td>가치산정 설문 기법</td><td><strong>CVM</strong> (WTP·WTA)</td></tr><tr><td>분쟁조정위 임기</td><td><strong><mark class="n">2년</mark> · 연임 가능</strong></td></tr><tr><td>파일 등록 예외</td><td>국가안전·범죄수사·내부업무·비밀분류·일회성 (<strong>인원수 예외 없음</strong>)</td></tr><tr><td>PIA 숫자</td><td><strong><mark class="n">5만</mark></strong>(민감·고유식별) / <strong><mark class="n">50만</mark></strong>(연계) / <strong><mark class="n">100만</mark></strong>(일반)</td></tr><tr><td>반출심사위원회</td><td><strong>외부 전문가 과반수</strong> 필수</td></tr><tr><td>위치정보법 통보</td><td>즉시 통보 원칙, 동의 시 <strong><mark class="n">30일</mark> 범위 일괄 통보</strong></td></tr></tbody></table></div>
-</section>
-</section>
 <section class="chapter intro" id="subj-0" data-chapter="0">
 <h2 class="chapter-h">0. 공식 과목 지도</h2>
 <section class="unit intro-block" id="s0" data-part="1">
@@ -740,6 +656,166 @@ main.view{padding-top:8px}
 </section>
 </main>
 
+<main id="jipeopView" class="view" hidden>
+<section class="chapter jipeop" id="jipeop" data-chapter="jp">
+<h2 class="chapter-h">📌 요약본 밖 핵심 지엽 총정리</h2>
+<p class="hint jp-lead">본진(법령·숫자) 밖에서 실제 시험에 나오는 <b>GDPR·국제표준·가치산정·제도 세부·가명결합·타법·포렌식·1과목 이론·5과목 해외법</b>만 모은 <b>11개 섹션</b>입니다. 맨 아래 <b>지엽 함정 20</b>만 외워도 지엽 30~40%가 정리됩니다.</p>
+
+<div class="nplayer jplayer" id="jplayer">
+  <audio id="jpAudio" preload="metadata" playsinline src="audio/jipeop.mp3"></audio>
+  <button class="play nplay" id="jPlay" aria-label="지엽 총정리 음성 재생"></button>
+  <div class="nmid">
+    <div class="ntitle">지엽 총정리 1회 완독 <span class="nbadge" id="jState">대기</span></div>
+    <input id="jSeek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="지엽 총정리 재생 위치">
+    <div class="ntime"><b id="jCur">0:00</b> / <span id="jDur">0:00</span></div>
+  </div>
+  <button class="pill nrate" id="jRate" aria-label="지엽 총정리 배속">1.0x</button>
+</div>
+<p class="hint nhint">아래 1~11번 섹션을 순서대로 한 번 완독합니다. 화면을 꺼도·다른 앱을 켜도 계속 재생됩니다(백그라운드 재생).</p>
+
+<section class="jpgrp" id="jp-1">
+<h3>1. GDPR 세부 — 역외 적용 · 제재금 · DPO · 국외 이전</h3>
+<h4>1-1. 역외 적용 (EU에 사업장이 없어도 적용된다)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody><tr><td>적용 요건 ①</td><td>EU 거주 정보주체에게 <strong>재화 또는 서비스 제공</strong> — 유료·무료 불문, 결제가 없어도 해당</td></tr><tr><td>적용 요건 ②</td><td>EU 거주 정보주체의 <strong>행동 모니터링</strong> — 쿠키·행태정보 추적, 프로파일링 등</td></tr><tr><td>결론</td><td>EU에 지사·사업장이 없어도 위 두 가지 중 하나에 해당하면 <strong>GDPR이 역외 적용</strong>된다</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: "EU에 지사가 있어야 적용된다", "무료 서비스는 제외된다" → 모두 <strong>X</strong></p>
+<h4>1-2. 제재금 2단계 (상위 vs 하위)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>단계</th><th>상한</th><th>대표 위반 유형</th></tr></thead><tbody><tr><td>상위 단계</td><td><strong><mark class="n">2,000만</mark> 유로</strong> 또는 전 세계 연간 매출액의 <strong><mark class="n">4%</mark></strong> 중 큰 금액</td><td>개인정보 처리 <strong>기본원칙</strong>(적법성·공정성·투명성), <strong>동의</strong> 요건, 정보주체 <strong>권리</strong> 침해, <strong>국외 이전</strong> 위반</td></tr><tr><td>하위 단계</td><td><strong><mark class="n">1,000만</mark> 유로</strong> 또는 전 세계 연간 매출액의 <strong><mark class="n">2%</mark></strong> 중 큰 금액</td><td>처리활동 <strong>기록 유지(제30조)</strong>, <strong>DPO</strong> 지정·지위, <strong>영향평가(DPIA)</strong>, 인증기관·모니터링기관 의무 등</td></tr></tbody></table></div>
+<ul><li>암기: <strong>"<mark class="n">4%</mark> = 기본·동의·권리·이전 / <mark class="n">2%</mark> = 기록·DPO·영향평가"</strong> (뒤쪽은 '관리·서류' 계열이라 낮은 단계)</li></ul>
+<p class="callout warn">⚠️ 함정: 처리활동 기록(제30조)·DPO 지정 위반을 상위(<mark class="n">4%</mark>) 단계에 넣으면 <strong>X</strong></p>
+<h4>1-3. DPO(개인정보보호책임자) 의무 지정 3가지</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>의무 지정 사유</th></tr></thead><tbody><tr><td>①</td><td><strong>공공기관·공공당국</strong>의 개인정보 처리 (단, <strong>법원이 사법적 기능을 수행하는 경우는 제외</strong>)</td></tr><tr><td>②</td><td>핵심 활동이 정보주체에 대한 <strong>대규모·정기적·체계적 모니터링</strong>을 필요로 하는 경우</td></tr><tr><td>③</td><td>핵심 활동이 <strong>특수유형(민감)정보</strong> 또는 <strong>범죄경력·위법행위</strong> 정보를 <strong>대규모</strong>로 처리하는 경우</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>매출액·직원 수 기준은 없다</strong>. 한국 CPO의 '매출 <mark class="n">1,800억 원</mark> 초과' 기준과 섞으면 <strong>X</strong> (GDPR은 매출 기준 아님)</p>
+<h4>1-4. 국외 이전 근거 (순서대로)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>순위</th><th>수단</th><th>키워드</th></tr></thead><tbody><tr><td>1</td><td><strong>적정성 결정</strong>(adequacy decision)</td><td>EU 집행위가 해당 국가·기관의 보호 수준을 '충분하다'고 인정</td></tr><tr><td>2</td><td><strong>적절한 보호조치</strong></td><td><strong>SCC(표준계약조항)</strong>, <strong>BCR(구속력 있는 기업규칙)</strong>, 행동강령, 인증</td></tr><tr><td>3</td><td>특정 상황의 예외</td><td>명시적 동의, 계약 이행에 필요, 중대한 공익 등</td></tr></tbody></table></div>
+<ul><li>흐름: <strong>적정성 결정 → 없으면 SCC·BCR → 그래도 없으면 예외</strong> (SCC·BCR은 '적정성 결정'을 대체하는 2순위)</li></ul>
+</section>
+<section class="jpgrp" id="jp-2">
+<h3>2. 국제표준 &amp; 프라이버시 원칙</h3>
+<h4>2-1. OECD 프라이버시 8원칙 (1980)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>번호</th><th>원칙</th><th>핵심 한 줄</th></tr></thead><tbody><tr><td>1</td><td>수집제한</td><td>적법·공정하게, 필요한 최소한만 수집</td></tr><tr><td>2</td><td>정보정확성</td><td>정확·완전·최신 상태로 유지</td></tr><tr><td>3</td><td>목적명확화</td><td>수집 전에 목적을 명확히 하고 그 목적에 한정</td></tr><tr><td>4</td><td>이용제한</td><td>명시한 목적 외 이용·제공 금지 (동의·법령 예외)</td></tr><tr><td>5</td><td>안전보호</td><td>분실·멸실·변조·유출 등 위험으로부터 보호</td></tr><tr><td>6</td><td>공개</td><td>처리 방침·관행을 공개</td></tr><tr><td>7</td><td>개인참여</td><td>자신의 정보를 확인하고 정정을 요구할 수 있게</td></tr><tr><td>8</td><td>책임</td><td>원칙을 지킬 책임을 질 것</td></tr></tbody></table></div>
+<h4>2-2. APEC 프라이버시 9원칙</h4>
+<ul><li><strong>위해방지</strong>, <strong>고지</strong>, 수집제한, <strong>개인정보 이용</strong>, <strong>선택</strong>, 개인정보 무결성, 안전보호, 접근 및 정정, 책임</li></ul>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>OECD 8원칙</th><th>APEC 9원칙 대응</th></tr></thead><tbody><tr><td>정보정확성</td><td>개인정보 무결성</td></tr><tr><td>공개</td><td>고지(Notice)</td></tr><tr><td>개인참여</td><td>접근 및 정정(Access and Correction)</td></tr><tr><td>목적명확화 + 이용제한</td><td>개인정보 이용(Uses of Personal Information)</td></tr><tr><td><strong>없음</strong></td><td><strong>위해방지(Preventing Harm)</strong> · <strong>선택(Choice)</strong></td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>APEC에만 있는 것 = 위해방지 · 고지 · 선택</strong>. OECD에만 있는 것 = 목적명확화 · 개인참여</p>
+<h4>2-3. ISO/IEC 29100 (프라이버시 프레임워크)</h4>
+<ul><li>정보기술 시스템에서 개인식별정보(PII)를 보호하기 위한 <strong>보편적 프라이버시 프레임워크</strong></li><li><strong><mark class="n">11개</mark></strong> 프라이버시 원칙 제시 (동의 및 선택, 목적 정당성 및 명세, 수집 제한, 데이터 최소화 등)</li><li><strong>PII 주체 · PII 관리자(controller) · PII 처리자(processor) · 제3자</strong> 역할을 정의</li></ul>
+<p class="callout warn">⚠️ 함정: <strong>법정 강제 인증이 아니다</strong>. "공공기관이 의무적으로 취득해야 하는 인증" → <strong>X</strong> (조직이 참조하는 자율 표준)</p>
+<h4>2-4. ISO/IEC 27701 · 27018</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>표준</th><th>정체</th><th>함정</th></tr></thead><tbody><tr><td>ISO/IEC 27701 (PIMS)</td><td>ISO/IEC 27001·27002의 <strong>확장(extension)</strong> — 개인정보 관리체계</td><td>27001 없이 <strong>단독 취득 불가</strong></td></tr><tr><td>ISO/IEC 27018</td><td><strong>퍼블릭 클라우드</strong>에서의 PII 보호 실천지침 (클라우드 서비스 제공자 대상)</td><td>'클라우드 보안 인증'이 아니라 <strong>PII 보호 지침</strong></td></tr></tbody></table></div>
+</section>
+<section class="jpgrp" id="jp-3">
+<h3>3. 개인정보 가치산정 방법론</h3>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>접근법</th><th>세부 기법</th><th>계산 방식</th></tr></thead><tbody><tr><td>원가접근법</td><td><strong>재생산원가법</strong></td><td>같은 정보를 다시 생산할 때 드는 비용</td></tr><tr><td>원가접근법</td><td><strong>대체원가법</strong></td><td>같은 목적을 달성할 대체 정보를 구축하는 비용</td></tr><tr><td>시장가치접근법</td><td><strong>거래사례비교법</strong></td><td>유사 개인정보의 실제 거래 사례·가격과 비교</td></tr><tr><td>수익접근법</td><td><strong>현금흐름할인법(DCF)</strong></td><td>정보로 얻을 미래 수익을 현재가치로 환산</td></tr><tr><td>조건부가치평가법</td><td><strong>CVM</strong></td><td>설문으로 <strong>WTP(지불의사금액)·WTA(수용의사금액)</strong> 추정</td></tr></tbody></table></div>
+<ul><li><strong>CVM의 3대 키워드 = 설문 · WTP · WTA</strong> (시장에서 거래되지 않는 비시장재, 침해 피해액 추정)</li></ul>
+<p class="callout warn">⚠️ 함정: WTP와 WTA를 바꿔 놓기 / '거래사례비교법'을 시장가치가 아닌 원가접근법에 넣기</p>
+</section>
+<section class="jpgrp" id="jp-4">
+<h3>4. 법령·제도 지엽</h3>
+<h4>4-1. 추가 이용·제공 4요건 (제15조③ · 제17조④)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>요건</th><th>판단 내용</th></tr></thead><tbody><tr><td>①</td><td>당초 수집 목적과 <strong>관련성</strong>이 있는지</td></tr><tr><td>②</td><td>수집 정황·처리 관행에 비추어 <strong>예측 가능성</strong>이 있는지</td></tr><tr><td>③</td><td>정보주체의 이익을 <strong>부당하게 침해</strong>하는지</td></tr><tr><td>④</td><td><strong>가명처리·암호화 등 안전조치</strong>를 했는지</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: "처리자의 <strong>영업이익이 증대</strong>되는지"는 법정 판단 기준이 <strong>아니다</strong></p>
+<h4>4-2. 개인정보 분쟁조정위원회</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>구성</td><td>위원장 1명을 포함하여 <strong><mark class="n">30명</mark> 이내</strong></td></tr><tr><td>임기</td><td><strong><mark class="n">2년</mark></strong>, <strong>1차에 한해 연임</strong></td></tr><tr><td>분쟁조정부</td><td><strong><mark class="n">5명</mark> 이하</strong>, 그중 <strong><mark class="n">1명</mark> 이상 변호사</strong> 자격</td></tr><tr><td>조정안</td><td>제시받은 날부터 <strong><mark class="n">15일</mark> 이내</strong> 거부 의사가 없으면 <strong>수락한 것으로 간주</strong></td></tr><tr><td>대상</td><td><strong>공공기관</strong>의 개인정보 처리에 관한 분쟁도 포함</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 임기 '<mark class="n">3년</mark>·연임 불가' → <strong>X</strong>. 공공기관은 조정 대상 아님 → <strong>X</strong></p>
+<h4>4-3. 개인정보파일 등록 예외 (제32조②)</h4>
+<ul><li>국가 안전·외교상 비밀, 그 밖에 국가의 중대한 이익에 관한 사항</li><li>범죄의 수사, 공소의 제기·유지, 형 및 감호의 집행에 관한 사항</li><li>공공기관의 <strong>내부적 업무처리만</strong>을 위하여 사용되는 파일</li><li>다른 법령에 따라 <strong>비밀로 분류</strong>된 파일</li><li><strong>일회성</strong>으로 처리하는 자료(회의 참석자 명단 등)</li></ul>
+<p class="callout warn">⚠️ 함정: <strong>인원수 기준 예외는 없다</strong>. "<mark class="n">1만 명</mark> 미만 민원 파일은 등록 제외" → <strong>X</strong> (등록은 운용 시작일부터 <mark class="n">60일</mark> 이내)</p>
+<h4>4-4. 개인정보 영향평가(PIA) 의무 대상 (시행령 제35조)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>대상</th><th>기준</th></tr></thead><tbody><tr><td>민감정보·고유식별정보 처리</td><td><strong><mark class="n">5만 명</mark> 이상</strong>의 정보주체에 관한 개인정보파일 신규 구축·운용</td></tr><tr><td>파일 연계</td><td>다른 기관 파일과 연계하여 연계 결과 <strong><mark class="n">50만 명</mark> 이상</strong> 포함</td></tr><tr><td>일반 개인정보</td><td><strong><mark class="n">100만 명</mark> 이상</strong>의 정보주체에 관한 개인정보파일 신규 구축·운용</td></tr><tr><td>운용체계 변경</td><td>이미 평가받은 파일의 검색체계 등 <strong>운용체계를 변경</strong>(변경된 부분에 한정)</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: '<mark class="n">5만 명</mark>'은 <strong>민감정보·고유식별정보일 때만</strong>. 일반정보 <mark class="n">5만 명</mark> → PIA 대상 <strong>X</strong> (일반은 <mark class="n">100만 명</mark>)</p>
+</section>
+<section class="jpgrp" id="jp-5">
+<h3>5. 가명정보 결합·반출 &amp; 안전성 확보조치 세부</h3>
+<h4>5-1. 결합·반출 3주체 (누가 무엇을)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>역할</th><th>담당</th><th>키워드</th></tr></thead><tbody><tr><td>결합키 생성·연계</td><td><strong>결합키관리기관</strong></td><td>한국인터넷진흥원 또는 보호위원회가 고시하는 기관</td></tr><tr><td>결합 수행</td><td><strong>결합전문기관</strong></td><td>보호위원회·관계 중앙행정기관의 장이 <strong>지정</strong></td></tr><tr><td>반출 승인</td><td><strong>반출심사위원회</strong></td><td>신청자와 <strong>이해관계 없는 외부 전문가 과반수</strong> 포함 필수</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: "처리자끼리 합의로 직접 결합" → <strong>X</strong> / "결합전문기관 내부 직원만으로 반출 심사" → <strong>X</strong></p>
+<h4>5-2. 재식별되면 (제28조의5)</h4>
+<ul><li>특정 개인을 알아볼 수 있는 정보가 생성되면 <strong>즉시 처리 중지</strong> + <strong>지체 없이 회수·파기</strong></li></ul>
+<p class="callout warn">⚠️ 함정: "나중에 정보주체 동의를 받으면 가명정보로 계속 처리 가능" → <strong>X</strong> (동의로 되살릴 수 없음)</p>
+<h4>5-3. 접속기록 (고시 제8조)</h4>
+<ul><li><strong>5요소</strong>: 계정, 접속일시, <strong>접속지 정보</strong>, 수행업무, <strong>처리한 정보주체 정보</strong></li><li>보관: 원칙 <strong><mark class="n">1년</mark> 이상</strong> / <strong><mark class="n">5만 명</mark> 이상</strong>, 고유식별·민감정보, <strong>공공시스템</strong>은 <strong><mark class="n">2년</mark> 이상</strong></li><li>위·변조 방지를 위해 <strong>보관기간 전체</strong>를 별도 저장장치에 보관, 다운로드 확인 시 <strong>사유 확인</strong> 필수</li></ul>
+<p class="callout warn">⚠️ 함정: 접속기록 점검 의무가 '폐지'된 것이 아니다(내부관리계획으로 정하여 이행)</p>
+<h4>5-4. 접근권한 · 비밀번호 · 망분리</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>기준</th></tr></thead><tbody><tr><td>접근권한 부여·변경·말소 내역</td><td><strong><mark class="n">3년</mark> 이상</strong> 보관</td></tr><tr><td>비밀번호 (2종 이상 조합)</td><td><strong>10자리 이상</strong></td></tr><tr><td>비밀번호 (3종 이상 조합)</td><td><strong>8자리 이상</strong></td></tr><tr><td>망분리(인터넷망 차단)</td><td><strong>물리적·논리적 방식 모두</strong> 인정 / 대상은 일일평균 이용자 <strong><mark class="n">100만 명</mark></strong> 이상 등</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 3종 이상일 때 '6자리' → <strong>X</strong> (3종은 8자리) / '물리적 망분리만 인정' → <strong>X</strong></p>
+</section>
+<section class="jpgrp" id="jp-6">
+<h3>6. 타 법령</h3>
+<h4>6-1. 신용정보법</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>제도</th><th>내용</th></tr></thead><tbody><tr><td>자동화평가</td><td><strong>설명 요구</strong> / 유리한 정보 <strong>제출</strong> / 기초정보의 <strong>정정·삭제 요구</strong> 가능</td></tr><tr><td>상거래 거절·중단</td><td>정보주체의 <strong>요구가 있으면</strong> 그 기초가 된 정보의 내용 등을 <strong>고지</strong></td></tr><tr><td>삭제 요구</td><td>일반 거래정보는 상거래 종료 후 <strong>5년이 지난 후</strong> / 마케팅 등 <strong>선택정보는 <mark class="n">3개월</mark> 이후</strong></td></tr><tr><td>마이데이터(본인신용정보관리업)</td><td><strong>허가제</strong> (금융위원회 허가)</td></tr></tbody></table></div>
+<h4>6-2. 위치정보법</h4>
+<ul><li><strong>개인위치정보사업자 = 등록</strong> / <strong>위치기반서비스사업자 = 신고</strong> (등록·신고를 바꿔 놓는 함정)</li><li>이용·제공사실 확인자료는 최소 <strong><mark class="n">6개월</mark> 이상</strong> 자동 보존</li><li>제3자 제공 시 <strong>즉시 통보</strong>가 원칙, 정보주체 <strong>동의를 받은 경우 <mark class="n">30일</mark> 범위</strong>에서 모아 일괄 통보 가능</li></ul>
+<p class="callout warn">⚠️ 함정: "동의받아도 매 건 즉시 통보만 가능(일괄 통보 불가)" → <strong>X</strong></p>
+<h4>6-3. 정보통신망법</h4>
+<ul><li>영리목적 광고성 정보 수신동의 여부는 <strong>2년마다</strong> 확인</li></ul>
+<p class="callout warn">⚠️ 함정: '3년마다' → <strong>X</strong></p>
+</section>
+<section class="jpgrp" id="jp-7">
+<h3>7. 디지털 포렌식 5대 원칙</h3>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>원칙</th><th>의미</th></tr></thead><tbody><tr><td>정당성</td><td>적법한 절차에 따라 증거를 수집</td></tr><tr><td>무결성</td><td>원본 훼손 금지, <strong>해시값</strong>으로 동일성 입증</td></tr><tr><td>연계보관성</td><td><strong>Chain of Custody</strong> — 획득부터 분석까지 전 과정 <strong>이력 관리</strong></td></tr><tr><td>재현성</td><td>같은 조건·절차면 같은 결과가 나와야 함</td></tr><tr><td>신속성</td><td>증거 인멸 전에 신속하게 확보</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 연계보관성 = '이력 관리'. "원본 매체에 직접 분석 도구를 설치해 작업" → <strong>X</strong> (원본은 복제본으로 분석)</p>
+</section>
+<section class="jpgrp" id="jp-8">
+<h3>8. 1과목 이론·기술 지엽 — 프라이버시 개념 · PbD · PET</h3>
+<h4>8-1. 프라이버시 개념의 흐름 (누가 무엇을 말했나)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>인물·연도</th><th>주장</th><th>키워드</th></tr></thead><tbody><tr><td><strong>워렌 &amp; 브랜다이스</strong> (1890)</td><td>하버드 로리뷰 논문 「The Right to Privacy」</td><td><strong>"혼자 있을 권리(the right to be let alone)"</strong> — 사생활 보호 논의의 출발점</td></tr><tr><td><strong>앨런 웨스틴</strong> (1967)</td><td>「Privacy and Freedom」</td><td>프라이버시 = 자신에 관한 정보의 유포를 <strong>스스로 통제할 권리</strong>(정보통제권) → <strong>정보자기결정권</strong>의 뿌리</td></tr><tr><td>오늘날</td><td>헌법상 <strong>개인정보 자기결정권</strong></td><td>내 정보를 언제·누구에게·어떤 목적으로 제공할지 스스로 결정</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>"혼자 있을 권리"를 웨스틴으로</strong> 바꾸면 <strong>X</strong> (1890 워렌 &amp; 브랜다이스) / 웨스틴 = '통제권', '혼자 있을 권리' 아님</p>
+<h4>8-2. PbD(Privacy by Design) 7대 원칙 — 앤 카부키안</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>번호</th><th>원칙</th><th>한 줄 뜻</th></tr></thead><tbody><tr><td>1</td><td><strong>사전 예방</strong>(Proactive not Reactive)</td><td>문제가 생긴 뒤 고치는 게 아니라 <strong>미리</strong> 예방</td></tr><tr><td>2</td><td><strong>기본 설정</strong>(Privacy as the Default)</td><td>이용자가 아무 설정도 하지 않아도 <strong>기본값이 최대 보호</strong></td></tr><tr><td>3</td><td><strong>설계 반영</strong>(Embedded into Design)</td><td>프라이버시를 시스템 <strong>설계 자체에 내재</strong></td></tr><tr><td>4</td><td><strong>제로섬 배제</strong>(Positive-Sum, not Zero-Sum)</td><td>프라이버시와 기능성을 <strong>둘 다</strong> 얻는다(긍정적 합)</td></tr><tr><td>5</td><td><strong>전 생명주기</strong>(End-to-End, Full Lifecycle)</td><td>수집부터 파기까지 <strong>전 과정</strong> 보호</td></tr><tr><td>6</td><td><strong>가시성·투명성</strong>(Visibility and Transparency)</td><td>처리·관행을 <strong>확인 가능</strong>하게 공개</td></tr><tr><td>7</td><td><strong>사용자 중심</strong>(Respect for User Privacy)</td><td>정보주체를 존중, <strong>이용자 중심</strong> 설계</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: PbD를 <strong>OECD 8원칙·ISO 29100 11원칙</strong>과 섞으면 <strong>X</strong> / 4번은 '제로섬(양자택일)'이 아니라 <strong>제로섬 배제 = 긍정적 합</strong></p>
+<h4>8-3. PET(프라이버시 강화기술) 5가지</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>기술</th><th>핵심 한 줄</th><th>시험 포인트</th></tr></thead><tbody><tr><td><strong>동형암호</strong>(Homomorphic Encryption)</td><td><strong>암호화된 상태 그대로 연산</strong> — 복호화하지 않고 분석</td><td>"암호화 상태 연산"이면 동형암호</td></tr><tr><td><strong>영지식증명</strong>(Zero-Knowledge Proof)</td><td>내용을 <strong>공개하지 않고</strong> 사실만 증명 (예: 나이·소유 증명)</td><td>'내용 없이 사실만 증명'</td></tr><tr><td><strong>차분 프라이버시</strong>(Differential Privacy)</td><td>통계 결과에 <strong>노이즈를 더해</strong> 특정 개인을 알아볼 수 없게</td><td>'노이즈 추가' = 차분프라이버시</td></tr><tr><td><strong>합성데이터</strong>(Synthetic Data)</td><td>원본 대신 <strong>통계적 특성을 모방한 가짜 데이터</strong> 생성</td><td>원본을 아예 쓰지 않음</td></tr><tr><td><strong>보안 다자간 연산</strong>(SMPC)</td><td>여러 기관이 <strong>자기 데이터를 공개하지 않고 공동 계산</strong></td><td>'데이터를 주지 않고 함께 계산'</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 차분프라이버시를 '암호화'로, 동형암호를 '노이즈'로 바꿔 놓기 → <strong>X</strong></p>
+</section>
+<section class="jpgrp" id="jp-9">
+<h3>9. 2과목 제도·구제 지엽 — 보호위원회 · 집단분쟁조정 · 단체소송 · 손해배상 보장</h3>
+<h4>9-1. 개인정보 보호위원회 (법 제7조·제7조의2·제7조의4)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>지위</td><td><strong>국무총리 소속</strong>, 「정부조직법」상 <strong>중앙행정기관으로 본다</strong>(제7조②)</td></tr><tr><td>구성</td><td>위원장 <mark class="n">1명</mark> + 부위원장 1명을 포함한 <strong><mark class="n">9명</mark></strong> = <strong>상임 <mark class="n">2명</mark></strong>(위원장·부위원장) + <strong>비상임 <mark class="n">7명</mark></strong></td></tr><tr><td>임명</td><td>위원장·부위원장은 <strong>국무총리 제청</strong> → 대통령 임명(정무직) / 그 외 위원은 위원장 제청 <mark class="n">2명</mark> + 교섭단체 추천 <mark class="n">5명</mark></td></tr><tr><td>임기</td><td>위원 <strong><mark class="n">3년</mark></strong>, <strong>한 차례만 연임</strong>(제7조의4)</td></tr><tr><td>직급</td><td>위원장 <strong>장관급</strong>, 부위원장 <strong>차관급</strong> (정무직 공무원)</td></tr><tr><td>의결</td><td>재적위원 <strong>과반수 출석</strong> + 출석위원 <strong>과반수 찬성</strong>. 소위원회는 <strong><mark class="n">3명</mark></strong></td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>보호위원회 위원 <mark class="n">3년</mark>(1차 연임) ↔ 분쟁조정위원회 위원 <mark class="n">2년</mark>(1차 연임)</strong> — 기간을 바꿔 놓으면 <strong>X</strong>. 인원도 <mark class="n">9명</mark> ↔ <mark class="n">30명</mark> 이내로 구분</p>
+<h4>9-2. 집단분쟁조정 vs 단체소송 (가장 많이 나오는 구분)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>구분</th><th>집단분쟁조정 (제49조)</th><th>단체소송 (제51조)</th></tr></thead><tbody><tr><td>신청·의뢰 주체</td><td>국가·지방자치단체, 개인정보 보호단체·기관, <strong>정보주체</strong>, 개인정보처리자</td><td><strong>소비자단체</strong>(정회원 <strong><mark class="n">1천 명</mark></strong> 이상, 등록 후 <strong><mark class="n">3년</mark></strong> 경과) 또는 <strong>비영리민간단체</strong>(상시 구성원 <strong><mark class="n">5천 명</mark></strong> 이상, 침해 정보주체 <strong><mark class="n">100명</mark></strong> 이상의 제기 요청)</td></tr><tr><td>요건</td><td>피해·권리침해 정보주체가 <strong><mark class="n">50명</mark> 이상</strong>(시행령 제52조) + <strong>중요 쟁점이 사실상·법률상 공통</strong></td><td>개인정보처리자가 <strong>집단분쟁조정을 거부</strong>하거나 <strong>조정 결과를 수락하지 않았을 때</strong></td></tr><tr><td>청구 내용</td><td><strong>일괄적</strong> 분쟁조정, 합의 권고(피해자 <strong>보상계획서</strong> 제출 권고)</td><td>법원에 권리침해 행위의 <strong>금지·중지</strong> 청구 <strong>만</strong> — <strong>손해배상 청구 불가</strong></td></tr><tr><td>기간</td><td>절차 개시 공고가 끝난 날의 <strong>다음 날부터 <mark class="n">60일</mark> 이내</strong>(의결로 연장 가능)</td><td>소송허가 결정 필요, <strong>전속관할</strong>(피고 주된 사무소 소재지 본원 합의부)</td></tr><tr><td>비고</td><td>조정 당사자가 아닌 피해자도 <strong>추가 참가 신청</strong> 가능</td><td>원고는 <strong>변호사</strong>를 소송대리인으로 선임해야 함</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>단체소송으로 손해배상 청구 → X</strong>(금지·중지뿐) / 집단분쟁조정 <strong><mark class="n">50명</mark></strong>을 <mark class="n">5명</mark>·500명으로 X / 단체소송은 <strong>분쟁조정을 먼저 거부·불수락해야</strong> 가능</p>
+<h4>9-3. 손해배상책임 이행 보장 — 보험·공제·준비금 (제39조의7 · 시행령 제48조의7)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>의무</td><td>개인정보처리자는 <strong>손해배상책임의 이행</strong>을 위해 <strong>보험·공제 가입</strong> 또는 <strong>준비금 적립</strong> 등 필요한 조치</td></tr><tr><td>대상 기준</td><td><strong>직전 사업연도 매출액 <mark class="n">10억 원</mark> 이상</strong> <strong>그리고</strong> <strong>전년도 말 기준 직전 3개월간 일일평균 정보주체 수 <mark class="n">1만 명</mark> 이상</strong> (두 요건 모두 충족)</td></tr><tr><td>금액</td><td>최저가입금액·최소적립금액 기준은 <strong>시행령 별표 1의4</strong> (보험+준비금 병행 시 합산 금액이 기준 이상)</td></tr><tr><td>면제</td><td>대통령령으로 정하는 <strong>공공기관·공익법인·비영리민간단체</strong>, <strong>소상공인</strong>으로부터 저장·관리 업무를 위탁받은 자, 다른 법률로 이미 보장한 자</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 두 요건은 <strong>'또는'이 아니라 '그리고'</strong> (매출 <mark class="n">10억</mark>만 넘으면 X) / 보험만 인정이 아니라 <strong>보험·공제·준비금 모두</strong> 인정</p>
+</section>
+<section class="jpgrp" id="jp-10">
+<h3>10. 3·4과목 비식별·고시 세부</h3>
+<h4>10-1. 비식별 조치 5대 기법군 (17개 세부기법)</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>기법군</th><th>세부 기법</th><th>한 줄</th></tr></thead><tbody><tr><td><strong>가명처리</strong></td><td>휴리스틱 가명화 · <strong>암호화</strong> · 교환방법</td><td>식별자를 다른 값으로 <strong>대체</strong></td></tr><tr><td><strong>총계처리</strong></td><td>총계처리(총합·평균) · 부분총계 · 라운딩 · <strong>재배열</strong></td><td>통계값으로 바꿔 개인을 숨김</td></tr><tr><td><strong>데이터 삭제</strong></td><td>식별자 삭제 · 식별자 <strong>부분삭제</strong> · <strong>레코드 삭제</strong> · 식별요소 전부삭제</td><td>식별 정보를 <strong>지움</strong></td></tr><tr><td><strong>데이터 범주화</strong></td><td>감추기 · 랜덤 라운딩 · <strong>범위 방법</strong> · 제어 라운딩(상하단 코딩)</td><td>구체값을 <strong>범위·범주</strong>로</td></tr><tr><td><strong>데이터 마스킹</strong></td><td><strong>임의 잡음 추가</strong> · <strong>공백과 대체</strong></td><td>일부를 <code>*</code>·공백·노이즈로 <strong>가림</strong></td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: '임의 잡음 추가'를 총계처리로, '재배열'을 데이터 삭제로 옮기면 <strong>X</strong> / 마스킹은 <strong>데이터 마스킹</strong> 기법군</p>
+<h4>10-2. 안전성 확보조치 기준 고시 — 외부 접속 · 모바일</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>기준 (고시)</th></tr></thead><tbody><tr><td>외부에서 접속</td><td>정당한 접근권한자(정보주체 제외)가 정보통신망으로 <strong>외부에서 접속</strong>하면 <strong>인증서·보안토큰·일회용 비밀번호(OTP) 등 안전한 인증수단</strong> 적용 (제6조②)</td></tr><tr><td>예외</td><td><strong>이용자가 아닌 정보주체</strong>의 개인정보를 처리하는 시스템은 <strong>가상사설망(VPN) 등 안전한 접속수단 또는 안전한 인증수단</strong>으로 가능</td></tr><tr><td>추가 인증</td><td>VPN과 2차 인증을 <strong>둘 다</strong> 해야 하는 것은 <strong>아님</strong> — 안내서는 병행을 '권장'으로 설명</td></tr><tr><td>모바일 기기</td><td>업무용 모바일 기기의 <strong>분실·도난 대비 비밀번호 설정 등 보호조치</strong>(제6조⑤), 기기에 저장 시 <strong>암호화</strong>(제7조⑤)</td></tr><tr><td>망분리</td><td>일일평균 이용자 <strong><mark class="n">100만 명</mark> 이상</strong> → 인터넷망 차단(제6조의2), <strong>물리적·논리적</strong> 모두 인정</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: "외부 접속은 <strong>VPN + 추가 인증을 모두</strong> 갖춰야 한다" → <strong>X</strong> (법정 의무는 '안전한 인증수단', VPN은 대체 수단)</p>
+<h4>10-3. 개인정보 영향평가(PIA) — 누가 실시하나</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>대상</td><td><strong>공공기관</strong>의 장 (민간은 <strong>'적극 노력'</strong> 의무, 제33조⑪)</td></tr><tr><td>실시 주체</td><td>보호위원회가 지정한 <strong>평가기관에 의뢰하여야 한다</strong> (제33조②, 2023.3.14 신설) — <strong>자체 수행 불가</strong></td></tr><tr><td>결과 제출</td><td>평가 결과를 <strong>보호위원회에 제출</strong>(제33조①), 파일 등록 시 <strong>평가 결과 첨부</strong>(제33조⑤)</td></tr><tr><td>평가기관 지정요건</td><td>최근 <mark class="n">5년</mark> 정보보호컨설팅 등 수행 대가 <strong><mark class="n">2억 원</mark> 이상</strong> 법인 + 전문인력 <strong><mark class="n">10명</mark> 이상</strong> 상시 고용 + 보안 사무실·설비 (시행령 제36조)</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: "공공기관이 <strong>자체 실시</strong>할 수 있다" → <strong>X</strong> / "<strong>민간 기업도</strong> PIA 의무" → <strong>X</strong> (민간은 노력)</p>
+</section>
+<section class="jpgrp" id="jp-11">
+<h3>11. 5과목 해외법·타법 세부</h3>
+<h4>11-1. 미국 주요 프라이버시 법제</h4>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>법</th><th>대상</th><th>키워드</th></tr></thead><tbody><tr><td><strong>COPPA</strong></td><td><strong>만 13세 미만 아동</strong>의 온라인 개인정보</td><td>검증 가능한 <strong>부모(보호자) 동의</strong></td></tr><tr><td><strong>HIPAA</strong></td><td><strong>의료·건강정보</strong></td><td>의료기관·보험자 등의 건강정보 보호</td></tr><tr><td><strong>GLBA</strong></td><td><strong>금융정보</strong></td><td>금융기관의 고객정보, 사생활 보호 고지</td></tr><tr><td><strong>CCPA / CPRA</strong></td><td><strong>캘리포니아</strong> 소비자</td><td><strong>옵트아웃</strong>(판매 거부) 권리 · 삭제권 · 이동권 · 알 권리</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: COPPA는 <strong>13세 미만</strong> — 한국 개인정보 보호법의 <strong>만 14세 미만</strong>과 바꿔 놓으면 <strong>X</strong> / CCPA는 <strong>연방법이 아니라 주법</strong>(캘리포니아)</p>
+<h4>11-2. 일본 APPI</h4>
+<ul><li>정식명: <strong>개인정보의 보호에 관한 법률(APPI)</strong> — <mark class="n">2003년</mark> 제정, 2020·<mark class="n">2022년</mark> 개정</li><li><strong>EU는 <mark class="n">2019년</mark> 일본(APPI)에 적정성 결정</strong>을 내려, EU-Japan 간 개인정보 이전이 자유롭게 이루어진다</li></ul>
+<p class="callout warn">⚠️ 함정: 일본·EU 모두 <strong>적정성 결정</strong>으로 상호 이전 — '일본은 적정성 결정 국가가 아니다' → <strong>X</strong></p>
+<h4>11-3. 신용정보법 보강 — 조회·통지·전송요구</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>제도</th><th>내용</th></tr></thead><tbody><tr><td>이용·제공 사실 <strong>조회</strong>(제35조)</td><td>신용정보집중기관·개인신용평가회사 등은 <strong>개인신용정보조회시스템</strong>을 구축·게시, 조회 범위는 요청일 기준 <strong>최근 <mark class="n">3년</mark></strong></td></tr><tr><td><strong>통지</strong></td><td>신용정보주체의 <strong>요청이 있으면</strong> 이용·제공 때 그 내역을 통지, 처리자는 <strong>통지를 요청할 수 있음을 알려야</strong> 함</td></tr><tr><td><strong>전송요구권</strong>(제33조의2)</td><td>정보주체가 <strong>본인신용정보관리회사(마이데이터)</strong>에 전송을 요구하면 신용정보제공·이용자가 <strong>직접 전송</strong> (마이데이터 사업은 <strong>금융위 허가제</strong>)</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 신용정보법 제35조는 <strong>'조회 + 요청 시 통지'</strong> — 무조건 매년 자동 통지가 아니다(자동 통지는 아래 11-4 개인정보 보호법)</p>
+<h4>11-4. 개인정보 보호법 — 이용·제공 내역 통지 (제20조의2 · 시행령 제15조의3)</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>대상</td><td><strong><mark class="n">5만 명</mark> 이상</strong> 정보주체의 <strong>민감정보·고유식별정보</strong> 처리자 / <strong><mark class="n">100만 명</mark> 이상</strong> 정보주체의 개인정보 처리자 (전년도 말 기준 <strong>직전 <mark class="n">3개월</mark> 일일평균</strong>)</td></tr><tr><td>주기</td><td><strong>연 <mark class="n">1회</mark> 이상</strong></td></tr><tr><td>방법</td><td>서면·전자우편·전화·문자전송 등, 또는 <strong>이용·제공 내역을 확인할 수 있는 정보시스템에 접속하는 방법</strong>을 <strong>알림창</strong>으로 안내</td></tr><tr><td>제외</td><td>통지 <strong>거부 의사</strong>를 표시한 정보주체, 소속 <strong>임직원</strong>, 법령상 의무 준수 목적 등</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: '연 <mark class="n">1회</mark> 이상'을 <strong>'3년마다'</strong>로 바꾸면 <strong>X</strong> / 이 제도는 <strong>개인정보 보호법(제20조의2)</strong>이지 신용정보법이 아니다</p>
+<h4>11-5. 정보통신망법 보강</h4>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>제도</th><th>내용</th></tr></thead><tbody><tr><td><strong>본인확인기관 지정</strong></td><td><strong>방송미디어통신위원회</strong>가 지정(제23조의3, 2025.10.1 개정 — 종전 방송통신위원회). 주민등록번호 <strong>대체수단</strong> 개발·제공·관리 업무</td></tr><tr><td>온라인 명예훼손 <strong>분쟁조정</strong></td><td>정보통신망법 <strong>제44조의18 분쟁조정부</strong>에 신청(제44조의20). 게시자 <strong>정보 제공청구</strong>도 분쟁조정부를 통해(제44조의6)</td></tr><tr><td>광고성 정보</td><td>영리목적 광고성 정보 <strong>수신동의 여부 2년마다</strong> 확인</td></tr></tbody></table></div>
+<p class="callout warn">⚠️ 함정: 본인확인기관 지정 주체를 <strong>보호위원회</strong>로 바꾸면 <strong>X</strong> (방송미디어통신위원회)</p>
+</section>
+<section class="jpgrp" id="jp-12">
+<h3>12. 시험장 직전 1분 점검 — 지엽 함정 20</h3>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>헷갈리는 것</th><th>정답</th></tr></thead><tbody><tr><td>GDPR 상위 제재금 위반</td><td>기본원칙·동의·정보주체 권리·국외 이전 (<mark class="n">4%</mark>)</td></tr><tr><td>GDPR 하위 제재금 위반</td><td>처리활동 기록(제30조)·DPO·영향평가 (<mark class="n">2%</mark>)</td></tr><tr><td>GDPR DPO 지정 기준</td><td>공공기관(법원 제외)·대규모 모니터링·민감·범죄경력 대규모 (<strong>매출 기준 없음</strong>)</td></tr><tr><td>APEC에만 있는 원칙</td><td><strong>위해방지 · 고지 · 선택</strong></td></tr><tr><td>ISO 29100</td><td>프라이버시 <strong>프레임워크 · 11원칙</strong> (법정 강제 인증 아님)</td></tr><tr><td>ISO 27701</td><td>PIMS · 27001의 <strong>확장</strong> · <strong>단독 취득 불가</strong></td></tr><tr><td>가치산정 설문 기법</td><td><strong>CVM</strong> (WTP·WTA)</td></tr><tr><td>분쟁조정위 임기</td><td><strong><mark class="n">2년</mark> · 1차 연임</strong></td></tr><tr><td>파일 등록 예외</td><td>국가안전·범죄수사·내부업무·비밀분류·일회성 (<strong>인원수 예외 없음</strong>)</td></tr><tr><td>PIA 숫자</td><td><strong><mark class="n">5만</mark></strong>(민감·고유식별) / <strong><mark class="n">50만</mark></strong>(연계) / <strong><mark class="n">100만</mark></strong>(일반)</td></tr><tr><td>반출심사위원회</td><td><strong>외부 전문가 과반수</strong> 필수</td></tr><tr><td>위치정보법 통보</td><td>즉시 통보 원칙, 동의 시 <strong><mark class="n">30일</mark> 범위 일괄 통보</strong></td></tr><tr><td>"혼자 있을 권리"</td><td><strong>1890 워렌 &amp; 브랜다이스</strong> (웨스틴 아님)</td></tr><tr><td>PbD 7원칙</td><td><strong>앤 카부키안</strong> · 4번은 <strong>긍정적 합</strong>(제로섬 배제)</td></tr><tr><td>PET 짝 맞추기</td><td><strong>동형암호</strong>=암호화 상태 연산 / <strong>차분프라이버시</strong>=노이즈</td></tr><tr><td>보호위원회</td><td>위원 <strong><mark class="n">9명</mark></strong>(상임 2+비상임 7) · 임기 <strong><mark class="n">3년</mark></strong> · 1차 연임</td></tr><tr><td>집단분쟁조정 인원</td><td><strong><mark class="n">50명</mark> 이상</strong> (시행령 제52조) + 쟁점 공통</td></tr><tr><td>단체소송 청구</td><td><strong>금지·중지뿐</strong> (손해배상 청구 불가)</td></tr><tr><td>손해배상 보장 대상</td><td>매출 <strong><mark class="n">10억</mark></strong> 이상 <strong>그리고</strong> 일일평균 <strong><mark class="n">1만 명</mark></strong> 이상</td></tr><tr><td>PIA 실시 주체</td><td>공공기관은 <strong>평가기관에 의뢰</strong> (자체 수행 불가)</td></tr></tbody></table></div>
+</section>
+</section>
+</main>
+
 <main id="numbersView" class="view" hidden>
 <section class="numpanel">
 <div class="sec-head"><h1>🔢 숫자 암기</h1><div class="sub">2026.7 · 9 개정 반영 핵심 숫자 107개 · 오디오 99개 3회 반복 + 지엽 보강 8개(화면 전용)</div></div>
@@ -900,7 +976,7 @@ main.view{padding-top:8px}
 <button class="rbtn" data-round="5" aria-pressed="false"><b>5회차</b><span>본인 채점 12/15 (80.0점)</span></button>
 <button class="rbtn" data-round="6" aria-pressed="false"><b>6회차</b><span>본인 채점 13/15 (86.7점)</span></button>
 <button class="rbtn" data-round="7" aria-pressed="false"><b>7회차</b><span>본인 채점 15/15 (100점)</span></button>
-<button class="rbtn" data-round="8" aria-pressed="false"><b>8회차</b><span>미채점 · 실제 범위 지엽 15문항</span></button>
+<button class="rbtn" data-round="8" aria-pressed="false"><b>8회차</b><span>본인 채점 11/15 (73.3점)</span></button>
 </div>
 <p class="hint">회차를 고르고 1~5번 선지를 탭하면 바로 채점됩니다. 틀리면 정답이 표시되고 해설이 열립니다. 진행 상황은 이 기기에 저장됩니다.</p>
 <section class="round" id="round-1" data-round="1" hidden>
@@ -2528,7 +2604,7 @@ main.view{padding-top:8px}
 
 <footer>
   CPPG 개인정보관리사 완전판 총정리 · 2026 개정 반영 · 개인 학습용 페이지<br>
-  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리 · 모의고사 1~8회차 120문항 수록
+  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리(음성 1회 완독) · 모의고사 1~8회차 120문항 수록
 </footer>
 
 <audio id="audio" preload="metadata" playsinline></audio>
@@ -2935,9 +3011,10 @@ main.view{padding-top:8px}
 
   /* ---------- views ---------- */
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var views = { summary: $('content'), numbers: $('numbersView'), exam: $('examView') };
+  var views = { summary: $('content'), jipeop: $('jipeopView'), numbers: $('numbersView'), exam: $('examView') };
   var mainAudio = $('audio');
   var numAudio = $('numAudio');
+  var jpAudio = $('jpAudio');
   function setView(v, noScroll){
     if (!views[v]) v = 'summary';
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== v); });
@@ -2945,12 +3022,16 @@ main.view{padding-top:8px}
     $('summaryBar').hidden = (v !== 'summary');
     if (v !== 'summary' && mainAudio && !mainAudio.paused) mainAudio.pause();
     if (v !== 'numbers' && numAudio && !numAudio.paused) numAudio.pause();
+    if (v !== 'jipeop' && jpAudio && !jpAudio.paused) jpAudio.pause();
     store.set('cppg-view', v);
     document.documentElement.style.setProperty('--ph', Math.round($('player').getBoundingClientRect().height + 8) + 'px');
     if (!noScroll) window.scrollTo({ top: 0, behavior: 'auto' });
   }
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ setView(t.dataset.view); });
+  });
+  document.querySelectorAll('#jumpChips button[data-view]').forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.dataset.view); });
   });
 
   /* ---------- numbers audio ---------- */
@@ -3031,6 +3112,88 @@ main.view{padding-top:8px}
       var t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
       e.preventDefault(); e.stopPropagation(); toggleNum();
+    }
+  }, true);
+
+  /* ---------- jipeop audio (지엽 탭) ---------- */
+  var jPlay = $('jPlay'), jSeek = $('jSeek'), jCur = $('jCur'), jDur = $('jDur'), jRate = $('jRate'), jState = $('jState');
+  var jStateData = { rate: 1, pos: 0 };
+  var savedJ = store.get('cppg-jp-v1', null);
+  if (savedJ && typeof savedJ === 'object') {
+    if (NRATES.indexOf(savedJ.rate) >= 0) jStateData.rate = savedJ.rate;
+    if (isFinite(savedJ.pos) && savedJ.pos > 0) jStateData.pos = savedJ.pos;
+  }
+  var pendingJ = jStateData.pos, lastJSave = 0;
+  function saveJ(){ store.set('cppg-jp-v1', jStateData); }
+  function setJIcon(playing){
+    jPlay.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    jPlay.setAttribute('aria-label', playing ? '지엽 총정리 음성 일시정지' : '지엽 총정리 음성 재생');
+    jState.textContent = playing ? '재생 중' : '대기';
+  }
+  function applyJRate(){ jRate.textContent = (jStateData.rate === 1 ? '1.0' : String(jStateData.rate)) + 'x'; }
+  function jpMeta(){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'CPPG 지엽 총정리 1회 완독', artist: '요약본 밖 핵심 지엽 11개 섹션', album: '2026 개정 반영',
+        artwork: [ {src:'icon-192.png', sizes:'192x192', type:'image/png'}, {src:'icon-512.png', sizes:'512x512', type:'image/png'} ]
+      });
+    } catch(e){}
+  }
+  function toggleJp(){
+    if (jpAudio.paused) {
+      jpMeta();
+      var p = jpAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    } else jpAudio.pause();
+  }
+  jPlay.addEventListener('click', toggleJp);
+  jpAudio.addEventListener('loadedmetadata', function(){
+    jDur.textContent = fmt(jpAudio.duration);
+    if (pendingJ > 0 && isFinite(jpAudio.duration) && pendingJ < jpAudio.duration - 2) {
+      try { jpAudio.currentTime = pendingJ; } catch(e){}
+    }
+    pendingJ = 0;
+    jCur.textContent = fmt(jpAudio.currentTime);
+  });
+  jpAudio.addEventListener('timeupdate', function(){
+    var d = jpAudio.duration || 0;
+    if (d) jSeek.value = Math.round((jpAudio.currentTime / d) * 1000);
+    jCur.textContent = fmt(jpAudio.currentTime);
+    var now = Date.now();
+    if (now - lastJSave > 5000) { lastJSave = now; jStateData.pos = jpAudio.currentTime || 0; saveJ(); }
+  });
+  jpAudio.addEventListener('play', function(){ setJIcon(true); jpMeta(); });
+  jpAudio.addEventListener('pause', function(){ setJIcon(false); jStateData.pos = jpAudio.currentTime || 0; saveJ(); });
+  jpAudio.addEventListener('ended', function(){ setJIcon(false); jStateData.pos = 0; jSeek.value = 0; saveJ(); });
+  jSeek.addEventListener('input', function(){
+    var d = jpAudio.duration || 0;
+    if (d) jCur.textContent = fmt((jSeek.value / 1000) * d);
+  });
+  jSeek.addEventListener('change', function(){
+    var d = jpAudio.duration || 0;
+    if (d) { jpAudio.currentTime = (jSeek.value / 1000) * d; jStateData.pos = jpAudio.currentTime; saveJ(); }
+  });
+  jRate.addEventListener('click', function(){
+    var i = NRATES.indexOf(jStateData.rate);
+    jStateData.rate = NRATES[(i + 1) % NRATES.length];
+    jpAudio.playbackRate = jStateData.rate;
+    applyJRate(); saveJ();
+  });
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('seekbackward', function(){ jpAudio.currentTime = Math.max(0, jpAudio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function(){ jpAudio.currentTime = Math.min(jpAudio.duration || 0, jpAudio.currentTime + 15); });
+    } catch(e){}
+  }
+  applyJRate();
+  jpAudio.playbackRate = jStateData.rate;
+  setJIcon(false);
+  document.addEventListener('keydown', function(e){
+    if (!views.jipeop.hidden && e.code === 'Space') {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      e.preventDefault(); e.stopPropagation(); toggleJp();
     }
   }, true);
 
