@@ -283,6 +283,7 @@ main.view{padding-top:8px}
 .sec-head h1{font-size:1.45em;margin:6px 0 4px;letter-spacing:-.01em}
 .sec-head .sub{color:var(--muted);font-size:.82em;margin-bottom:12px}
 .nplayer{
+  position:sticky;top:calc(var(--ph) - 4px);z-index:35;
   display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
   border-radius:16px;padding:10px 12px;box-shadow:var(--shadow)
 }
@@ -291,8 +292,12 @@ main.view{padding-top:8px}
 .ntitle{font-size:13px;font-weight:800;margin-bottom:1px}
 .nbadge{font-size:10.5px;font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:1px 7px;margin-left:4px}
 .nseek{width:100%;height:22px}
-.ntime{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:-2px}
+.ntime-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:-2px}
+.ntime{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ntime b{color:var(--fg)}
+.nskip{display:flex;gap:4px;align-items:center}
+.nskip-btn{padding:2px 7px;font-size:11px;font-weight:800;border-radius:8px;line-height:1.4}
+#jipeopView h3,#jipeopView h4,.numitem{scroll-margin-top:calc(var(--ph) + 115px)}
 .nrate{height:38px;flex:0 0 auto}
 .nhint{margin:9px 2px 0}
 .numtools{
@@ -389,7 +394,7 @@ main.view{padding-top:8px}
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-03 23:25 KST</b> · 지엽 전용 탭·음성 · 음성 맞춤 자동 스크롤</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-04 08:10 KST</b> · 지엽·숫자 상단 고정 플레이어 · ±15초</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -693,7 +698,13 @@ main.view{padding-top:8px}
   <div class="nmid">
     <div class="ntitle">지엽 총정리 1회 완독 <span class="nbadge" id="jState">대기</span> <button type="button" class="follow-btn" id="jFollow" aria-pressed="true">🔄 따라가기 ON</button></div>
     <input id="jSeek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="지엽 총정리 재생 위치">
-    <div class="ntime"><b id="jCur">0:00</b> / <span id="jDur">0:00</span></div>
+    <div class="ntime-row">
+      <div class="ntime"><b id="jCur">0:00</b> / <span id="jDur">0:00</span></div>
+      <div class="nskip">
+        <button type="button" class="mini nskip-btn" id="jBack15" aria-label="15초 뒤로">−15초</button>
+        <button type="button" class="mini nskip-btn" id="jFwd15" aria-label="15초 앞으로">+15초</button>
+      </div>
+    </div>
   </div>
   <button class="pill nrate" id="jRate" aria-label="지엽 총정리 배속">1.0x</button>
 </div>
@@ -852,7 +863,13 @@ main.view{padding-top:8px}
   <div class="nmid">
     <div class="ntitle">숫자 암기 3회 반복 <span class="nbadge" id="nState">대기</span> <button type="button" class="follow-btn" id="nFollow" aria-pressed="true">🔄 따라가기 ON</button></div>
     <input id="nSeek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="숫자 암기 재생 위치">
-    <div class="ntime"><b id="nCur">0:00</b> / <span id="nDur">0:00</span></div>
+    <div class="ntime-row">
+      <div class="ntime"><b id="nCur">0:00</b> / <span id="nDur">0:00</span></div>
+      <div class="nskip">
+        <button type="button" class="mini nskip-btn" id="nBack15" aria-label="15초 뒤로">−15초</button>
+        <button type="button" class="mini nskip-btn" id="nFwd15" aria-label="15초 앞으로">+15초</button>
+      </div>
+    </div>
   </div>
   <button class="pill nrate" id="nRate" aria-label="숫자 암기 배속">1.0x</button>
 </div>
@@ -3123,6 +3140,16 @@ main.view{padding-top:8px}
     numAudio.playbackRate = nStateData.rate;
     applyNRate(); saveNum();
   });
+  var nBack15 = $('nBack15'), nFwd15 = $('nFwd15');
+  if (nBack15) nBack15.addEventListener('click', function(){
+    numAudio.currentTime = Math.max(0, (numAudio.currentTime || 0) - 15);
+    nStateData.pos = numAudio.currentTime; saveNum();
+  });
+  if (nFwd15) nFwd15.addEventListener('click', function(){
+    var d = numAudio.duration || 0;
+    numAudio.currentTime = d ? Math.min(d, (numAudio.currentTime || 0) + 15) : (numAudio.currentTime || 0) + 15;
+    nStateData.pos = numAudio.currentTime; saveNum();
+  });
   if ('mediaSession' in navigator) {
     try {
       navigator.mediaSession.setActionHandler('play', function(){ var p = numAudio.play(); if (p && p.catch) p.catch(function(){}); });
@@ -3207,6 +3234,16 @@ main.view{padding-top:8px}
     jStateData.rate = NRATES[(i + 1) % NRATES.length];
     jpAudio.playbackRate = jStateData.rate;
     applyJRate(); saveJ();
+  });
+  var jBack15 = $('jBack15'), jFwd15 = $('jFwd15');
+  if (jBack15) jBack15.addEventListener('click', function(){
+    jpAudio.currentTime = Math.max(0, (jpAudio.currentTime || 0) - 15);
+    jStateData.pos = jpAudio.currentTime; saveJ();
+  });
+  if (jFwd15) jFwd15.addEventListener('click', function(){
+    var d = jpAudio.duration || 0;
+    jpAudio.currentTime = d ? Math.min(d, (jpAudio.currentTime || 0) + 15) : (jpAudio.currentTime || 0) + 15;
+    jStateData.pos = jpAudio.currentTime; saveJ();
   });
   if ('mediaSession' in navigator) {
     try {
