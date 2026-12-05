@@ -307,7 +307,7 @@ main.view{padding-top:8px}
 #jipeopView h3,#jipeopView h4,.numitem{scroll-margin-top:calc(var(--ph) + 115px)}
 #jipeop2View .jb-item{scroll-margin-top:calc(var(--ph) + 118px)}
 
-/* ---------- 💎 지엽중지엽 ---------- */
+/* ---------- 💎 지엽of지엽 ---------- */
 #jipeop2View h2.chapter-h{font-size:1.32em;background:linear-gradient(135deg,#5b34c4,#7a4ee0);box-shadow:0 6px 18px rgba(91,52,196,.24)}
 [data-theme="dark"] #jipeop2View h2.chapter-h{background:linear-gradient(135deg,#2c1f4d,#3b2a63);color:#e6dcff;box-shadow:none}
 .jb-lead{margin:2px 2px 10px}
@@ -418,11 +418,11 @@ main.view{padding-top:8px}
     <div class="row tabs" role="tablist" aria-label="학습 화면">
       <button class="tab" data-view="summary" aria-pressed="true" role="tab">📖 총정리</button>
       <button class="tab" data-view="jipeop" aria-pressed="false" role="tab">📌 지엽</button>
-      <button class="tab" data-view="jipeop2" aria-pressed="false" role="tab">💎 지엽중지엽</button>
+      <button class="tab" data-view="jipeop2" aria-pressed="false" role="tab">💎 지엽of지엽</button>
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-05 11:35 KST</b> · 💎 지엽중지엽 추가</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-05 14:25 KST</b> · 💎 지엽of지엽 탭 이름 변경</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -457,7 +457,7 @@ main.view{padding-top:8px}
         <div class="plabel">바로가기</div>
         <div class="chips" id="jumpChips">
           <button data-view="jipeop">지엽 총정리</button>
-          <button data-view="jipeop2">💎 지엽 of 지엽</button>
+          <button data-view="jipeop2">💎 지엽of지엽</button>
           <button data-target="subj-1">1과목</button>
           <button data-target="s2-1">2과목 전반</button>
           <button data-target="s2-7">2과목 후반</button>
@@ -2678,15 +2678,15 @@ main.view{padding-top:8px}
 
 <main id="jipeop2View" class="view" hidden>
 <section class="chapter jipeop" id="jipeop2" data-chapter="jp2">
-<h2 class="chapter-h">💎 지엽 of 지엽 — 교과서 밖 구석 지엽</h2>
+<h2 class="chapter-h">💎 지엽of지엽 — 교과서 밖 구석 지엽</h2>
 <p class="hint jp-lead">📌 지엽 탭에서 한 번 훑은 뒤, 실제 시험에서 <b>한두 문제씩 툭 튀어나오는 조문 구석</b>만 다시 모았습니다. <b>ISMS-P 분야별 개수 · 가명결합 반출심사 · 안전조치 고시 예외 · 공공시스템 · CCTV 벌칙 · 해외법 · 보호수준 평가/파일 등록 · 타법</b> 8개 섹션, 항목 <b>63개</b>. 각 항목은 <b>풀문장 2회 반복</b>으로 읽습니다.</p>
 
 <div class="nplayer jplayer" id="k2player">
   <audio id="k2Audio" preload="metadata" playsinline src="audio/jipeop2.mp3"></audio>
-  <button class="play nplay" id="k2Play" aria-label="지엽중지엽 음성 재생"></button>
+  <button class="play nplay" id="k2Play" aria-label="지엽of지엽 음성 재생"></button>
   <div class="nmid">
-    <div class="ntitle">지엽 of 지엽 1회 완독 <span class="nbadge" id="k2State">대기</span> <button type="button" class="follow-btn" id="k2Follow" aria-pressed="true">🔄 따라가기 ON</button></div>
-    <input id="k2Seek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="지엽중지엽 재생 위치">
+    <div class="ntitle">지엽of지엽 1회 완독 <span class="nbadge" id="k2State">대기</span> <button type="button" class="follow-btn" id="k2Follow" aria-pressed="true">🔄 따라가기 ON</button></div>
+    <input id="k2Seek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="지엽of지엽 재생 위치">
     <div class="ntime-row">
       <div class="ntime"><b id="k2Cur">0:00</b> / <span id="k2Dur">0:00</span></div>
       <div class="nskip">
@@ -2695,7 +2695,7 @@ main.view{padding-top:8px}
       </div>
     </div>
   </div>
-  <button class="pill nrate" id="k2Rate" aria-label="지엽중지엽 배속">1.0x</button>
+  <button class="pill nrate" id="k2Rate" aria-label="지엽of지엽 배속">1.0x</button>
 </div>
 <p class="hint nhint">항목마다 <b>🔊</b>를 누르면 그 항목부터 바로 재생됩니다. 화면을 꺼도·다른 앱을 켜도 계속 재생됩니다.</p>
 
@@ -3081,7 +3081,7 @@ main.view{padding-top:8px}
 </section>
 
 <div class="jb-extra">
-<h3 class="jb-h">🧷 시험장 1분 점검 — 지엽중지엽 함정 12</h3>
+<h3 class="jb-h">🧷 시험장 1분 점검 — 지엽of지엽 함정 12</h3>
 <div class="table-wrap"><table class="two numtbl"><thead><tr><th>헷갈리는 것</th><th>정답</th></tr></thead><tbody>
 <tr><td>ISMS-P 3영역 개수</td><td>16 + 64 + 21 = <mark class="n">101</mark> (ISMS 80)</td></tr>
 <tr><td>가장 많은 보호대책 분야</td><td>2.10 시스템·서비스 보안관리 <mark class="n">9</mark>개</td></tr>
@@ -3102,7 +3102,7 @@ main.view{padding-top:8px}
 
 <footer>
   CPPG 개인정보관리사 완전판 총정리 · 2026 개정 반영 · 개인 학습용 페이지<br>
-  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리(음성 1회 완독) · 💎 지엽 of 지엽(항목별 2회 반복) · 모의고사 1~8회차 120문항 수록
+  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리(음성 1회 완독) · 💎 지엽of지엽(항목별 2회 반복) · 모의고사 1~8회차 120문항 수록
 </footer>
 
 <audio id="audio" preload="metadata" playsinline></audio>
@@ -3720,7 +3720,7 @@ main.view{padding-top:8px}
     }
   }, true);
 
-  /* ---------- jipeop2 audio (💎 지엽중지엽) ---------- */
+  /* ---------- jipeop2 audio (💎 지엽of지엽) ---------- */
   var k2Play = $('k2Play'), k2Seek = $('k2Seek'), k2Cur = $('k2Cur'), k2Dur = $('k2Dur'), k2Rate = $('k2Rate'), k2State = $('k2State');
   var k2StateData = { rate: 1, pos: 0 };
   var savedK2 = store.get('cppg-k2-v1', null);
@@ -3732,7 +3732,7 @@ main.view{padding-top:8px}
   function saveK2(){ store.set('cppg-k2-v1', k2StateData); }
   function setK2Icon(playing){
     k2Play.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-    k2Play.setAttribute('aria-label', playing ? '지엽중지엽 음성 일시정지' : '지엽중지엽 음성 재생');
+    k2Play.setAttribute('aria-label', playing ? '지엽of지엽 음성 일시정지' : '지엽of지엽 음성 재생');
     k2State.textContent = playing ? '재생 중' : '대기';
   }
   function applyK2Rate(){ k2Rate.textContent = (k2StateData.rate === 1 ? '1.0' : String(k2StateData.rate)) + 'x'; }
@@ -3740,7 +3740,7 @@ main.view{padding-top:8px}
     if (!('mediaSession' in navigator)) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: 'CPPG 지엽 of 지엽 — 구석 지엽 완독', artist: 'ISMS-P·가명결합·안전조치·CCTV·해외법·타법 8개 섹션', album: '2026 개정 반영',
+        title: 'CPPG 지엽of지엽 — 구석 지엽 완독', artist: 'ISMS-P·가명결합·안전조치·CCTV·해외법·타법 8개 섹션', album: '2026 개정 반영',
         artwork: [ {src:'icon-192.png', sizes:'192x192', type:'image/png'}, {src:'icon-512.png', sizes:'512x512', type:'image/png'} ]
       });
     } catch(e){}
