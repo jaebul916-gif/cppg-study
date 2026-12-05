@@ -325,6 +325,13 @@ main.view{padding-top:8px}
 .jb-intro{border-style:dashed}
 .jb-extra{margin:26px 0 10px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .jb-extra .jb-h{margin-top:0}
+/* ---------- ⚡ 시험장 직전 6대 핵심 비교표 ---------- */
+.jp-cram{margin:16px 0 6px;padding:11px 10px 7px;border-radius:16px;background:var(--star-bg);border:1px solid var(--star-line);box-shadow:0 2px 10px rgba(109,63,212,.08)}
+[data-theme="dark"] .jp-cram{box-shadow:none}
+.jp-cram>h3.jb-h{margin:0 0 6px;padding:3px 2px 3px 10px;background:transparent;border:0;border-left:4px solid var(--star);border-radius:0;font-size:1.06em;color:var(--star)}
+.jp-cram>.jb-lead{margin:0 0 8px}
+.jp-cram .jb-item{padding:9px 10px 11px}
+.jp-cram .jb-q{font-size:.95em}
 .nrate{height:38px;flex:0 0 auto}
 .nhint{margin:9px 2px 0}
 .numtools{
@@ -422,7 +429,7 @@ main.view{padding-top:8px}
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-05 14:20 KST</b> · 💎 지엽of지엽 탭 이름 변경</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-05 19:51 KST</b> · ⚡ 지엽of지엽 상단 6대 핵심 비교표 추가</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -2679,7 +2686,7 @@ main.view{padding-top:8px}
 <main id="jipeop2View" class="view" hidden>
 <section class="chapter jipeop" id="jipeop2" data-chapter="jp2">
 <h2 class="chapter-h">💎 지엽of지엽 — 교과서 밖 구석 지엽</h2>
-<p class="hint jp-lead">📌 지엽 탭에서 한 번 훑은 뒤, 실제 시험에서 <b>한두 문제씩 툭 튀어나오는 조문 구석</b>만 다시 모았습니다. <b>ISMS-P 분야별 개수 · 가명결합 반출심사 · 안전조치 고시 예외 · 공공시스템 · CCTV 벌칙 · 해외법 · 보호수준 평가/파일 등록 · 타법</b> 8개 섹션, 항목 <b>63개</b>. 각 항목은 <b>풀문장 2회 반복</b>으로 읽습니다.</p>
+<p class="hint jp-lead">📌 지엽 탭에서 한 번 훑은 뒤, 실제 시험에서 <b>한두 문제씩 툭 튀어나오는 조문 구석</b>만 다시 모았습니다. <b>ISMS-P 분야별 개수 · 가명결합 반출심사 · 안전조치 고시 예외 · 공공시스템 · CCTV 벌칙 · 해외법 · 보호수준 평가/파일 등록 · 타법</b> 8개 섹션, 항목 <b>63개</b>. 각 항목은 <b>풀문장 2회 반복</b>으로 읽습니다. 맨 위 <b>⚡ 6대 핵심 비교표</b>는 음성 없이 눈으로만 훑는 표입니다.</p>
 
 <div class="nplayer jplayer" id="k2player">
   <audio id="k2Audio" preload="metadata" playsinline src="audio/jipeop2.mp3"></audio>
@@ -2698,6 +2705,88 @@ main.view{padding-top:8px}
   <button class="pill nrate" id="k2Rate" aria-label="지엽of지엽 배속">1.0x</button>
 </div>
 <p class="hint nhint">항목마다 <b>🔊</b>를 누르면 그 항목부터 바로 재생됩니다. 화면을 꺼도·다른 앱을 켜도 계속 재생됩니다.</p>
+
+<section class="jpgrp jp-cram" id="jb-cram">
+<h3 class="jb-h">⚡ 시험장 직전 6대 핵심 비교표</h3>
+<p class="hint jb-lead">시험지 넘기기 전 <b>5분</b>에 눈으로만 훑는 표입니다. 음성 강의와 분리돼 있어(<b>🔊 없음</b>) <b>재생 위치·따라가기는 그대로</b> 동작합니다.</p>
+
+<div class="jb-item" id="jb-c-1">
+<p class="jb-q">1. OECD 8원칙 vs APEC 9원칙</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>구분</th><th>해당 원칙</th><th>시험 포인트</th></tr></thead><tbody>
+<tr><td><strong>둘 다</strong> (5)</td><td>수집제한 · 정보정확성 · 안전확보 · 접근/참여(접근 및 정정) · <strong>책임성(Accountability)</strong></td><td>이 5개를 ‘한쪽에만’으로 돌려 놓으면 X</td></tr>
+<tr><td><strong>APEC에만</strong> (3)</td><td><strong>사전 예방(피해 예방, Preventing Harm)</strong> · <strong>선택(Choice)</strong> · <strong>통지(Notice)</strong></td><td>‘위해방지 · 선택 · 고지’가 나오면 APEC</td></tr>
+<tr><td><strong>OECD에만</strong> (3)</td><td>목적명시 · 이용제한 · <strong>공개</strong></td><td>APEC은 목적명시+이용제한을 <strong>이용(Uses)</strong> 하나로 묶고, 공개는 <strong>통지</strong>로 부른다</td></tr>
+</tbody></table></div>
+<ul><li>OECD <strong><mark class="n">8</mark></strong> = 공통 5 + OECD에만 3 / APEC <strong><mark class="n">9</mark></strong> = 공통 5 + APEC에만 3 + <strong>이용(Uses)</strong> 1. ‘APEC에만 있는 것’을 물으면 <strong>사전 예방 · 선택 · 통지</strong> 세 개만 고른다.</li></ul>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>국외 이전 인증</th><th>내용</th></tr></thead><tbody>
+<tr><td><strong>APEC CBPR</strong></td><td>아태 회원국 기업 간 국경 간 이전 <strong>자율 인증</strong> — 국내법상 국외 이전 근거를 자동으로 대신하지는 않는다</td></tr>
+<tr><td><strong>Global CBPR</strong></td><td>APEC을 넘어 <strong>비APEC 국가도 참여</strong>하는 글로벌 인증, <strong><mark class="n">2025.6</mark> 운영 시작</strong>(국내 2025.6.2)</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="jb-item" id="jb-c-2">
+<p class="jb-q">2. 보호위 vs 분쟁조정위 vs 단체소송</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>항목</th><th>보호위원회</th><th>분쟁조정위</th><th>단체소송</th></tr></thead><tbody>
+<tr><td>인원</td><td>위원장·부위원장 포함 <strong><mark class="n">9명</mark></strong></td><td><strong><mark class="n">30명</mark> 이내</strong></td><td>—</td></tr>
+<tr><td>임기</td><td><strong><mark class="n">3년</mark></strong> · 1회 연임 가능</td><td><strong><mark class="n">2년</mark></strong> · 1차 연임</td><td>—</td></tr>
+<tr><td>할 수 있는 것</td><td>심의·의결, 과징금·과태료</td><td><strong><mark class="n">15일</mark> 이내</strong> 미응답 = <strong>수락 간주</strong>(재판상 화해 효력)</td><td><strong>금지·중지</strong>만 — 손해배상 불가</td></tr>
+<tr><td>공공기관</td><td>—</td><td><strong>참여 의무 있음</strong>(공공기관 분쟁도 대상)</td><td>—</td></tr>
+<tr><td>피해자</td><td>—</td><td>—</td><td><strong>개별 서면 위임 불필요</strong></td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong><mark class="n">9명</mark>·<mark class="n">3년</mark>(보호위) ↔ <mark class="n">30명</mark> 이내·<mark class="n">2년</mark>(분쟁조정위)</strong>를 뒤집는 것이 가장 흔한 함정. <strong>단체소송으로 손해배상</strong>을 청구하면 X — 손배가 되는 쪽은 <strong>집단분쟁조정(피해자 50명 이상)</strong>이다.</p>
+</div>
+
+<div class="jb-item" id="jb-c-3">
+<p class="jb-q">3. PET vs PbD · PET 6종 · 비식별 3모델</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>한 줄 정의</th></tr></thead><tbody>
+<tr><td><strong>PET</strong>(프라이버시 강화기술)</td><td>프라이버시를 지키는 <strong>기술 자체</strong> — 동형암호·차분프라이버시처럼 이름 붙은 개별 기술</td></tr>
+<tr><td><strong>PbD</strong>(프라이버시 by Design)</td><td><strong>기본값 보호</strong> + 수집부터 파기까지 <strong>전 주기 7대 설계 원칙</strong>(앤 카부키안) — 기술이 아니라 <strong>설계 방식·원칙</strong></td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>PET 6종</th><th>핵심 한 줄</th></tr></thead><tbody>
+<tr><td><strong>동형암호</strong>(HE)</td><td><strong>암호화한 상태 그대로</strong> 연산</td></tr>
+<tr><td><strong>차분프라이버시</strong>(DP)</td><td>결과에 <strong>노이즈</strong>를 더해 특정 개인을 알아볼 수 없게</td></tr>
+<tr><td><strong>영지식증명</strong>(ZKP)</td><td>실제 값은 <strong>비공개</strong>, 사실만 증명</td></tr>
+<tr><td><strong>다자간 안전계산</strong>(MPC)</td><td>데이터를 서로 공개하지 않고 <strong>공동 계산</strong></td></tr>
+<tr><td><strong>연합학습</strong>(FL)</td><td>원본은 각자 두고 <strong>모델 파라미터만 공유</strong></td></tr>
+<tr><td><strong>재현데이터</strong>(합성데이터)</td><td><strong>통계적 특성만 본뜬 가상 데이터</strong></td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>비식별 모델</th><th>기준</th><th>막는 것</th></tr></thead><tbody>
+<tr><td><strong>k-익명성</strong></td><td>동질집단이 최소 <strong><mark class="n">k</mark>개</strong></td><td>개인 특정(연결)</td></tr>
+<tr><td><strong>l-다양성</strong></td><td>민감속성 값이 서로 다른 것 최소 <strong><mark class="n">l</mark>개</strong></td><td>동질성·배경지식 공격</td></tr>
+<tr><td><strong>t-근접성</strong></td><td>분포 차이가 <strong><mark class="n">t</mark> 이하</strong></td><td>쏠림(편향) 공격</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="jb-item" id="jb-c-4">
+<p class="jb-q">4. 공공만 의무 vs 민간·공공 공통 vs 민간 특화</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>적용 대상</th><th>제도와 수치</th></tr></thead><tbody>
+<tr><td><strong>공공만</strong></td><td><strong>파일 등록</strong>(<mark class="n">60일</mark> 이내·예외 있음) · <strong>PIA</strong>(<mark class="n">5만</mark>/<mark class="n">50만</mark>/<mark class="n">100만</mark>, 개선 <mark class="n">1년</mark>) · <strong>보호수준 평가</strong>(개선권고 가능) · <strong>목적 외 이용·제공</strong>(<mark class="n">30일</mark> 이내·<mark class="n">10일</mark> 이상 공개) · <strong>고시 제3장 공공시스템</strong> 추가조치</td></tr>
+<tr><td><strong>민간·공공 공통</strong></td><td><strong>처리방침 공개 및 처리방침 적정성 평가(민간 포함)</strong> · <strong>분쟁조정 응할 의무</strong> · <strong>가명정보 결합·반출</strong>(반출심사위 <mark class="n">3명</mark> 이상) · <strong>유출 통지·신고 <mark class="n">72시간</mark></strong>(‘알게 된 때’) · <strong>안전성 확보조치</strong> · <strong>CPO 지정</strong>(연 매출 <mark class="n">1,800억</mark> 초과 등은 이사회 의결·<mark class="n">6개월</mark> 내 신고 등 강화)</td></tr>
+<tr><td><strong>민간 특화</strong></td><td><strong>영리목적 광고 수신동의</strong>(정보통신망법) — 매 <mark class="n">2년</mark> 확인 · 철회는 <mark class="n">14일</mark> 내 통지</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>파일 등록·PIA·보호수준 평가</strong>는 공공만인데 민간 의무로 돌리면 X. 반대로 <strong>처리방침 적정성 평가·분쟁조정·가명정보 반출·유출 72시간·CPO</strong>는 <strong>민간도 해당</strong>이다.</p>
+</div>
+
+<div class="jb-item" id="jb-c-5">
+<p class="jb-q">5. 개인정보 경제적 가치산정 — 성질 2 + 방법 4</p>
+<ul><li>기본 성질: <strong>비경합성</strong>(여럿이 함께 써도 줄지 않음) · <strong>비배제성</strong>(값을 내지 않는 사람도 배제하기 어려움)</li></ul>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>방법</th><th>무엇으로 계산</th><th>키워드</th></tr></thead><tbody>
+<tr><td><strong>조건부가치측정법</strong>(CVM)</td><td>설문조사로 <strong>WTP</strong>(지불의사)·<strong>WTA</strong>(수용의사) 추정</td><td>‘설문’ = CVM</td></tr>
+<tr><td><strong>시장가치법</strong></td><td>실제 <strong>거래가</strong>, 유출 후 <strong>주가 하락</strong> 등 시장 사례</td><td>‘거래가·주가’</td></tr>
+<tr><td><strong>비용접근법</strong>(원가접근법)</td><td>같은 정보를 다시 만들거나 대체하는 <strong>비용</strong></td><td>재생산원가·대체원가</td></tr>
+<tr><td><strong>소득접근법</strong>(수익접근법)</td><td>정보로 얻을 <strong>미래 수익</strong>의 현재가치(DCF)</td><td>‘미래 현금흐름’</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="jb-item" id="jb-c-6">
+<p class="jb-q">6. 해외 법제 핵심 비교</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>구분</th><th>핵심</th></tr></thead><tbody>
+<tr><td><strong>EU GDPR</strong></td><td><strong>포괄법</strong> · <strong>DPO</strong> · 유출 <strong><mark class="n">72시간</mark></strong> · 과징금 <strong><mark class="n">4%</mark> 또는 <mark class="n">2,000만</mark> 유로</strong>(일반 <mark class="n">2%</mark>·<mark class="n">1,000만</mark> 유로) · <strong>잊힐 권리·이동권</strong></td></tr>
+<tr><td><strong>미국</strong>(분야별·주별)</td><td><strong>HIPAA</strong>(의료) · <strong>COPPA</strong>(만 <mark class="n">13</mark>세 미만 아동) · <strong>CCPA/CPRA</strong>(캘리포니아 포괄법) · <strong>GLBA</strong>(금융) — 연방 통합법 없음</td></tr>
+<tr><td><strong>일본 APPI</strong></td><td>감독기구 <strong>PPC</strong>(개인정보보호위원회) · <strong>가명가공정보·익명가공정보</strong> 법제화</td></tr>
+</tbody></table></div>
+</div>
+</section>
 
 <div class="jb-item jb-intro" id="jb-0">
 <p class="jb-q">듣는 방법 — 항목마다 2회 반복 · 🔊로 항목 점프</p>
