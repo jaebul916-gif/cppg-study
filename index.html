@@ -279,6 +279,7 @@ footer a{color:var(--accent-ink)}
   cursor:pointer;-webkit-tap-highlight-color:transparent
 }
 .tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:440px){.tabs{flex-wrap:wrap}.tab{flex:1 1 30%}}
 @media (min-width:400px){.tab{font-size:12.5px;letter-spacing:-.02em;padding:8px 5px}}
 @media (min-width:720px){.tab{font-size:13px;padding:8px 8px}}
 .stamp{font-size:10.5px;color:var(--muted);text-align:center;margin:0 0 6px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
@@ -304,6 +305,25 @@ main.view{padding-top:8px}
 .nskip{display:flex;gap:4px;align-items:center}
 .nskip-btn{padding:2px 7px;font-size:11px;font-weight:800;border-radius:8px;line-height:1.4}
 #jipeopView h3,#jipeopView h4,.numitem{scroll-margin-top:calc(var(--ph) + 115px)}
+#jipeop2View .jb-item{scroll-margin-top:calc(var(--ph) + 118px)}
+
+/* ---------- 💎 지엽중지엽 ---------- */
+#jipeop2View h2.chapter-h{font-size:1.32em}
+.jb-lead{margin:2px 2px 10px}
+.jb-h{font-size:1.03em;margin:22px 0 6px;padding:9px 12px;border-radius:11px;background:var(--star-bg);color:var(--star);border:1px solid var(--star-line)}
+.jb-item{
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:10px 12px 12px;margin:8px 0;transition:border-color .18s,box-shadow .18s,background .18s
+}
+.jb-item.is-reading{border-color:var(--star-line);box-shadow:0 0 0 2px rgba(109,63,212,.16);background:rgba(109,63,212,.05)}
+[data-theme="dark"] .jb-item.is-reading{box-shadow:0 0 0 2px rgba(195,176,251,.22);background:rgba(195,176,251,.07)}
+.jb-q{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:.98em;font-weight:800;color:var(--accent-ink)}
+.jb-item .table-wrap{margin:6px 0}
+.jb-item ul,.jb-item ol{margin:6px 0}
+.jb-item .callout{margin:8px 0 0}
+.jb-intro{border-style:dashed}
+.jb-extra{margin:26px 0 10px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.jb-extra .jb-h{margin-top:0}
 .nrate{height:38px;flex:0 0 auto}
 .nhint{margin:9px 2px 0}
 .numtools{
@@ -397,10 +417,11 @@ main.view{padding-top:8px}
     <div class="row tabs" role="tablist" aria-label="학습 화면">
       <button class="tab" data-view="summary" aria-pressed="true" role="tab">📖 총정리</button>
       <button class="tab" data-view="jipeop" aria-pressed="false" role="tab">📌 지엽</button>
+      <button class="tab" data-view="jipeop2" aria-pressed="false" role="tab">💎 지엽중지엽</button>
       <button class="tab" data-view="numbers" aria-pressed="false" role="tab">🔢 숫자</button>
       <button class="tab" data-view="exam" aria-pressed="false" role="tab">📝 모의고사</button>
     </div>
-    <div class="stamp">최종 업데이트: <b>2026-12-04 08:32 KST</b> · 따라가기 상단 정렬</div>
+    <div class="stamp">최종 업데이트: <b>2026-12-05 12:05 KST</b> · 💎 지엽중지엽 추가</div>
     <div id="summaryBar">
     <div class="row parts">
       <button class="part" data-part="0" aria-pressed="true"><b>Part 1</b><span>1과목·2과목 전반</span></button>
@@ -435,6 +456,7 @@ main.view{padding-top:8px}
         <div class="plabel">바로가기</div>
         <div class="chips" id="jumpChips">
           <button data-view="jipeop">지엽 총정리</button>
+          <button data-view="jipeop2">💎 지엽 of 지엽</button>
           <button data-target="subj-1">1과목</button>
           <button data-target="s2-1">2과목 전반</button>
           <button data-target="s2-7">2과목 후반</button>
@@ -2652,9 +2674,434 @@ main.view{padding-top:8px}
 </section>
 </main>
 
+
+<main id="jipeop2View" class="view" hidden>
+<section class="chapter jipeop" id="jipeop2" data-chapter="jp2">
+<h2 class="chapter-h">💎 지엽 of 지엽 — 교과서 밖 구석 지엽</h2>
+<p class="hint jp-lead">📌 지엽 탭에서 한 번 훑은 뒤, 실제 시험에서 <b>한두 문제씩 툭 튀어나오는 조문 구석</b>만 다시 모았습니다. <b>ISMS-P 분야별 개수 · 가명결합 반출심사 · 안전조치 고시 예외 · 공공시스템 · CCTV 벌칙 · 해외법 · 보호수준 평가/파일 등록 · 타법</b> 8개 섹션, 항목 <b>63개</b>. 각 항목은 <b>풀문장 2회 반복</b>으로 읽습니다.</p>
+
+<div class="nplayer jplayer" id="k2player">
+  <audio id="k2Audio" preload="metadata" playsinline src="audio/jipeop2.mp3"></audio>
+  <button class="play nplay" id="k2Play" aria-label="지엽중지엽 음성 재생"></button>
+  <div class="nmid">
+    <div class="ntitle">지엽 of 지엽 1회 완독 <span class="nbadge" id="k2State">대기</span> <button type="button" class="follow-btn" id="k2Follow" aria-pressed="true">🔄 따라가기 ON</button></div>
+    <input id="k2Seek" class="nseek" type="range" min="0" max="1000" value="0" step="1" aria-label="지엽중지엽 재생 위치">
+    <div class="ntime-row">
+      <div class="ntime"><b id="k2Cur">0:00</b> / <span id="k2Dur">0:00</span></div>
+      <div class="nskip">
+        <button type="button" class="mini nskip-btn" id="k2Back15" aria-label="15초 뒤로">−15초</button>
+        <button type="button" class="mini nskip-btn" id="k2Fwd15" aria-label="15초 앞으로">+15초</button>
+      </div>
+    </div>
+  </div>
+  <button class="pill nrate" id="k2Rate" aria-label="지엽중지엽 배속">1.0x</button>
+</div>
+<p class="hint nhint">항목마다 <b>🔊</b>를 누르면 그 항목부터 바로 재생됩니다. 화면을 꺼도·다른 앱을 켜도 계속 재생됩니다.</p>
+
+<div class="jb-item jb-intro" id="jb-0">
+<p class="jb-q">듣는 방법 — 항목마다 2회 반복 · 🔊로 항목 점프</p>
+<p class="hint">전체 <b>약 38분</b> 한 번 완독입니다. ① 그냥 재생하면 위에서 아래로 따라가며 <b>🔄 따라가기</b>가 현재 항목을 화면 맨 위로 올립니다. ② 특정 항목만 다시 들을 때는 그 항목 제목 옆 <b>🔊</b>를 누르세요. ③ 스크롤해도 재생바는 상단에 붙어 있고, <b>−15초 / +15초</b>와 <b>배속</b>이 그대로 됩니다.</p>
+</div>
+
+<section class="jpgrp" id="jb-1">
+<h3 class="jb-h">1. ISMS-P 101개 해부 — 영역·분야·심사</h3>
+<p class="hint jb-lead">101을 16·64·21로만 외우면 3점은 나오지만, 분야별 개수와 심사 3종을 물으면 틀린다. 여기까지가 실제 기출.</p>
+<div class="jb-item" id="jb-1-1">
+<p class="jb-q">3영역 101개 (ISMS는 80개)</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>영역</th><th>개수</th><th>성격</th></tr></thead><tbody>
+<tr><td>1. 관리체계 수립 및 운영</td><td><strong><mark class="n">16</mark></strong></td><td>정책·위험관리·운영·점검의 <strong>라이프사이클</strong></td></tr>
+<tr><td>2. 보호대책 요구사항</td><td><strong><mark class="n">64</mark></strong></td><td>관리적·물리적·기술적 보호대책 <strong>12개 분야</strong></td></tr>
+<tr><td>3. 개인정보 처리단계별 요구사항</td><td><strong><mark class="n">21</mark></strong></td><td>수집~파기 <strong>생명주기</strong> + 권리보호, <strong>5개 분야</strong></td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>ISMS = 16 + 64 = 80개</strong>. 3영역 21개는 <strong>ISMS-P에만</strong> 적용된다.</p></div>
+<div class="jb-item" id="jb-1-2">
+<p class="jb-q">1영역 4분야 = 6·4·3·3</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>분야</th><th>개수</th></tr></thead><tbody>
+<tr><td>1.1 관리체계 기반 마련</td><td><strong><mark class="n">6</mark></strong></td></tr>
+<tr><td>1.2 위험 관리</td><td><strong><mark class="n">4</mark></strong></td></tr>
+<tr><td>1.3 관리체계 운영</td><td><strong><mark class="n">3</mark></strong></td></tr>
+<tr><td>1.4 관리체계 점검 및 개선</td><td><strong><mark class="n">3</mark></strong></td></tr>
+</tbody></table></div>
+<ul><li>1.2 위험관리 4개 = <strong>정보자산 식별 · 현황 및 흐름분석 · 위험 평가 · 보호대책 선정</strong></li></ul></div>
+<div class="jb-item" id="jb-1-3">
+<p class="jb-q">2영역 12분야 개수 (3·6·4·7·6·7·2·6·7·9·5·2)</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>분야</th><th>개</th><th>분야</th><th>개</th></tr></thead><tbody>
+<tr><td>2.1 정책·조직·자산 관리</td><td><mark class="n">3</mark></td><td>2.7 암호화 적용</td><td><mark class="n">2</mark></td></tr>
+<tr><td>2.2 인적 보안</td><td><mark class="n">6</mark></td><td>2.8 정보시스템 도입·개발 보안</td><td><mark class="n">6</mark></td></tr>
+<tr><td>2.3 외부자 보안</td><td><mark class="n">4</mark></td><td>2.9 시스템·서비스 운영관리</td><td><mark class="n">7</mark></td></tr>
+<tr><td>2.4 물리 보안</td><td><mark class="n">7</mark></td><td>2.10 시스템·서비스 보안관리</td><td><mark class="n">9</mark></td></tr>
+<tr><td>2.5 인증 및 권한관리</td><td><mark class="n">6</mark></td><td>2.11 사고 예방 및 대응</td><td><mark class="n">5</mark></td></tr>
+<tr><td>2.6 접근통제</td><td><mark class="n">7</mark></td><td>2.12 재해 복구</td><td><mark class="n">2</mark></td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: 가장 많은 분야는 <strong>2.10 시스템·서비스 보안관리 9개</strong>, 가장 적은 분야는 <strong>2.7 암호화 적용 · 2.12 재해 복구 각 2개</strong>.</p></div>
+<div class="jb-item" id="jb-1-4">
+<p class="jb-q">3영역 5분야 = 7·5·4·2·3</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>분야</th><th>개수</th></tr></thead><tbody>
+<tr><td>3.1 개인정보 수집 시 보호조치</td><td><strong><mark class="n">7</mark></strong></td></tr>
+<tr><td>3.2 개인정보 보유 및 이용 시 보호조치</td><td><strong><mark class="n">5</mark></strong></td></tr>
+<tr><td>3.3 개인정보 제공 시 보호조치</td><td><strong><mark class="n">4</mark></strong></td></tr>
+<tr><td>3.4 개인정보 파기 시 보호조치</td><td><strong><mark class="n">2</mark></strong></td></tr>
+<tr><td>3.5 정보주체 권리보호</td><td><strong><mark class="n">3</mark></strong></td></tr>
+</tbody></table></div>
+<ul><li>합계 <strong>7+5+4+2+3 = 21</strong> — 숫자표의 ‘수집7·보유5·제공4·파기2·권리3’과 같은 표다.</li></ul></div>
+<div class="jb-item" id="jb-1-5">
+<p class="jb-q">3.1 수집 단계 7항목 이름</p>
+<ol><li><strong>3.1.1</strong> 개인정보 수집·이용</li><li><strong>3.1.2</strong> 개인정보 수집 제한</li><li><strong>3.1.3</strong> 주민등록번호 처리 제한</li><li><strong>3.1.4</strong> 민감정보 및 고유식별정보의 처리 제한</li><li><strong>3.1.5</strong> 개인정보 간접수집</li><li><strong>3.1.6</strong> 영상정보처리기기 설치·운영</li><li><strong>3.1.7</strong> 마케팅 목적의 개인정보 수집·이용</li></ol>
+<p class="callout warn">⚠️ 함정: <strong>영상정보처리기기(CCTV)</strong>는 별도 영역이 아니라 <strong>3.1 수집 단계</strong>에 있다. 간접수집(3.1.5)도 수집 단계다.</p></div>
+<div class="jb-item" id="jb-1-6">
+<p class="jb-q">3.2~3.5 항목 이름 (보유5·제공4·파기2·권리3)</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>분야</th><th>항목</th></tr></thead><tbody>
+<tr><td><strong>3.2 보유·이용(5)</strong></td><td>3.2.1 현황관리 · 3.2.2 품질보장 · 3.2.3 이용자 단말기 접근 보호 · 3.2.4 목적 외 이용 및 제공 · 3.2.5 <strong>가명정보 처리</strong></td></tr>
+<tr><td><strong>3.3 제공(4)</strong></td><td>3.3.1 제3자 제공 · 3.3.2 처리 업무 위탁 · 3.3.3 영업의 양도 등에 따른 이전 · 3.3.4 <strong>국외이전</strong></td></tr>
+<tr><td><strong>3.4 파기(2)</strong></td><td>3.4.1 개인정보 파기 · 3.4.2 처리목적 달성 후 보유 시 조치</td></tr>
+<tr><td><strong>3.5 권리보호(3)</strong></td><td>3.5.1 처리방침 공개 · 3.5.2 정보주체 권리보장 · 3.5.3 정보주체에 대한 통지</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>가명정보 처리는 3.2 보유·이용</strong>, <strong>국외이전은 3.3 제공</strong>이다. 둘 다 ‘수집’이나 별도 영역으로 옮기면 X.</p></div>
+<div class="jb-item" id="jb-1-7">
+<p class="jb-q">심사 3종 — 최초 / 사후(매년 1회 이상) / 갱신(만료 3개월 전)</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>심사</th><th>언제</th><th>포인트</th></tr></thead><tbody>
+<tr><td>최초심사</td><td>처음 인증 신청 시</td><td>인증범위에 <strong>중요한 변경</strong>이 있어 다시 신청할 때도 최초심사</td></tr>
+<tr><td>사후심사</td><td>인증 후 <strong>유효기간 중 매년 1회 이상</strong></td><td>갱신된 경우도 포함. 미신청·거부 시 <strong>인증 취소 사유</strong></td></tr>
+<tr><td>갱신심사</td><td>유효기간 <strong>만료 3개월 전</strong>까지 신청</td><td>미신청 상태로 기간이 지나면 <strong>효력 상실</strong></td></tr>
+</tbody></table></div>
+<ul><li>인증서 <strong>유효기간 3년</strong> / 결함 보완조치 <strong>심사종료 다음 날부터 최대 100일</strong>(재조치 요구 60일 포함)</li></ul></div>
+<div class="jb-item" id="jb-1-8">
+<p class="jb-q">인증심사 일부 생략 — ISO 27001 · 주요정보통신기반시설 취약점 평가</p>
+<ul><li>다음 중 하나를 <strong>유효하게 유지</strong>하고 그 범위가 인증범위에 포함되면 <strong>별표 5 범위</strong>에서 인증심사 일부를 생략할 수 있다.</li>
+<li>① 국가인정기관(IAF 가입 인정기관)이 인정한 인증기관의 <strong>ISO/IEC 27001 인증</strong><br>② 「정보통신기반 보호법」 제9조에 따른 <strong>주요정보통신기반시설 취약점 분석·평가</strong></li>
+<li>생략을 받으면 <strong>인증서에 그 사실을 표기</strong>한다.</li></ul>
+<p class="callout warn">⚠️ 함정: ‘아무 보안인증이나 있으면 전부 면제’ → <strong>X</strong>. 생략은 <strong>일부</strong>(별표 5 범위)이고, 인증기준 자체가 줄어드는 것은 아니다.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-2">
+<h3 class="jb-h">2. 가명정보 결합·반출 — 3주체·반출심사·파기</h3>
+<p class="hint jb-lead">‘외부 전문가 과반’은 옛 기준이다. 현행 고시는 3명 구성·이해관계자 전면 배제로 바뀌었다.</p>
+<div class="jb-item" id="jb-2-1">
+<p class="jb-q">3주체 — 결합키관리기관은 한국인터넷진흥원</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>주체</th><th>누가</th><th>무엇을</th></tr></thead><tbody>
+<tr><td>결합키관리기관</td><td><strong>한국인터넷진흥원</strong></td><td><strong>결합키연계정보</strong>를 생성해 결합전문기관에 제공</td></tr>
+<tr><td>결합전문기관</td><td>보호위원회 또는 관계 중앙행정기관의 장이 <strong>지정</strong></td><td>서로 다른 처리자 간 <strong>가명정보 결합 수행</strong></td></tr>
+<tr><td>결합신청자</td><td>개인정보처리자</td><td>결합 신청 → 반출 승인 신청</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: 처리자끼리 <strong>합의로 직접 결합</strong> → <strong>X</strong>(지정받지 않고 결합하면 5년 이하 징역·5천만 원 이하 벌금). 결합키관리기관과 결합전문기관을 <strong>바꿔 놓기</strong> → X.</p></div>
+<div class="jb-item" id="jb-2-2">
+<p class="jb-q">결합전문기관 지정 — 유효기간 3년 · 재지정은 6~3개월 전</p>
+<ul><li>지정 <strong>유효기간 3년</strong>, 연장 신청은 <strong>만료 6개월 전 ~ 3개월 전</strong></li>
+<li>담당 조직 <strong>8명 이상</strong>, 그중 <strong>전문가 3명 이상 상시 고용</strong>(기술·법률 전문가 각 1명 이상 포함)</li>
+<li>재정 능력 = <strong>자본금 50억 원 이상</strong>(공공기관 등은 제외)</li>
+<li>최근 <strong>3년</strong> 내 공표·공표명령 사실 없을 것</li>
+</ul>
+<p class="callout warn">⚠️ 함정: 전문가 <strong>3명</strong>은 시행령 기준. 담당 조직 <strong>8명</strong>·자본금 <strong>50억</strong>은 고시 별표 1 기준이라 함께 물으면 헷갈린다.</p></div>
+<div class="jb-item" id="jb-2-3">
+<p class="jb-q">결합 절차 — 신청 → 가명처리 수준 확인 → 연계 → 결합 → 반출 전 처리</p>
+<ol><li>결합신청자가 결합신청서·첨부서류 제출</li><li><strong>가명처리 수준 확인</strong>, 필요하면 추가 처리 요청</li><li>결합키관리기관이 <strong>결합키연계정보</strong> 생성 → 결합전문기관 제공</li><li>결합전문기관이 <strong>결합</strong></li><li>승인된 공간에서 <strong>가명정보 또는 익명정보로 처리</strong>(반출 전 처리)</li></ol>
+<p class="callout warn">⚠️ 함정: 결합된 정보를 <strong>그대로 반출</strong> → <strong>X</strong>. 반출 전에 특정 개인을 알아볼 수 없도록 처리하고 <strong>반출심사</strong>를 받아야 한다.</p></div>
+<div class="jb-item" id="jb-2-4">
+<p class="jb-q">반출심사위원회 — 현행 3명, 이해관계자 참여 불가</p>
+<ul><li>결합전문기관은 반출 요청을 받으면 <strong>영업일 5일 이내</strong>에 일정을 정해 통지</li>
+<li>위원회는 개인정보 보호에 학식·경험이 있는 사람 <strong>3명</strong>으로 구성(필요 시 다른 결합전문기관 전문가 추가 가능)</li>
+<li><strong>결합신청자의 임직원 등 이해관계자는 위원이 될 수 없다</strong></li>
+<li>심사 3기준 = ① 결합 목적과 반출 정보의 <strong>관련성</strong> ② 특정 개인을 <strong>알아볼 가능성이 없을 것</strong> ③ 반출 정보의 <strong>안전조치 계획</strong></li>
+</ul>
+<p class="callout warn">⚠️ 함정: 옛 기준의 <strong>‘외부위원 과반’</strong>을 그대로 쓰면 현행 고시와 어긋난다. 현행은 <strong>3명 구성 + 이해관계자 전면 배제</strong>. 자체결합일 때만 <strong>외부전문가로만</strong> 구성한다.</p></div>
+<div class="jb-item" id="jb-2-5">
+<p class="jb-q">자체결합 — 반출심사위원회를 외부전문가로만</p>
+<ul><li>결합전문기관이 <strong>자기가 보유한 가명정보</strong>와 다른 처리자의 가명정보를 직접 결합하는 경우</li>
+<li>신청서·가명처리 수준 확인 업무를 <strong>이해관계 없는 외부전문가</strong>가 수행</li>
+<li>반출심사위원회도 <strong>이해관계 없는 외부전문가로만</strong> 구성(유사 분야 다른 결합전문기관 임직원 등)</li>
+<li>자기가 결합한 정보를 이용할 때는 <strong>직전 분기까지 제3자 제공 누적 실적 범위</strong>에서만</li>
+</ul>
+<p class="callout warn">⚠️ 함정: 자체결합이라고 <strong>심사 없이</strong> 이용 → <strong>X</strong>. 오히려 위원회를 <strong>외부인만</strong>으로 더 엄격하게 구성한다.</p></div>
+<div class="jb-item" id="jb-2-6">
+<p class="jb-q">파기·종료 — 불필요해지면 지체 없이, 14일 미처리 시 종료</p>
+<ul><li>결합·반출 과정에서 제공받거나 생성한 정보가 <strong>불필요하게 된 때</strong> → <strong>지체 없이 파기</strong></li>
+<li>매년 <strong>1월 31일</strong>까지 전년도 결합신청서·반출심사 결과·심사위원 명단을 보호위원회에 제출</li>
+<li>정당한 사유 없이 결합 완료일부터 <strong>14일 이상</strong> 반출 전 처리를 하지 않으면 결합 절차를 <strong>종료</strong>할 수 있다</li>
+</ul>
+<p class="callout warn">⚠️ 함정: ‘결합 후 <strong>3개월</strong> 보관 가능’ → <strong>X</strong>. 법정 보관기간을 주는 규정이 아니라, <strong>불필요해진 때 지체 없이 파기</strong>가 원칙이다.</p></div>
+<div class="jb-item" id="jb-2-7">
+<p class="jb-q">재식별 — 즉시 처리 중지 + 회수·파기, 동의로 되살릴 수 없다</p>
+<ul><li>결합된 가명정보가 <strong>특정 개인을 알아볼 수 있는 정보</strong>가 되면 <strong>즉시 처리 중지</strong> + <strong>지체 없이 회수·파기</strong></li>
+<li>결합된 정보를 결합전문기관 <strong>외부로 반출</strong>하려면 전문기관 장의 <strong>승인</strong>이 필요</li>
+</ul>
+<p class="callout warn">⚠️ 함정: “나중에 정보주체 동의를 받으면 계속 처리 가능” → <strong>X</strong>. 재식별된 정보는 <strong>동의로 되살릴 수 없다</strong>. 반출 승인 없이 반출하면 <strong>5년 이하 징역·5천만 원 이하 벌금</strong>.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-3">
+<h3 class="jb-h">3. 안전성 확보조치 기준 — 암호화·접속기록·망분리</h3>
+<p class="hint jb-lead">고시 제2026-9호(2026.7.1 시행). 숫자보다 ‘무엇이 예외인가’로 낸다.</p>
+<div class="jb-item" id="jb-3-1">
+<p class="jb-q">비밀번호는 저장할 때 일방향 암호화</p>
+<ul><li>비밀번호·생체인식정보 등 <strong>인증정보</strong>를 저장하거나 정보통신망으로 주고받으면 <strong>안전한 암호 알고리즘</strong>으로 암호화</li><li>그중 <strong>비밀번호를 저장</strong>할 때는 <strong>복호화되지 않도록 일방향 암호화</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 양방향 암호화(복호화 가능)로 비밀번호를 저장 → <strong>X</strong>. 생체인식정보는 일방향이 아니라 <strong>암호화</strong> 대상이다.</p></div>
+<div class="jb-item" id="jb-3-2">
+<p class="jb-q">암호화 저장 대상 7종 (이용자 정보)</p>
+<ol><li>주민등록번호</li><li>여권번호</li><li>운전면허번호</li><li>외국인등록번호</li><li>신용카드번호</li><li>계좌번호</li><li><strong>생체인식정보</strong></li></ol>
+<p class="callout warn">⚠️ 함정: 7번째 <strong>생체인식정보</strong>를 빼고 6종으로 외우면 X. ‘고유식별정보 4종(주민·여권·운전면허·외국인등록)’에 <strong>신용카드·계좌·생체인식</strong>을 더한 표다.</p></div>
+<div class="jb-item" id="jb-3-3">
+<p class="jb-q">주민등록번호 암호화 예외 — 내부망에서도 주민번호는 예외 없다</p>
+<ul><li><strong>이용자가 아닌 정보주체</strong>의 고유식별정보를 <strong>인터넷망·DMZ</strong>에 저장 → <strong>암호화</strong></li><li><strong>내부망</strong>에 저장 → 원칙은 암호화. 다만 <strong>주민등록번호 외</strong>의 고유식별정보는 ① 공공기관의 <strong>개인정보 영향평가 결과</strong> 또는 ② <strong>암호화 미적용 시 위험도 분석 결과</strong>에 따라 <strong>적용 여부·범위를 정할 수 있다</strong></li></ul>
+<p class="callout warn">⚠️ 함정: “내부망이면 주민등록번호도 암호화 안 해도 된다” → <strong>X</strong>. 예외는 <strong>주민등록번호 외</strong> 고유식별정보에만 있다.</p></div>
+<div class="jb-item" id="jb-3-4">
+<p class="jb-q">접속기록 5요소</p>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>5요소</th><th>기억법</th></tr></thead><tbody>
+<tr><td><strong>식별자</strong>(계정)</td><td rowspan="5">‘누가<span aria-hidden="true"> · </span>언제<span aria-hidden="true"> · </span>어디서<span aria-hidden="true"> · </span>누구 정보를<span aria-hidden="true"> · </span>무엇 했나’</td></tr>
+<tr><td><strong>접속일시</strong></td></tr><tr><td><strong>접속지 정보</strong></td></tr><tr><td><strong>처리한 정보주체 정보</strong></td></tr><tr><td><strong>수행업무</strong></td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: <strong>IP 주소</strong>는 ‘접속지 정보’에 들어간다. ‘처리한 정보주체 정보’ 대신 ‘처리 결과’를 넣으면 X.</p></div>
+<div class="jb-item" id="jb-3-5">
+<p class="jb-q">접속기록 보관 1년 / 2년, 정보주체 접속기록은 제외</p>
+<ul><li>원칙 <strong>1년 이상</strong> / 다음은 <strong>2년 이상</strong>: ① <strong>5만 명 이상</strong> 정보주체의 개인정보 처리 시스템 ② <strong>고유식별정보 또는 민감정보</strong> 처리 시스템 ③ <strong>기간통신사업자</strong></li><li>보관 대상은 <strong>정보주체의 접속기록을 제외</strong>한다(2026-9호 개정)</li><li>점검 <strong>주기·방법·사후조치 절차는 내부 관리계획</strong>으로 정해 이행</li></ul>
+<p class="callout warn">⚠️ 함정: ‘접속기록 점검 <strong>월 1회</strong>’는 종전 기준. 현행 고시에 월 1회 조문은 없고, <strong>내부관리계획</strong>이 기준이다.</p></div>
+<div class="jb-item" id="jb-3-6">
+<p class="jb-q">접근권한 기록 3년 · 계정 개별 발급 · 인증 실패 제한</p>
+<ul><li>접근 권한 <strong>부여·변경·말소 내역</strong>을 기록하고 <strong>최소 3년</strong> 보관</li><li>권한은 업무 수행에 필요한 <strong>최소 범위</strong>로 차등 부여, 업무 변경 시 <strong>지체 없이</strong> 변경·말소</li><li>계정은 <strong>취급자별로 발급</strong>, 공유 금지 / <strong>일정 횟수 이상 인증 실패</strong> 시 접근 제한</li></ul>
+<p class="callout warn">⚠️ 함정: 접속기록(1~2년)과 <strong>접근권한 기록(3년)</strong>을 바꿔 놓는 문제가 매년 나온다.</p></div>
+<div class="jb-item" id="jb-3-7">
+<p class="jb-q">인터넷망 차단(망분리) — 일일평균 100만 명, 물리·논리 모두</p>
+<ul><li>전년도 말 기준 <strong>직전 3개월 일일평균 이용자 100만 명 이상</strong>인 처리자</li><li>대상 = ① <strong>접근 권한을 설정할 수 있는</strong> 취급자 ② 개인정보를 <strong>다운로드·파기할 수 있는</strong> 취급자의 컴퓨터 등</li><li><strong>물리적·논리적</strong> 차단 모두 인정 / 위험도 분석으로 예외 가능하나 <strong>민감정보·고유식별정보 다운로드 권한자는 예외 불가</strong></li></ul>
+<p class="callout warn">⚠️ 함정: ‘물리적 망분리만 인정’ → <strong>X</strong>. ‘이용자 100만’과 ‘정보통신서비스 매출 100억’은 <strong>별개 요건</strong>.</p></div>
+<div class="jb-item" id="jb-3-8">
+<p class="jb-q">내부관리계획 18항목 · CPO 연 1회 이상 이행점검</p>
+<ul><li>내부 관리계획 <strong>18개 항목</strong> 수립·시행 — <strong>1만 명 미만</strong> 정보주체를 처리하는 <strong>소상공인·개인·단체</strong>는 생략 가능</li><li><strong>개인정보 보호책임자</strong>가 접근권한 관리·접속기록 보관·점검·암호화 조치 등 <strong>이행 실태를 연 1회 이상</strong> 점검·관리</li><li>중요한 변경이 있으면 <strong>즉시 반영</strong>해 수정·시행하고 <strong>수정 이력</strong> 관리</li></ul>
+<p class="callout warn">⚠️ 함정: 생략 조건은 <strong>‘1만 명 미만 + 소상공인·개인·단체’</strong>를 모두 만족할 때. 기업이 1만 명 미만이라고 자동 생략되는 것이 아니다.</p></div>
+<div class="jb-item" id="jb-3-9">
+<p class="jb-q">재해·재난 대비 — 10만 / 100만 기준, 매뉴얼 + 백업·복구 계획</p>
+<ul><li>대상: <strong>10만 명 이상</strong> 정보주체를 처리하는 <strong>대기업·중견기업·공공기관</strong> 또는 <strong>100만 명 이상</strong>을 처리하는 <strong>중소기업·단체</strong></li><li>의무: ① <strong>위기대응 매뉴얼</strong> 등 대응절차 마련 + <strong>정기적 점검</strong> ② 개인정보처리시스템 <strong>백업 및 복구 계획</strong> 마련</li></ul>
+<p class="callout warn">⚠️ 함정: 이 <strong>10만/100만</strong> 기준은 <strong>암호화 키 관리</strong> 의무와 <strong>같은 숫자</strong>다. ‘공공기관은 100만’으로 바꾸면 X.</p></div>
+<div class="jb-item" id="jb-3-10">
+<p class="jb-q">파기 3방법 — 완전파괴 / 전용 소자장비 / 초기화·덮어쓰기</p>
+<ol><li><strong>완전파괴</strong>(소각·파쇄 등)</li><li><strong>전용 소자장비</strong>(자기장을 이용해 저장장치 데이터 삭제)</li><li>데이터가 복원되지 않도록 <strong>초기화 또는 덮어쓰기</strong></li></ol>
+<ul><li>일부만 파기할 때: 전자적 파일은 <strong>삭제 후 복구·재생되지 않도록 관리·감독</strong>, 서면·인쇄물은 <strong>마스킹·구멍 뚫기</strong></li><li>기술적 특성상 파기가 곤란하면 <strong>복원 불가능하도록 처리</strong>(익명정보화)</li></ul>
+<p class="callout warn">⚠️ 함정: ‘삭제’만 하고 <strong>복구 가능성</strong>을 남기면 파기로 보지 않는다. 파기 기한 <strong>5일 이내</strong>는 별도 숫자.</p></div>
+<div class="jb-item" id="jb-3-11">
+<p class="jb-q">외부 접속 — 정보주체 제외, 인증서·보안토큰·OTP</p>
+<ul><li><strong>정당한 접근 권한을 가진 자(정보주체는 제외)</strong>가 정보통신망으로 <strong>외부에서 접속</strong>하면 <strong>인증서·보안토큰·일회용 비밀번호(OTP)</strong> 등 <strong>안전한 인증수단</strong>을 적용</li><li>예외: <strong>이용자가 아닌 정보주체</strong>의 개인정보를 처리하는 시스템은 <strong>가상사설망(VPN) 등 안전한 접속수단</strong> 또는 안전한 인증수단</li><li>일정 시간 이상 업무가 없으면 <strong>자동 접속 차단</strong>, 업무용 모바일 기기는 <strong>비밀번호 설정</strong> 등 보호조치</li></ul>
+<p class="callout warn">⚠️ 함정: “외부 접속은 <strong>VPN과 2차 인증을 모두</strong>” → <strong>X</strong>. 법정 의무는 <strong>안전한 인증수단</strong>이고 VPN은 대체 수단이다.</p></div>
+<div class="jb-item" id="jb-3-12">
+<p class="jb-q">위탁 점검 — 법정 ‘연 1회’ 숫자는 없다</p>
+<ul><li>위탁자는 수탁자를 <strong>교육</strong>하고 <strong>처리 현황 점검 등</strong>으로 <strong>감독</strong>해야 한다(법 제26조④)</li><li>고시는 수탁자 관리·감독을 내부 관리계획 항목(18번째)으로 두고 <strong>시기·방법·절차·점검 항목</strong>을 정하게 한다</li><li>실무 안내서는 <strong>교육은 연 1회 이상</strong>, 점검은 <strong>분기별·반기별</strong> 등 주기적 실시를 권고</li></ul>
+<p class="callout warn">⚠️ 함정: ‘위탁 점검 <strong>연 1회 이상</strong>’을 법정 숫자로 외우면 위험하다. <strong>법·고시에 주기 숫자가 없고</strong>, 내부관리계획으로 정한다.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-4">
+<h3 class="jb-h">4. 공공시스템 운영기관 추가 기준 (고시 제3장)</h3>
+<p class="hint jb-lead">‘공공기관이면 다 해당’이 아니다. 보호위원회가 지정한 공공시스템만 제3장이 적용된다.</p>
+<div class="jb-item" id="jb-4-1">
+<p class="jb-q">공공시스템 지정 대상 3유형</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>유형</th><th>요건</th></tr></thead><tbody>
+<tr><td><strong>단일접속</strong> 시스템</td><td>2개 이상 기관이 하나의 시스템을 함께 쓰며 ① 정보주체 <strong>100만 명 이상</strong> ② 취급자 <strong>200명 이상</strong> ③ 사생활 침해 우려가 큰 <strong>민감정보</strong> 처리</td></tr>
+<tr><td><strong>표준배포</strong> 시스템</td><td>2개 이상 기관에 배포한 표준 시스템으로서 <strong>대국민 서비스용 행정·민원업무</strong> 처리</td></tr>
+<tr><td><strong>개별</strong> 시스템</td><td>기관 고유업무용으로 ① <strong>100만 명 이상</strong> ② <strong>200명 이상</strong> ③ <strong>주민등록정보시스템과 연계</strong> ④ <strong>총 사업비 100억 원 이상</strong></td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: 숫자 <strong>100만 명·200명·100억 원</strong> 세 개가 유형별로 흩어져 있다. ‘모든 공공기관’이 아니라 <strong>보호위원회가 지정한 시스템</strong>만 대상.</p></div>
+<div class="jb-item" id="jb-4-2">
+<p class="jb-q">공공시스템 지정 제외 3가지</p>
+<ul><li>① 체계적인 <strong>개인정보 검색이 어려운</strong> 경우</li><li>② <strong>내부적 업무처리만</strong>을 위하여 사용되는 경우</li><li>③ 그 밖에 개인정보가 <strong>유출될 가능성이 상대적으로 낮은</strong> 경우로서 보호위원회가 인정하는 경우</li></ul>
+<p class="callout warn">⚠️ 함정: 파일 <strong>등록</strong> 예외와 섞지 말 것. 등록 예외에 ‘내부적 업무처리’는 현행 조문에 없지만, <strong>공공시스템 지정 제외</strong>에는 있다.</p></div>
+<div class="jb-item" id="jb-4-3">
+<p class="jb-q">공공시스템별 내부관리계획 + 관리책임자</p>
+<ul><li>공공시스템운영기관은 <strong>공공시스템별로</strong> 내부 관리계획을 수립·시행</li><li>포함 사항: <strong>관리책임자 지정</strong>·역할, 취급자 역할·책임, 접근권한·접근통제·접속기록, <strong>제16조~제18조</strong>(권한 관리·접속기록·취약점 점검)에 관한 사항</li></ul>
+<p class="callout warn">⚠️ 함정: 기관 단위 1개가 아니라 <strong>시스템별</strong>로 수립한다.</p></div>
+<div class="jb-item" id="jb-4-4">
+<p class="jb-q">접근권한 인사정보 연계 · 반기 1회 이상 점검</p>
+<ul><li>접근 권한을 부여·변경·말소할 때 <strong>인사정보와 연계</strong></li><li><strong>인사정보에 등록되지 않은 자</strong>에게 계정 발급 금지(긴급상황 예외, 사유 기록)</li><li>계정 발급 시 <strong>개인정보 보호 교육 + 보안 서약</strong></li><li>권한 부여·변경·말소 내역을 <strong>반기별 1회 이상</strong> 점검</li></ul>
+<p class="callout warn">⚠️ 함정: 점검 주기는 <strong>반기 1회 이상</strong>. ‘연 1회’로 바꾸면 X. 이용기관이 직접 권한을 관리하면 그 기관이 같은 조치를 해야 한다.</p></div>
+<div class="jb-item" id="jb-4-5">
+<p class="jb-q">접속기록 자동 분석 + 이용기관 자체 점검 기능</p>
+<ul><li>접속기록 등을 <strong>자동화된 방식으로 분석</strong>해 불법 유출·오용·남용 시도를 <strong>탐지</strong>하고 <strong>사유 소명</strong>을 받는 등 필요한 조치</li><li>공공시스템 <strong>이용기관</strong>이 소관 취급자의 접속기록을 <strong>직접 점검할 수 있는 기능</strong>을 제공</li></ul>
+<p class="callout warn">⚠️ 함정: 운영기관이 대신 점검해 주는 것이 아니라, 이용기관이 <strong>직접 점검할 수 있는 기능</strong>을 줘야 한다.</p></div>
+<div class="jb-item" id="jb-4-6">
+<p class="jb-q">취약점 점검 연 1회 + 외부 침투테스트 연 1회 (2027.1.1 시행)</p>
+<ul><li>내부 관리계획에서 정한 <strong>취약점 점검</strong>을 공공시스템별로 <strong>연 1회 이상</strong></li><li>이와 별도로 <strong>외부 전문기관·외부 전문가</strong>에 의한 <strong>침투 테스트</strong>를 <strong>연 1회 이상</strong></li><li>점검 결과에 따른 보완조치는 <strong>지체 없이</strong> 시행</li></ul>
+<p class="callout warn">⚠️ 함정: 취약점 점검과 침투테스트는 <strong>같은 것이 아니다</strong>. 외부 전문가 침투테스트(제18조)는 <strong>2027년 1월 1일 시행</strong>.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-5">
+<h3 class="jb-h">5. CCTV — 고정형·이동형 구석</h3>
+<p class="hint jb-lead">고정형과 이동형을 한 문제에 섞어 낸다. 벌칙 조문 번호(제72조)와 과태료 최고액(5천만)을 같이 본다.</p>
+<div class="jb-item" id="jb-5-1">
+<p class="jb-q">고정형 설치 허용 사유 (공개된 장소)</p>
+<ol><li>법령에서 구체적으로 허용하는 경우</li><li><strong>범죄의 예방 및 수사</strong>에 필요한 경우</li><li>시설의 안전 및 관리, <strong>화재 예방</strong>을 위해 정당한 권한을 가진 자가 설치하는 경우</li><li><strong>교통단속</strong>을 위해 정당한 권한을 가진 자가 설치하는 경우</li><li><strong>교통정보의 수집·분석 및 제공</strong>을 위해 정당한 권한을 가진 자가 설치하는 경우</li><li>출입자 수·성별·연령대 등 <strong>통계값 산출</strong>을 위해 촬영 영상을 <strong>일시적</strong>으로 처리하는 경우</li><li>그 밖에 <strong>보호위원회의 심의·의결</strong>을 거친 경우</li></ol>
+<p class="callout warn">⚠️ 함정: ‘<strong>범죄의 예방·수사</strong>’가 아니라 ‘범죄 예방’만 넣고 수사를 빼면 X. 개인이 사적인 목적으로 설치하는 것은 이 조문의 대상이 아니다.</p></div>
+<div class="jb-item" id="jb-5-2">
+<p class="jb-q">안내판 필수 3항목</p>
+<ol><li><strong>설치 목적 및 장소</strong></li><li><strong>촬영 범위 및 시간</strong></li><li><strong>관리책임자의 성명 및 연락처</strong></li></ol>
+<p class="callout warn">⚠️ 함정: <strong>‘설치 대수’</strong>나 <strong>‘촬영 화질’</strong>을 넣으면 X. 위탁한 경우에는 표준지침상 <strong>수탁자 명칭·연락처</strong>도 기재한다(법정 3항목과 구분).</p></div>
+<div class="jb-item" id="jb-5-3">
+<p class="jb-q">안내판 대신 홈페이지 게재 — 2가지 경우만</p>
+<ul><li>① <strong>공공기관</strong>이 <strong>원거리 촬영·과속·신호위반 단속·교통흐름 조사</strong> 등의 목적으로 설치하는 경우로서 <strong>개인정보 침해 우려가 적은</strong> 경우</li><li>② <strong>산불감시용</strong>처럼 <strong>장소적 특성</strong> 때문에 안내판 설치가 불가능하거나 설치해도 <strong>정보주체가 쉽게 알아볼 수 없는</strong> 경우</li><li>홈페이지 게재도 불가능하면 <strong>사업장 게시</strong> 또는 <strong>관보·신문 게재</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 민간 사업자가 ‘홈페이지에 올렸으니 안내판 생략’ → <strong>X</strong>. 이 대체는 <strong>공공기관의 특정 목적</strong>이나 <strong>장소적 불가능</strong>에 한정된다.</p></div>
+<div class="jb-item" id="jb-5-4">
+<p class="jb-q">임의 조작·다른 곳 촬영·녹음 → 3년 이하 / 3천만 원</p>
+<ul><li>설치 목적과 <strong>다른 목적</strong>으로 고정형 기기를 <strong>임의로 조작</strong>하거나 <strong>다른 곳을 비추는</strong> 행위, <strong>녹음기능을 사용</strong>하는 행위</li><li>벌칙: <strong>3년 이하 징역 또는 3천만 원 이하 벌금</strong>(법 <strong>제72조</strong> 제1호)</li><li>CCTV 관련 <strong>과태료</strong>는 최고 <strong>5천만 원 이하</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 조문을 <strong>제71조(5년·5천만)</strong>로 바꿔 놓으면 X. 제71조는 무단 제3자 제공·목적 외 이용 등이고, CCTV 조작은 <strong>제72조</strong>다.</p></div>
+<div class="jb-item" id="jb-5-5">
+<p class="jb-q">이동형 — 촬영 허용 3가지 + 표시 수단</p>
+<ul><li>업무 목적으로 공개된 장소에서 이동형 기기로 촬영하는 것은 <strong>원칙 금지</strong>, 다음 경우만 허용</li></ul>
+<ol><li>법 제15조 제1항 각 호(수집·이용 근거)에 해당</li><li><strong>촬영 사실을 명확히 표시</strong>했는데도 정보주체가 <strong>거부 의사를 밝히지 않은</strong> 경우(권리를 부당하게 침해할 우려가 없고 합리적 범위일 때)</li><li>그 밖에 대통령령으로 정하는 경우</li></ol>
+<ul><li>표시 수단: <strong>불빛 · 소리 · 안내판 · 안내서면 · 안내방송</strong> 또는 이에 준하는 방법</li><li><strong>드론 항공촬영</strong>처럼 현장에서 알리기 어려우면 보호위원회가 구축한 <strong>인터넷 사이트 공지</strong>로 대신할 수 있다</li></ul>
+<p class="callout warn">⚠️ 함정: 표시 수단을 <strong>‘불빛·소리·안내판’ 3개로만</strong> 외우면 안내서면·안내방송이 빠진다. 표시했으면 <strong>동의를 받을 필요는 없다</strong>(옵트아웃).</p></div>
+<div class="jb-item" id="jb-5-6">
+<p class="jb-q">이동형 촬영 금지 장소 — 목욕실·화장실·발한실·탈의실</p>
+<ul><li><strong>불특정 다수가 이용하는 목욕실·화장실·발한실·탈의실</strong> 등 개인의 사생활을 현저히 침해할 우려가 있는 장소의 <strong>내부를 볼 수 있는 곳</strong>에서는 <strong>누구든지</strong> 이동형 기기로 촬영 금지</li><li>예외: <strong>범죄·화재·재난 또는 이에 준하는 상황에서 인명의 구조·구급</strong>을 위해 필요한 경우</li></ul>
+<p class="callout warn">⚠️ 함정: 예외를 ‘업무상 필요하면 언제나’로 넓히면 X. <strong>인명 구조·구급</strong>이라는 좁은 예외만 있다.</p></div>
+<div class="jb-item" id="jb-5-7">
+<p class="jb-q">촬영 거부 의사 — 중단·삭제가 원칙</p>
+<ul><li>정보주체가 <strong>촬영 거부 의사를 명확히</strong> 전달하고 <strong>촬영 중단이나 삭제</strong>를 요구하면 <strong>따라야</strong> 한다</li><li>이는 사전 <strong>동의(옵트인)</strong>가 아니라 <strong>옵트아웃</strong> 구조다</li></ul>
+<p class="callout warn">⚠️ 함정: “촬영할 때마다 <strong>동의서</strong>를 받아야 한다” → <strong>X</strong>. 표시 후 거부하지 않았으면 동의는 필요 없다.</p></div>
+<div class="jb-item" id="jb-5-8">
+<p class="jb-q">CCTV 과태료 최고 5천만 원</p>
+<ul><li>영상정보처리기기 관련 <strong>과태료</strong>의 최고 단계는 <strong>5천만 원 이하</strong>(수탁자 관리·감독 위반 등)</li><li>설치 제한·안내판 미설치 등은 단계별 과태료 대상</li></ul>
+<p class="callout warn">⚠️ 함정: 과태료 최고액을 <strong>3천만 원</strong>으로 쓰면 X. 3천만 원은 안전조치·유출 통지·CPO 위반 쪽이다.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-6">
+<h3 class="jb-h">6. 해외법제 — GDPR 이전 3단계 · 미국 · 일본 APPI</h3>
+<p class="hint jb-lead">GDPR은 조문 번호(45·46·47·49), 미국은 ‘연방법이 아니다’, 일본은 가명가공과 익명가공의 차이로 낸다.</p>
+<div class="jb-item" id="jb-6-1">
+<p class="jb-q">GDPR 국외이전 3단계 + 조문 번호</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>순서</th><th>수단</th><th>조문</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>적정성 결정</strong>(adequacy decision)</td><td>제45조</td></tr>
+<tr><td>2</td><td><strong>적절한 보호조치</strong> — SCC(표준계약조항), BCR, 행동규약, 인증</td><td>제46조</td></tr>
+<tr><td>2-1</td><td><strong>BCR</strong>(구속력 있는 기업규칙) — 감독기구 승인 필요</td><td>제47조</td></tr>
+<tr><td>3</td><td>특정 상황의 <strong>예외</strong> — 명시적 동의, 계약 이행 필요, 중대한 공익 등</td><td>제49조</td></tr>
+</tbody></table></div>
+<ul><li>EU는 <strong>2021.12.17</strong> 우리나라에 적정성 결정, <strong>2019년</strong> 일본(민간기업)에 적정성 결정</li></ul>
+<p class="callout warn">⚠️ 함정: “SCC·BCR이 <strong>적정성 결정을 대체하는 1순위</strong>” → X. 적정성 결정이 <strong>1순위</strong>이고, SCC·BCR은 그다음이다.</p></div>
+<div class="jb-item" id="jb-6-2">
+<p class="jb-q">GDPR 과징금 — 4%와 2%의 경계</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>단계</th><th>상한</th><th>대표 위반</th></tr></thead><tbody>
+<tr><td>상위</td><td><strong>2,000만 유로</strong> 또는 전 세계 연매출 <strong>4%</strong> 중 <strong>큰 금액</strong></td><td>처리 <strong>기본원칙</strong>·<strong>동의</strong> 요건·정보주체 <strong>권리</strong>·<strong>국외 이전</strong> 위반</td></tr>
+<tr><td>하위</td><td><strong>1,000만 유로</strong> 또는 전 세계 연매출 <strong>2%</strong> 중 <strong>큰 금액</strong></td><td>처리활동 <strong>기록(제30조)</strong>·<strong>DPO</strong>·<strong>영향평가(DPIA)</strong> 등</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: ‘<strong>매출 4%</strong>’와 ‘<strong>2,000만 유로</strong>’를 <strong>더하는</strong> 것이 아니라 <strong>둘 중 큰 금액</strong>. DPO 지정 위반을 4%로 올리면 X.</p></div>
+<div class="jb-item" id="jb-6-3">
+<p class="jb-q">DPO 3요건 + 72시간 — ‘매출 기준 없음’</p>
+<ul><li>DPO(개인정보보호책임자) <strong>의무 지정 3요건</strong> ① <strong>공공기관·공공당국</strong>(법원의 사법 기능 제외) ② 핵심 활동이 <strong>대규모·정기적·체계적 모니터링</strong> ③ <strong>특수유형(민감)정보·범죄경력</strong>의 <strong>대규모</strong> 처리</li><li>유출 통지: 컨트롤러가 <strong>인지한 때부터 72시간 이내</strong> 감독기구에 통지(제33조)</li></ul>
+<p class="callout warn">⚠️ 함정: GDPR DPO에 <strong>매출액·직원 수 기준은 없다</strong>. 한국 CPO의 ‘매출 1,800억 원 초과’와 섞으면 X. 72시간은 감독기구 통지이고, 정보주체 통지는 <strong>지체 없이</strong>(고위험 시).</p></div>
+<div class="jb-item" id="jb-6-4">
+<p class="jb-q">미국 — CCPA/CPRA · HIPAA · COPPA · GLBA</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>법</th><th>대상</th><th>키워드</th></tr></thead><tbody>
+<tr><td><strong>CCPA / CPRA</strong></td><td><strong>캘리포니아</strong> 소비자</td><td><strong>옵트아웃</strong>(판매 거부), 삭제·이동·알 권리, 민감정보 이용 제한 — <strong>주법</strong></td></tr>
+<tr><td><strong>HIPAA</strong></td><td><strong>의료·건강정보</strong></td><td>의료기관·보험자, 최소 필요 원칙</td></tr>
+<tr><td><strong>COPPA</strong></td><td><strong>만 13세 미만</strong> 아동의 온라인 정보</td><td><strong>검증 가능한 부모 동의</strong></td></tr>
+<tr><td><strong>GLBA</strong></td><td><strong>금융정보</strong></td><td>금융기관, 프라이버시 고지</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: COPPA <strong>13세</strong> ↔ 한국 개인정보 보호법 <strong>만 14세 미만</strong>. 미국은 <strong>연방 통합 개인정보법이 없다</strong>(분야별 법).</p></div>
+<div class="jb-item" id="jb-6-5">
+<p class="jb-q">일본 APPI — 2003 제정, 2020 개정으로 가명가공정보 신설</p>
+<ul><li>정식명: <strong>개인정보의 보호에 관한 법률(APPI)</strong>, <strong>2003년</strong> 제정</li><li><strong>2020년 개정</strong>(<strong>2022년 4월</strong> 전면 시행)으로 <strong>가명가공정보</strong> 제도를 새로 도입</li><li>감독기구: <strong>개인정보보호위원회(PPC)</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 가명가공정보는 <strong>2020년 개정</strong> 신설. 익명가공정보(2015년 개정 도입)와 <strong>도입 연도</strong>가 다르다.</p></div>
+<div class="jb-item" id="jb-6-6">
+<p class="jb-q">가명가공정보 vs 익명가공정보 — 가장 많이 나오는 구분</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>구분</th><th>가명가공정보</th><th>익명가공정보</th></tr></thead><tbody>
+<tr><td>정의</td><td><strong>다른 정보와 대조하지 않으면</strong> 특정 개인을 식별할 수 없게 가공</td><td>특정 개인을 식별할 수 없게 가공하고 <strong>원 개인정보를 복원할 수 없게</strong> 한 것</td></tr>
+<tr><td>개인정보 해당</td><td><strong>원칙적으로 개인정보</strong>(삭제정보 등을 보유하면 개인정보)</td><td><strong>개인정보 아님</strong></td></tr>
+<tr><td>제3자 제공</td><td><strong>원칙 금지</strong>(법령·위탁·승계·공동이용 예외)</td><td><strong>동의 없이 가능</strong>(제공 항목·방법 사전 공표)</td></tr>
+<tr><td>이용목적 변경</td><td><strong>관련성 범위 내에서 변경 가능</strong></td><td>제한 없음</td></tr>
+</tbody></table></div>
+<p class="callout warn">⚠️ 함정: 둘 다 <strong>식별행위·본인 연락 금지</strong>. 그러나 ‘가명가공정보는 개인정보가 아니다’ → <strong>X</strong>, ‘익명가공정보도 제3자 제공 시 동의 필요’ → <strong>X</strong>.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-7">
+<h3 class="jb-h">7. 공공기관 보호수준 평가 & 개인정보파일 등록</h3>
+<p class="hint jb-lead">평가는 ‘진단’이 아니다. 등록 예외 5가지는 조문 그대로 — ‘내부적 업무처리’는 빠져 있다.</p>
+<div class="jb-item" id="jb-7-1">
+<p class="jb-q">보호수준 평가 — 법 제11조의2, 매년, 대상 기관</p>
+<ul><li>근거: 개인정보 보호법 <strong>제11조의2</strong>(2023.3.14 신설)</li><li>보호위원회가 <strong>중앙행정기관 및 그 소속기관, 지방자치단체, 그 밖에 대통령령으로 정하는 기관</strong>을 대상으로 <strong>매년</strong> 평가</li><li>대통령령 대상에는 <strong>산하 공공기관, 지방공기업, 시·도교육청·교육지원청</strong> 등이 포함</li><li>평가 결과는 <strong>인터넷 홈페이지 등에 공개 가능</strong></li></ul>
+<p class="callout warn">⚠️ 함정: ‘<strong>민간 기업</strong>도 매년 평가 대상’ → <strong>X</strong>. 공공기관 대상이며, 민간은 평가가 아니라 <strong>실태조사</strong> 쪽이다.</p></div>
+<div class="jb-item" id="jb-7-2">
+<p class="jb-q">평가 방식 — 자체평가 50 + 심층평가 50 + 현장검증</p>
+<ul><li><strong>자체평가</strong>(정량지표, <strong>50점</strong>) + <strong>심층평가</strong>(정성지표, <strong>50점</strong>) + <strong>현장검증</strong>, 여기에 <strong>가감점</strong></li><li>2024년 첫 평가(구 ‘관리수준 진단’에서 전환) — 1,426개 기관, 전체 평균 <strong>77.6점</strong></li><li>결과는 <strong>기관별 등급</strong>으로 공개하고 <strong>세부 점수·평가자료는 비공개</strong></li></ul>
+<p class="callout warn">⚠️ 함정: ‘진단’과 ‘평가’는 <strong>다른 제도</strong>다. 현행은 <strong>평가</strong>이고, 정량 50 + 정성 50 구조.</p></div>
+<div class="jb-item" id="jb-7-3">
+<p class="jb-q">평가 결과의 효력 — 포상·개선 권고, 처벌 아님</p>
+<ul><li>우수기관·소속 직원 <strong>포상</strong></li><li>필요하면 해당 기관장에게 <strong>개선을 권고</strong> → 기관장은 <strong>성실하게 노력</strong>하고 <strong>조치 결과를 보호위원회에 통보</strong></li><li>미흡기관에는 <strong>현장 컨설팅·실태점검</strong>, 결과를 <strong>정부업무평가·경영평가에 연계</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 평가 결과가 나쁘다고 <strong>과징금·과태료</strong>가 바로 부과되는 것은 아니다. <strong>개선 권고</strong>이고, 이행 결과를 알리는 의무가 붙는다.</p></div>
+<div class="jb-item" id="jb-7-4">
+<p class="jb-q">개인정보파일 등록 — 운용 시작일부터 60일 이내</p>
+<ul><li><strong>공공기관의 장</strong>이 개인정보파일을 운용하면 <strong>보호위원회에 등록</strong>(변경 시에도 등록)</li><li>기한: 운용을 시작한 날부터 <strong>60일 이내</strong></li><li>등록 사항 7가지 = 파일 명칭, 운영 근거 및 목적, 기록되는 개인정보 항목, 처리방법, 보유기간, 통상·반복 제공 시 제공받는 자, 그 밖에 대통령령 사항</li><li>보호위원회는 등록 여부·내용을 검토해 <strong>개선 권고</strong> 가능, 등록 현황 <strong>공개</strong> 가능</li></ul>
+<p class="callout warn">⚠️ 함정: <strong>30일</strong>로 바꾸면 X. 60일은 <strong>운용 시작일</strong>부터다(개인정보 수집일 아님).</p></div>
+<div class="jb-item" id="jb-7-5">
+<p class="jb-q">등록 면제 5가지 (제32조 제2항 현행 조문)</p>
+<ol><li><strong>국가 안전, 외교상 비밀</strong>, 그 밖에 국가의 중대한 이익에 관한 사항</li><li><strong>범죄의 수사, 공소의 제기·유지, 형 및 감호의 집행, 교정처분·보호처분·보안관찰처분, 출입국관리</strong>에 관한 사항</li><li><strong>「조세범처벌법」에 따른 범칙행위 조사 및 「관세법」에 따른 범칙행위 조사</strong>에 관한 사항</li><li><strong>일회적으로 운영</strong>되는 파일 등 지속적으로 관리할 필요성이 낮다고 인정되어 대통령령으로 정하는 파일</li><li><strong>다른 법령에 따라 비밀로 분류</strong>된 파일</li></ol>
+<p class="callout warn">⚠️ 함정: 옛 교재의 <strong>‘공공기관의 내부적 업무처리만을 위한 파일’</strong>은 현행 제32조 제2항에 <strong>없다</strong>. ‘<strong>1만 명 미만</strong>이면 면제’도 <strong>X</strong>(인원수 예외 없음).</p></div>
+<div class="jb-item" id="jb-7-6">
+<p class="jb-q">국회·법원·헌재·중앙선관위는 자체 규칙으로</p>
+<ul><li>국회, 법원, 헌법재판소, 중앙선거관리위원회(소속 기관 포함)의 개인정보파일 <strong>등록·공개</strong>는 <strong>국회규칙·대법원규칙·헌법재판소규칙·중앙선거관리위원회규칙</strong>으로 정한다</li></ul>
+<p class="callout warn">⚠️ 함정: 이들 기관도 <strong>등록 의무 자체가 없는</strong> 것이 아니라, <strong>방식만 자체 규칙</strong>으로 정하는 것이다.</p></div>
+</section>
+
+<section class="jpgrp" id="jb-8">
+<h3 class="jb-h">8. 타법 구석 — 신용정보법·위치정보법·정보통신망법</h3>
+<p class="hint jb-lead">위치정보법은 <b>개인위치정보사업 = 등록</b>이다(허가 아님). 여기서 한 문제가 갈린다.</p>
+<div class="jb-item" id="jb-8-1">
+<p class="jb-q">신용정보관리·보호인 — 1명 이상, 임원 요건은 2조 원 + 300명</p>
+<ul><li>신용정보회사, 본인신용정보관리회사, 채권추심회사, 신용정보집중기관 등은 <strong>신용정보관리·보호인을 1명 이상</strong> 지정</li><li>다만 <strong>직전 사업연도 말 총자산 2조 원 이상</strong>이고 <strong>상시 종업원 300명 이상</strong>인 자 등은 <strong>임원</strong>으로 지정</li><li>임원 자격 예: 사내이사, 집행임원, 업무집행권한이 있는 자, 총괄 직원</li></ul>
+<p class="callout warn">⚠️ 함정: <strong>1조 원 / 2조 원</strong>, <strong>300명 / 500명</strong>을 바꿔 놓는다. 정답은 <strong>2조 원 + 300명</strong>.</p></div>
+<div class="jb-item" id="jb-8-2">
+<p class="jb-q">상거래 거절·중지 근거 고지 요구권 (제36조)</p>
+<ul><li>개인신용평가회사·집중기관 등에서 <strong>제공받은 개인신용정보에 근거해</strong> 상거래 관계 설정을 <strong>거절·중지</strong>한 경우</li><li>신용정보주체가 <strong>요구하면</strong> 그 <strong>근거가 된 신용정보</strong>와 그 정보를 <strong>제공한 기관의 명칭·주소·연락처</strong>를 <strong>고지</strong></li></ul>
+<p class="callout warn">⚠️ 함정: ‘자동으로 매년 통지’가 아니라 <strong>요구가 있을 때 고지</strong>. 신용정보법과 개인정보 보호법의 <strong>이용·제공 내역 통지(제20조의2)</strong>를 섞으면 X.</p></div>
+<div class="jb-item" id="jb-8-3">
+<p class="jb-q">자동화평가 — 설명 요구 + 유리한 정보 제출 + 정정·재산출 (제36조의2)</p>
+<ul><li><strong>설명 요구</strong>: 자동화평가를 하는지 여부, 결과, <strong>주요 기준</strong>, 이용된 <strong>기초정보의 개요</strong></li><li><strong>유리한 정보 제출</strong> 가능</li><li>기초정보가 부정확·최신이 아니면 <strong>정정·삭제 요구</strong> 또는 <strong>재산출 요구</strong></li><li>거절 가능: 법령상 의무, 상거래 유지 곤란, <strong>동일 권리 3회 이상 반복</strong> 등</li></ul>
+<p class="callout warn">⚠️ 함정: 개인정보 보호법의 <strong>자동화된 결정</strong>과 섞지 말 것. 신용정보법은 <strong>신용평가·금융거래</strong> 영역이고, <strong>설명 요구는 별도로 유지</strong>된다.</p></div>
+<div class="jb-item" id="jb-8-4">
+<p class="jb-q">전송요구권(제33조의2) + 마이데이터는 허가제</p>
+<ul><li>정보주체가 <strong>본인신용정보관리회사(마이데이터)</strong> 등에 전송을 요구하면 신용정보제공·이용자가 <strong>컴퓨터 처리 가능한 방식으로 즉시 전송</strong></li><li>최근 <strong>5년</strong> 내 정보가 아니면 정한 방식으로 제공 가능</li><li><strong>본인신용정보관리업(마이데이터) = 금융위원회 허가제</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 마이데이터를 <strong>신고제</strong>로 바꾸면 X. <strong>허가제</strong>다(위치정보법의 신고제와 섞는 함정).</p></div>
+<div class="jb-item" id="jb-8-5">
+<p class="jb-q">위치정보법 사업 구분 — 개인위치정보사업은 ‘등록’</p>
+<div class="table-wrap"><table class="numtbl"><thead><tr><th>사업</th><th>제도</th><th>근거</th></tr></thead><tbody>
+<tr><td><strong>개인위치정보사업</strong></td><td><strong>등록</strong>(법인, 물적 시설, 기술적·관리적 조치)</td><td>제5조</td></tr>
+<tr><td><strong>위치기반서비스사업</strong></td><td><strong>신고</strong></td><td>제9조</td></tr>
+<tr><td><strong>사물위치정보사업</strong></td><td><strong>신고</strong></td><td>제5조의2</td></tr>
+</tbody></table></div>
+<ul><li>감독기관은 <strong>방송미디어통신위원회</strong>(2025.10.1 개정, 종전 방송통신위원회)</li></ul>
+<p class="callout warn">⚠️ 함정: ‘개인위치정보사업 = <strong>허가</strong>’ → <strong>X</strong>. 2018년 개정 이후 <strong>등록제</strong>다. 등록요건의 <strong>법인</strong> 요건은 그대로다.</p></div>
+<div class="jb-item" id="jb-8-6">
+<p class="jb-q">14세 미만 — 법정대리인 동의가 본인 동의를 갈음하지 않는다</p>
+<ul><li><strong>14세 미만 아동</strong>의 개인위치정보를 수집·이용·제공하려면 <strong>법정대리인의 동의</strong>를 받고, <strong>동의 여부를 확인</strong></li><li>다만 법정대리인 동의가 <strong>아동 본인의 동의를 대체하지는 않는다</strong> — 제3자 제공 고지·동의(제19조 제1·2항)는 <strong>아동 본인</strong>에게 해야 한다</li></ul>
+<p class="callout warn">⚠️ 함정: “부모 동의만 받으면 자녀 동의는 필요 없다” → 위치정보법에서는 <strong>X</strong>(개인정보 보호법과 다른 지점).</p></div>
+<div class="jb-item" id="jb-8-7">
+<p class="jb-q">8세 이하 아동 등 — 보호의무자 동의는 ‘본인 동의로 간주’</p>
+<ul><li>대상: <strong>8세 이하 아동</strong>, <strong>피성년후견인</strong>, <strong>중증 정신적 장애인</strong>(장애인 등록자)</li><li>그 <strong>보호의무자</strong>가 <strong>생명 또는 신체의 보호</strong>를 위해 동의하면 <strong>본인의 동의가 있는 것으로 본다</strong></li><li>제18조~제22조, 제24조를 <strong>보호의무자</strong>에게 준용</li></ul>
+<p class="callout warn">⚠️ 함정: <strong>14세 미만</strong>과 <strong>8세 이하</strong>를 바꿔 놓는다. 8세 이하만 ‘<strong>간주</strong>’ 규정이 있고, 치매환자 대신 <strong>피성년후견인·중증 정신적 장애인</strong>이 조문 용어다.</p></div>
+<div class="jb-item" id="jb-8-8">
+<p class="jb-q">위치정보 제3자 제공 — 매회 즉시 통보, 동의 시 30일 범위</p>
+<ul><li>정보주체가 <strong>지정한 제3자</strong>에게 개인위치정보를 제공하면 <strong>매회</strong> 제공받는 자·제공일시·제공목적을 <strong>즉시 통보</strong></li><li>정보주체의 <strong>동의</strong>를 받으면 <strong>최대 30일</strong> 범위에서 모아 통보 가능</li><li>위치정보 <strong>이용·제공사실 확인자료</strong>는 최소 <strong>6개월 이상</strong> 보존</li></ul>
+<p class="callout warn">⚠️ 함정: ‘동의받아도 매회 즉시 통보만 가능(일괄 불가)’ → <strong>X</strong>. 30일은 <strong>모아 통보의 상한</strong>이지 보관기간이 아니다.</p></div>
+<div class="jb-item" id="jb-8-9">
+<p class="jb-q">정보통신망법 광고성 정보 — 6개월·21~08시·2년·14일·3천만</p>
+<ul><li><strong>명시적 사전 동의</strong> 필요 / 예외: 거래관계로 직접 수집한 연락처로 <strong>거래 종료 후 6개월 이내</strong> <strong>동종</strong> 재화 광고</li><li><strong>야간(21:00~다음 날 08:00)</strong> 전송은 <strong>별도의 사전 동의</strong> — <strong>전자우편은 제외</strong></li><li>수신동의 여부는 <strong>2년마다</strong> 확인, 처리 결과는 <strong>14일 이내</strong> 통지, 무료 수신거부 <strong>080</strong></li><li>위반 시 <strong>3천만 원 이하 과태료</strong></li></ul>
+<p class="callout warn">⚠️ 함정: 야간 별도 동의에서 <strong>이메일을 빼는 것</strong>, 2년을 <strong>3년</strong>으로 바꾸는 것, 14일을 <strong>30일</strong>로 바꾸는 것.</p></div>
+</section>
+
+<div class="jb-extra">
+<h3 class="jb-h">🧷 시험장 1분 점검 — 지엽중지엽 함정 12</h3>
+<div class="table-wrap"><table class="two numtbl"><thead><tr><th>헷갈리는 것</th><th>정답</th></tr></thead><tbody>
+<tr><td>ISMS-P 3영역 개수</td><td>16 + 64 + 21 = <mark class="n">101</mark> (ISMS 80)</td></tr>
+<tr><td>가장 많은 보호대책 분야</td><td>2.10 시스템·서비스 보안관리 <mark class="n">9</mark>개</td></tr>
+<tr><td>결합전문기관 지정 유효기간</td><td><mark class="n">3년</mark>, 재지정 신청 6~3개월 전</td></tr>
+<tr><td>반출심사위원회</td><td><mark class="n">3명</mark> · 이해관계자 참여 불가 (옛 ‘외부위원 과반’ 아님)</td></tr>
+<tr><td>주민등록번호 내부망 암호화</td><td>예외 <mark class="n">없음</mark>(예외는 주민번호 ‘외’ 고유식별정보)</td></tr>
+<tr><td>접속기록 점검 주기</td><td>내부관리계획으로 정함 (월 1회 조문 없음)</td></tr>
+<tr><td>CCTV 임의조작·녹음</td><td>제72조 <mark class="n">3년</mark>·<mark class="n">3천만</mark> (제71조 5년 아님)</td></tr>
+<tr><td>안내판 필수 3항목</td><td>설치 목적·장소 / 촬영 범위·시간 / 관리책임자 성명·연락처</td></tr>
+<tr><td>개인위치정보사업</td><td><mark class="n">등록</mark> (허가 아님) · 위치기반서비스는 신고</td></tr>
+<tr><td>위치정보 8세 이하</td><td>보호의무자 동의 = <mark class="n">본인 동의로 간주</mark></td></tr>
+<tr><td>개인정보파일 등록 예외</td><td>국가안전·범죄수사·조세범처벌/관세법 범칙조사·일회성·비밀분류 (<mark class="n">내부업무·인원수 예외 없음</mark>)</td></tr>
+<tr><td>신용정보관리·보호인 임원 요건</td><td>총자산 <mark class="n">2조 원</mark> + 상시 종업원 <mark class="n">300명</mark></td></tr>
+</tbody></table></div>
+</div>
+</section>
+</main>
+
 <footer>
   CPPG 개인정보관리사 완전판 총정리 · 2026 개정 반영 · 개인 학습용 페이지<br>
-  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리(음성 1회 완독) · 모의고사 1~8회차 120문항 수록
+  오디오 3파트 2회 반복 · 숫자 암기 3회 반복 · 지엽 총정리(음성 1회 완독) · 💎 지엽 of 지엽(항목별 2회 반복) · 모의고사 1~8회차 120문항 수록
 </footer>
 
 <audio id="audio" preload="metadata" playsinline></audio>
@@ -3062,10 +3509,11 @@ main.view{padding-top:8px}
 
   /* ---------- views ---------- */
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
-  var views = { summary: $('content'), jipeop: $('jipeopView'), numbers: $('numbersView'), exam: $('examView') };
+  var views = { summary: $('content'), jipeop: $('jipeopView'), jipeop2: $('jipeop2View'), numbers: $('numbersView'), exam: $('examView') };
   var mainAudio = $('audio');
   var numAudio = $('numAudio');
   var jpAudio = $('jpAudio');
+  var k2Audio = $('k2Audio');
   function setView(v, noScroll){
     if (!views[v]) v = 'summary';
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== v); });
@@ -3074,6 +3522,7 @@ main.view{padding-top:8px}
     if (v !== 'summary' && mainAudio && !mainAudio.paused) mainAudio.pause();
     if (v !== 'numbers' && numAudio && !numAudio.paused) numAudio.pause();
     if (v !== 'jipeop' && jpAudio && !jpAudio.paused) jpAudio.pause();
+    if (v !== 'jipeop2' && k2Audio && !k2Audio.paused) k2Audio.pause();
     store.set('cppg-view', v);
     document.documentElement.style.setProperty('--ph', Math.round($('player').getBoundingClientRect().height + 8) + 'px');
     if (!noScroll) window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3270,12 +3719,107 @@ main.view{padding-top:8px}
     }
   }, true);
 
+  /* ---------- jipeop2 audio (💎 지엽중지엽) ---------- */
+  var k2Play = $('k2Play'), k2Seek = $('k2Seek'), k2Cur = $('k2Cur'), k2Dur = $('k2Dur'), k2Rate = $('k2Rate'), k2State = $('k2State');
+  var k2StateData = { rate: 1, pos: 0 };
+  var savedK2 = store.get('cppg-k2-v1', null);
+  if (savedK2 && typeof savedK2 === 'object') {
+    if (NRATES.indexOf(savedK2.rate) >= 0) k2StateData.rate = savedK2.rate;
+    if (isFinite(savedK2.pos) && savedK2.pos > 0) k2StateData.pos = savedK2.pos;
+  }
+  var pendingK2 = k2StateData.pos, lastK2Save = 0;
+  function saveK2(){ store.set('cppg-k2-v1', k2StateData); }
+  function setK2Icon(playing){
+    k2Play.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+    k2Play.setAttribute('aria-label', playing ? '지엽중지엽 음성 일시정지' : '지엽중지엽 음성 재생');
+    k2State.textContent = playing ? '재생 중' : '대기';
+  }
+  function applyK2Rate(){ k2Rate.textContent = (k2StateData.rate === 1 ? '1.0' : String(k2StateData.rate)) + 'x'; }
+  function k2Meta(){
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'CPPG 지엽 of 지엽 — 구석 지엽 완독', artist: 'ISMS-P·가명결합·안전조치·CCTV·해외법·타법 8개 섹션', album: '2026 개정 반영',
+        artwork: [ {src:'icon-192.png', sizes:'192x192', type:'image/png'}, {src:'icon-512.png', sizes:'512x512', type:'image/png'} ]
+      });
+    } catch(e){}
+  }
+  function toggleK2(){
+    if (k2Audio.paused) {
+      k2Meta();
+      var p = k2Audio.play();
+      if (p && p.catch) p.catch(function(){});
+    } else k2Audio.pause();
+  }
+  k2Play.addEventListener('click', toggleK2);
+  k2Audio.addEventListener('loadedmetadata', function(){
+    k2Dur.textContent = fmt(k2Audio.duration);
+    if (pendingK2 > 0 && isFinite(k2Audio.duration) && pendingK2 < k2Audio.duration - 2) {
+      try { k2Audio.currentTime = pendingK2; } catch(e){}
+    }
+    pendingK2 = 0;
+    k2Cur.textContent = fmt(k2Audio.currentTime);
+  });
+  k2Audio.addEventListener('timeupdate', function(){
+    var d = k2Audio.duration || 0;
+    if (d) k2Seek.value = Math.round((k2Audio.currentTime / d) * 1000);
+    k2Cur.textContent = fmt(k2Audio.currentTime);
+    syncK2Scroll(k2Audio.currentTime || 0, !k2Audio.paused);
+    var now = Date.now();
+    if (now - lastK2Save > 5000) { lastK2Save = now; k2StateData.pos = k2Audio.currentTime || 0; saveK2(); }
+  });
+  k2Audio.addEventListener('play', function(){ setK2Icon(true); k2Meta(); });
+  k2Audio.addEventListener('pause', function(){ setK2Icon(false); k2StateData.pos = k2Audio.currentTime || 0; saveK2(); });
+  k2Audio.addEventListener('ended', function(){ setK2Icon(false); k2StateData.pos = 0; k2Seek.value = 0; saveK2(); });
+  k2Seek.addEventListener('input', function(){
+    var d = k2Audio.duration || 0;
+    if (d) k2Cur.textContent = fmt((k2Seek.value / 1000) * d);
+  });
+  k2Seek.addEventListener('change', function(){
+    var d = k2Audio.duration || 0;
+    if (d) { k2Audio.currentTime = (k2Seek.value / 1000) * d; k2StateData.pos = k2Audio.currentTime; saveK2(); }
+  });
+  k2Rate.addEventListener('click', function(){
+    var i = NRATES.indexOf(k2StateData.rate);
+    k2StateData.rate = NRATES[(i + 1) % NRATES.length];
+    k2Audio.playbackRate = k2StateData.rate;
+    applyK2Rate(); saveK2();
+  });
+  var k2Back15 = $('k2Back15'), k2Fwd15 = $('k2Fwd15');
+  if (k2Back15) k2Back15.addEventListener('click', function(){
+    k2Audio.currentTime = Math.max(0, (k2Audio.currentTime || 0) - 15);
+    k2StateData.pos = k2Audio.currentTime; saveK2();
+  });
+  if (k2Fwd15) k2Fwd15.addEventListener('click', function(){
+    var d = k2Audio.duration || 0;
+    k2Audio.currentTime = d ? Math.min(d, (k2Audio.currentTime || 0) + 15) : (k2Audio.currentTime || 0) + 15;
+    k2StateData.pos = k2Audio.currentTime; saveK2();
+  });
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('seekbackward', function(){ k2Audio.currentTime = Math.max(0, k2Audio.currentTime - 15); });
+      navigator.mediaSession.setActionHandler('seekforward', function(){ k2Audio.currentTime = Math.min(k2Audio.duration || 0, k2Audio.currentTime + 15); });
+    } catch(e){}
+  }
+  applyK2Rate();
+  k2Audio.playbackRate = k2StateData.rate;
+  setK2Icon(false);
+  document.addEventListener('keydown', function(e){
+    if (!views.jipeop2.hidden && e.code === 'Space') {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      e.preventDefault(); e.stopPropagation(); toggleK2();
+    }
+  }, true);
+
   /* ---------- audio sync auto-scroll (numbers & jipeop) ---------- */
   var TIMINGS = {"numbers":[[13.88,45.9,"time-1"],[45.9,74.54,"time-2"],[74.54,97.31,"time-3"],[97.31,123.82,"time-4"],[123.82,147.12,"time-5"],[147.12,176.83,"time-6"],[176.83,206.29,"time-7"],[206.29,234.67,"time-8"],[234.67,265.75,"time-9"],[265.75,293.06,"time-10"],[293.06,332.22,"time-11"],[332.22,366.53,"time-12"],[366.53,395.64,"time-13"],[395.64,431.47,"time-14"],[431.47,452.03,"time-15"],[452.03,476.86,"time-16"],[476.86,511.47,"time-17"],[511.47,543.02,"time-18"],[543.02,566.62,"time-19"],[566.62,583.83,"time-20"],[583.83,627.15,"time-21"],[627.15,651.9,"time-22"],[651.9,677.23,"time-23"],[677.23,730.99,"time-24"],[730.99,763.41,"time-25"],[763.41,799.26,"time-26"],[799.26,823.66,"time-27"],[823.66,846.36,"time-28"],[846.36,874.2,"time-29"],[874.2,898.03,"time-30"],[898.03,921.42,"time-31"],[921.42,963.93,"time-32"],[963.93,988.79,"time-33"],[988.79,1021.82,"money-1"],[1021.82,1051.58,"money-2"],[1051.58,1071.53,"money-3"],[1071.53,1116.49,"money-4"],[1116.49,1140.56,"money-5"],[1140.56,1169.16,"money-6"],[1169.16,1191.54,"money-7"],[1191.54,1215.62,"money-8"],[1215.62,1237.44,"money-9"],[1237.44,1259.29,"money-10"],[1259.29,1303.72,"money-11"],[1303.72,1341.54,"money-12"],[1341.54,1374.41,"money-13"],[1374.41,1396.81,"money-14"],[1396.81,1426.37,"money-15"],[1426.37,1459.6,"money-16"],[1459.6,1492.25,"money-17"],[1492.25,1517.66,"people-1"],[1517.66,1543.86,"people-2"],[1543.86,1565.95,"people-3"],[1565.95,1587.46,"people-4"],[1587.46,1608.99,"people-5"],[1608.99,1638.52,"people-6"],[1638.52,1666.91,"people-7"],[1666.91,1693.01,"people-8"],[1693.01,1720.26,"people-9"],[1720.26,1740.07,"people-10"],[1740.07,1766.41,"people-11"],[1766.41,1800.66,"people-12"],[1800.66,1828.13,"people-13"],[1828.13,1856.73,"people-14"],[1856.73,1885.33,"people-15"],[1885.33,1917.31,"people-16"],[1917.31,1955.6,"people-17"],[1955.6,1984.55,"people-18"],[1984.55,2011.76,"people-19"],[2011.76,2039.55,"people-20"],[2039.55,2070.26,"people-21"],[2070.26,2102.71,"people-22"],[2102.71,2137.45,"people-23"],[2137.45,2165.9,"people-24"],[2165.9,2202.93,"people-25"],[2202.93,2231.37,"people-26"],[2231.37,2264.39,"people-27"],[2264.39,2283.67,"people-28"],[2283.67,2319.37,"people-29"],[2319.37,2345.34,"people-30"],[2345.34,2391.99,"people-31"],[2391.99,2418.57,"people-32"],[2418.57,2446.97,"people-33"],[2446.97,2469.89,"people-34"],[2469.89,2500.92,"people-35"],[2500.92,2543.67,"people-36"],[2543.67,2564.67,"people-37"],[2564.67,2600.17,"people-38"],[2600.17,2643.47,"etc-1"],[2643.47,2684.54,"etc-2"],[2684.54,2720.87,"etc-3"],[2720.87,2753.08,"etc-4"],[2753.08,2778.21,"etc-5"],[2778.21,2816.9,"etc-6"],[2816.9,2848.51,"etc-7"],[2848.51,2896.03,"etc-8"],[2896.03,2930.03,"etc-9"],[2930.03,2960.78,"etc-10"],[2960.78,2999.67,"etc-11"]],"jipeop":[[26.23,33.21,0],[33.21,78.18,1],[78.18,143.42,2],[143.42,192.82,3],[192.82,240.0,4],[240.0,243.58,5],[243.58,300.45,6],[300.45,362.21,7],[362.21,409.3,8],[409.3,449.5,9],[449.5,519.19,10],[519.19,521.9,11],[521.9,559.66,12],[559.66,602.3,13],[602.3,647.47,14],[647.47,703.85,15],[703.85,709.45,16],[709.45,752.45,17],[752.45,774.04,18],[774.04,810.74,19],[810.74,851.47,20],[851.47,853.22,21],[853.22,890.45,22],[890.45,923.31,23],[923.31,933.28,24],[933.28,979.42,25],[979.42,986.76,26],[986.76,1046.36,27],[1046.36,1133.47,28],[1133.47,1205.66,29],[1205.66,1214.76,30],[1214.76,1286.51,31],[1286.51,1393.1,32],[1393.1,1467.27,33],[1467.27,1471.39,34],[1471.39,1538.54,35],[1538.54,1622.87,36],[1622.87,1684.01,37],[1684.01,1687.63,38],[1687.63,1740.41,39],[1740.41,1772.83,40],[1772.83,1835.78,41],[1835.78,1897.7,42],[1897.7,1949.97,43],[1949.97,2111.9,44]],"summary":{"0":[[0.0,122.24,"s0"],[122.24,204.89,"s1-1"],[204.89,358.3,"s1-2"],[358.3,458.82,"s1-3"],[458.82,560.74,"s1-4"],[560.74,597.17,"s1-5"],[597.17,645.85,"s1-6"],[645.85,688.23,"s1-7"],[688.23,812.57,"s1-8"],[812.57,849.69,"s2-1"],[849.69,1050.73,"s2-2"],[1050.73,1224.1,"s2-3"],[1224.1,1277.69,"s2-4"],[1277.69,1368.4,"s2-5"],[1368.4,1475.93,"s2-6"]],"1":[[0.0,336.28,"s2-7"],[336.28,462.81,"s2-8"],[462.81,658.98,"s2-9"],[658.98,888.68,"s2-10"],[888.68,1174.01,"s2-11"],[1174.01,1477.6,"s2-12"],[1477.6,1558.7,"s2-13"],[1558.7,1658.48,"s3-1"],[1658.48,1764.2,"s3-2"],[1764.2,1846.58,"s3-3"],[1846.58,1972.26,"s3-4"],[1972.26,2068.64,"s3-5"],[2068.64,2164.18,"s3-6"]],"2":[[0.0,80.29,"s4-1"],[80.29,212.44,"s4-2"],[212.44,337.29,"s4-3"],[337.29,443.71,"s4-4"],[443.71,555.88,"s4-5"],[555.88,633.48,"s4-6"],[633.48,754.11,"s4-7"],[754.11,817.49,"s4-8"],[817.49,952.34,"s5-1"],[952.34,978.07,"s5-2"],[978.07,1009.96,"s5-3"],[1009.96,1034.16,"s5-4"],[1034.16,1172.08,"s5-5"],[1172.08,1460.2,"numbers-body"],[1460.2,1559.69,"distinctions-body"],[1559.69,1663.8,"revisions-body"],[1663.8,1830.91,"fixes-body"]]}};
-  var nFollowBtn = $('nFollow'), jFollowBtn = $('jFollow'), sFollowBtn = $('sFollow');
+  TIMINGS.jipeop2 = [[0.0,26.88,"jb-0"],[26.88,63.48,"jb-1-1"],[63.48,103.15,"jb-1-2"],[103.15,147.02,"jb-1-3"],[147.02,174.17,"jb-1-4"],[174.17,215.81,"jb-1-5"],[215.81,267.96,"jb-1-6"],[267.96,315.43,"jb-1-7"],[315.43,355.2,"jb-1-8"],[355.2,395.98,"jb-2-1"],[395.98,437.71,"jb-2-2"],[437.71,474.36,"jb-2-3"],[474.36,516.77,"jb-2-4"],[516.77,560.04,"jb-2-5"],[560.04,605.4,"jb-2-6"],[605.4,642.6,"jb-2-7"],[642.6,664.51,"jb-3-1"],[664.51,692.93,"jb-3-2"],[692.93,738.19,"jb-3-3"],[738.19,766.87,"jb-3-4"],[766.87,803.04,"jb-3-5"],[803.04,836.93,"jb-3-6"],[836.93,875.62,"jb-3-7"],[875.62,904.37,"jb-3-8"],[904.37,937.87,"jb-3-9"],[937.87,973.61,"jb-3-10"],[973.61,1012.08,"jb-3-11"],[1012.08,1043.5,"jb-3-12"],[1043.5,1086.02,"jb-4-1"],[1086.02,1109.33,"jb-4-2"],[1109.33,1136.33,"jb-4-3"],[1136.33,1172.64,"jb-4-4"],[1172.64,1203.74,"jb-4-5"],[1203.74,1236.65,"jb-4-6"],[1236.65,1273.34,"jb-5-1"],[1273.34,1301.81,"jb-5-2"],[1301.81,1343.04,"jb-5-3"],[1343.04,1377.65,"jb-5-4"],[1377.65,1423.37,"jb-5-5"],[1423.37,1458.98,"jb-5-6"],[1458.98,1488.46,"jb-5-7"],[1488.46,1510.61,"jb-5-8"],[1510.61,1560.98,"jb-6-1"],[1560.98,1603.01,"jb-6-2"],[1603.01,1638.24,"jb-6-3"],[1638.24,1676.28,"jb-6-4"],[1676.28,1709.95,"jb-6-5"],[1709.95,1755.62,"jb-6-6"],[1755.62,1786.7,"jb-7-1"],[1786.7,1817.81,"jb-7-2"],[1817.81,1846.49,"jb-7-3"],[1846.49,1884.96,"jb-7-4"],[1884.96,1931.88,"jb-7-5"],[1931.88,1961.62,"jb-7-6"],[1961.62,1985.16,"jb-8-1"],[1985.16,2018.26,"jb-8-2"],[2018.26,2054.3,"jb-8-3"],[2054.3,2087.59,"jb-8-4"],[2087.59,2121.1,"jb-8-5"],[2121.1,2153.04,"jb-8-6"],[2153.04,2184.19,"jb-8-7"],[2184.19,2218.08,"jb-8-8"],[2218.08,2266.56,"jb-8-9"]];
+  var nFollowBtn = $('nFollow'), jFollowBtn = $('jFollow'), sFollowBtn = $('sFollow'), k2FollowBtn = $('k2Follow');
   var nFollow = store.get('cppg-nfollow', true);
   var jFollow = store.get('cppg-jfollow', true);
   var sFollow = store.get('cppg-sfollow', true);
+  var k2Follow = store.get('cppg-k2follow', true);
   function updFollowBtn(btn, on){
     if (!btn) return;
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3284,6 +3828,7 @@ main.view{padding-top:8px}
   updFollowBtn(nFollowBtn, nFollow);
   updFollowBtn(jFollowBtn, jFollow);
   updFollowBtn(sFollowBtn, sFollow);
+  updFollowBtn(k2FollowBtn, k2Follow);
   if (nFollowBtn) nFollowBtn.addEventListener('click', function(){
     nFollow = !nFollow; store.set('cppg-nfollow', nFollow); updFollowBtn(nFollowBtn, nFollow);
   });
@@ -3292,6 +3837,9 @@ main.view{padding-top:8px}
   });
   if (sFollowBtn) sFollowBtn.addEventListener('click', function(){
     sFollow = !sFollow; store.set('cppg-sfollow', sFollow); updFollowBtn(sFollowBtn, sFollow);
+  });
+  if (k2FollowBtn) k2FollowBtn.addEventListener('click', function(){
+    k2Follow = !k2Follow; store.set('cppg-k2follow', k2Follow); updFollowBtn(k2FollowBtn, k2Follow);
   });
 
   var lastNKey = null, lastJpIdx = -1, lastSumId = null;
@@ -3315,6 +3863,25 @@ main.view{padding-top:8px}
       if (cur) {
         cur.classList.add('is-reading');
         if (playing && nFollow && !views.numbers.hidden) {
+          cur.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+  var lastK2Id = null;
+  function syncK2Scroll(t, playing){
+    var id = findSeg(TIMINGS.jipeop2 || [], t);
+    if (id === lastK2Id) return;
+    if (lastK2Id) {
+      var prev = document.getElementById(lastK2Id);
+      if (prev) prev.classList.remove('is-reading');
+    }
+    lastK2Id = id;
+    if (id) {
+      var cur = document.getElementById(id);
+      if (cur) {
+        cur.classList.add('is-reading');
+        if (playing && k2Follow && !views.jipeop2.hidden) {
           cur.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
@@ -3383,6 +3950,20 @@ main.view{padding-top:8px}
       var p = numAudio.play(); if (p && p.catch) p.catch(function(){});
     });
     item.appendChild(b);
+  });
+  (TIMINGS.jipeop2 || []).forEach(function(seg){
+    var item = document.getElementById(seg[2]);
+    if (!item) return;
+    var head = item.querySelector('.jb-q') || item;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'jump-spk'; b.textContent = '🔊'; b.title = '이 항목부터 듣기';
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      k2Audio.currentTime = seg[0];
+      k2Meta();
+      var p = k2Audio.play(); if (p && p.catch) p.catch(function(){});
+    });
+    head.appendChild(b);
   });
   (TIMINGS.jipeop || []).forEach(function(seg){
     var h = jpHeadings[seg[2]];
