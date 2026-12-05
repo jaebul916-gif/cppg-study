@@ -1042,14 +1042,14 @@ main.view{padding-top:8px}
 <section class="exampanel">
 <div class="sec-head"><h1>📝 실전 모의고사</h1><div class="sub">1~8회차 · 총 120문항 · 문제 + 5지선다 + 정답 + 전 선지 해설</div></div>
 <div class="rounds" id="rounds">
-<button class="rbtn" data-round="1" aria-pressed="false"><b>1회차</b><span>본인 채점 15/15 (100점)</span></button>
-<button class="rbtn" data-round="2" aria-pressed="false"><b>2회차</b><span>본인 채점 14/15 (93.3점)</span></button>
-<button class="rbtn" data-round="3" aria-pressed="false"><b>3회차</b><span>본인 채점 13/15 (86.7점)</span></button>
-<button class="rbtn" data-round="4" aria-pressed="false"><b>4회차</b><span>본인 채점 13/15 (86.7점)</span></button>
-<button class="rbtn" data-round="5" aria-pressed="false"><b>5회차</b><span>본인 채점 12/15 (80.0점)</span></button>
-<button class="rbtn" data-round="6" aria-pressed="false"><b>6회차</b><span>본인 채점 13/15 (86.7점)</span></button>
-<button class="rbtn" data-round="7" aria-pressed="false"><b>7회차</b><span>본인 채점 15/15 (100점)</span></button>
-<button class="rbtn" data-round="8" aria-pressed="false"><b>8회차</b><span>본인 채점 11/15 (73.3점)</span></button>
+<button class="rbtn" data-round="1" aria-pressed="false"><b>1회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="2" aria-pressed="false"><b>2회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="3" aria-pressed="false"><b>3회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="4" aria-pressed="false"><b>4회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="5" aria-pressed="false"><b>5회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="6" aria-pressed="false"><b>6회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="7" aria-pressed="false"><b>7회차</b><span class="rsub">15문항</span></button>
+<button class="rbtn" data-round="8" aria-pressed="false"><b>8회차</b><span class="rsub">15문항</span></button>
 </div>
 <p class="hint">회차를 고르고 1~5번 선지를 탭하면 바로 채점됩니다. 틀리면 정답이 표시되고 해설이 열립니다. 진행 상황은 이 기기에 저장됩니다.</p>
 <section class="round" id="round-1" data-round="1" hidden>
@@ -4065,6 +4065,12 @@ main.view{padding-top:8px}
       var v = store2[c.dataset.q];
       if (v) { answered++; if (Number(v) === Number(c.dataset.a)) correct++; }
     });
+    var sub = document.querySelector('.rbtn[data-round="' + n + '"] .rsub');
+    if (sub) {
+      if (!answered) sub.textContent = '15문항';
+      else if (answered < cards.length) sub.textContent = answered + '/' + cards.length + ' 풀이 중';
+      else sub.textContent = cards.length + '/' + cards.length + ' · ' + Math.round(correct / cards.length * 100) + '점';
+    }
     var el = r.querySelector('.round-score');
     if (!answered) el.textContent = '아직 안 풀었어요';
     else if (answered < cards.length) el.textContent = answered + '문항 풀이 중 · ' + correct + '개 정답';
